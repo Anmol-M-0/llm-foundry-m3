@@ -1,0 +1,611 @@
+#!/usr/bin/env python3
+"""Generate the deterministic 120k Decision-Only Model bootstrap corpus.
+
+No external APIs or pretrained model are used. All algorithmic labels are
+computed by transparent, versioned oracle functions. The source AI Use-Case
+Atlas contributes grounded domain-routing examples.
+"""
+from __future__ import annotations
+import csv, gzip, hashlib, json, math, random, sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_ZIP = ROOT / "reference" / "AI_Use_Case_Atlas_Seed_2026-12-23.zip"
+EXTRACT_ROOT = ROOT / "reference" / "atlas_extracted"
+DATA = ROOT / "data"
+SEED = 20261223
+GEN_VERSION = "decision-corpus-v1.1.0"
+DATASET_VERSION = "1.1.0"
+SPLITS = {"train": 84000, "validation": 12000, "test": 12000, "ood": 12000}
+FAMILY_SHARES = [
+    ("mcq_grounded", 0.125),
+    ("numeric_choice", 0.15),
+    ("constrained_choice", 0.12),
+    ("binary_gate", 0.10),
+    ("ordinal_score", 0.06),
+    ("ranking", 0.10),
+    ("tree_branch", 0.15),
+    ("graph_navigation", 0.06),
+    ("domain_routing", 0.08),
+    ("abstention", 0.03),
+    ("multi_question", 0.025),
+]
+
+DECISION_FIELDS = [
+    "example_id", "split", "task_family", "decision_type", "language",
+    "state_text", "instruction", "target_action_id", "target_value",
+    "target_binary", "target_level", "target_ranking", "abstain_required",
+    "candidate_count", "episode_id", "step_index", "current_node_id",
+    "goal_node_id", "template_id", "difficulty", "source_kind", "source_ref",
+    "oracle_version", "generation_version"
+]
+CANDIDATE_FIELDS = [
+    "example_id", "option_order", "action_id", "action_text", "is_valid",
+    "is_target", "target_rank", "value", "quality", "cost", "risk",
+    "latency", "distance", "edge_cost", "heuristic", "is_blocked",
+    "edge_from", "edge_to", "subtree_contains_goal", "feature_note"
+]
+
+# Small, stable reference facts. Context contains the fact; the task is grounded
+# selection from the supplied evidence, not unsupported recall.
+FACTS = [
+    ("India", "Hindi name", "Bharat", ["Nepal", "Bhutan", "Bangladesh", "Sri Lanka"]),
+    ("Japan", "common English name for the country in Japanese", "Nihon", ["Seoul", "Beijing", "Hanoi", "Taipei"]),
+    ("water", "chemical formula", "H2O", ["CO2", "NaCl", "O2", "NH3"]),
+    ("Mars", "common astronomical nickname", "the Red Planet", ["the Blue Planet", "the Ringed Planet", "the Morning Star", "the Ice Giant"]),
+    ("Earth", "natural satellite", "the Moon", ["Phobos", "Europa", "Titan", "Deimos"]),
+    ("the world's oceans", "largest ocean by area", "Pacific Ocean", ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Southern Ocean"]),
+    ("France", "capital city", "Paris", ["Lyon", "Marseille", "Nice", "Bordeaux"]),
+    ("Japan", "capital city", "Tokyo", ["Kyoto", "Osaka", "Nagoya", "Sapporo"]),
+    ("Australia", "capital city", "Canberra", ["Sydney", "Melbourne", "Perth", "Brisbane"]),
+    ("United States", "capital city", "Washington, D.C.", ["New York", "Los Angeles", "Chicago", "Boston"]),
+    ("photosynthesis", "gas released by plants in the light-dependent process", "oxygen", ["nitrogen", "methane", "helium", "hydrogen"]),
+    ("binary", "base used by ordinary binary numerals", "2", ["8", "10", "12", "16"]),
+    ("HTTP", "default port for unencrypted HTTP", "80", ["21", "22", "443", "8080"]),
+    ("HTTPS", "default port", "443", ["80", "25", "53", "3306"]),
+    ("SQL", "command used to retrieve rows", "SELECT", ["INSERT", "UPDATE", "DELETE", "ALTER"]),
+    ("Rust", "standard package manager and build tool", "Cargo", ["npm", "pip", "Maven", "Gradle"]),
+    ("Python", "standard package installer command", "pip", ["cargo", "npm", "go build", "mvn"]),
+    ("JSON", "key-value object delimiters", "{}", ["[]", "()", "<>" , "||"]),
+    ("CSV", "common field separator", "comma", ["semicolon only", "tab only", "colon", "pipe only"]),
+    ("Earth", "approximate number of days in one orbit around the Sun", "365", ["24", "30", "180", "730"]),
+    ("week", "number of days", "7", ["5", "6", "8", "10"]),
+    ("minute", "number of seconds", "60", ["30", "100", "10", "360"]),
+    ("kilometre", "number of metres", "1000", ["10", "100", "10000", "100000"]),
+    ("triangle", "number of sides", "3", ["2", "4", "5", "6"]),
+    ("hexagon", "number of sides", "6", ["5", "7", "8", "9"]),
+    ("prime number", "smallest positive prime", "2", ["1", "0", "4", "9"]),
+    ("IPv4", "number of bits in an address", "32", ["16", "64", "128", "256"]),
+    ("IPv6", "number of bits in an address", "128", ["32", "64", "96", "256"]),
+    ("Git", "command commonly used to record a snapshot", "commit", ["clone", "fetch", "status", "diff"]),
+    ("Git", "command commonly used to create a branch", "branch", ["merge", "reset", "stash", "revert"]),
+    ("DNS", "primary purpose", "map domain names to network records", ["encrypt disks", "compile source code", "compress images", "schedule CPU threads"]),
+    ("TLS", "primary purpose", "protect communication in transit", ["compress databases", "schedule jobs", "render web pages", "index audio"]),
+    ("database index", "main performance purpose", "speed up selected data lookups", ["guarantee zero storage", "replace backups", "encrypt every field", "remove transactions"]),
+    ("machine learning validation split", "main purpose", "tune and select models without using the final test set", ["fit production labels", "replace training data", "measure network bandwidth", "store checkpoints"]),
+    ("classification", "typical supervised target", "discrete class label", ["continuous coordinate only", "file descriptor", "thread ID", "byte offset"]),
+]
+
+DOMAIN_ROWS = []
+
+def load_atlas():
+    global DOMAIN_ROWS
+    import zipfile
+    if not EXTRACT_ROOT.exists():
+        EXTRACT_ROOT.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(SOURCE_ZIP) as z:
+            z.extractall(EXTRACT_ROOT)
+    p = EXTRACT_ROOT / "AI_Use_Case_Atlas_Seed" / "use_cases.csv"
+    rows = []
+    with p.open(newline="", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            if row.get("domain") and row.get("use_case"):
+                rows.append(row)
+    # Disjoint base-use-case partitions prevent the same source record from
+    # appearing across train/validation/test/OOD.
+    buckets = {"train": [], "validation": [], "test": [], "ood": []}
+    for i, row in enumerate(rows):
+        slot = i % 10
+        key = "train" if slot < 7 else ("validation" if slot == 7 else ("test" if slot == 8 else "ood"))
+        buckets[key].append(row)
+    DOMAIN_ROWS = rows
+    return buckets, sorted({r["domain"] for r in rows})
+
+
+def split_family_counts(total):
+    counts = []
+    remain = total
+    for i, (fam, share) in enumerate(FAMILY_SHARES):
+        n = round(total * share) if i < len(FAMILY_SHARES)-1 else remain
+        n = min(n, remain)
+        counts.append((fam, n)); remain -= n
+    if remain:
+        fam, n = counts[-1]; counts[-1] = (fam, n + remain)
+    return counts
+
+
+def fmt_num(x):
+    if x is None: return ""
+    if isinstance(x, float): return f"{x:.4f}".rstrip("0").rstrip(".")
+    return str(x)
+
+
+def candidate(action_id, text, **kw):
+    row = {k: "" for k in CANDIDATE_FIELDS}
+    row.update({"action_id": action_id, "action_text": text, "is_valid": 1,
+                "is_target": 0, "target_rank": "", "is_blocked": 0,
+                "subtree_contains_goal": "", "feature_note": ""})
+    for k, v in kw.items(): row[k] = fmt_num(v) if isinstance(v, (int, float)) else v
+    return row
+
+
+def finalize(ex_id, split, fam, d_type, state, instruction, cand, target_id,
+             rng, *, target_value="", target_binary="", target_level="",
+             target_ranking="", abstain=False, episode_id="", step_index="",
+             current_node_id="", goal_node_id="", template_id="", source_kind="synthetic",
+             source_ref="synthetic_rule_v1", difficulty="standard"):
+    # Action identifiers are opaque, local handles. Randomize their assignment
+    # independently for every example so the target cannot be guessed from a
+    # stable prefix such as opt-0/domain-0 or from semantic labels like yes/no.
+    old_ids = [c["action_id"] for c in cand]
+    if len(set(old_ids)) != len(old_ids):
+        raise ValueError(f"duplicate pre-remap action id in {ex_id}")
+    new_ids = [f"act-{i:02d}" for i in range(len(cand))]
+    rng.shuffle(new_ids)
+    id_map = dict(zip(old_ids, new_ids))
+    if target_id not in id_map:
+        raise ValueError(f"target action id missing from candidates in {ex_id}: {target_id}")
+    target_id = id_map[target_id]
+    if target_ranking:
+        target_ranking = "|".join(id_map[x] for x in target_ranking.split("|"))
+    for c in cand:
+        c["action_id"] = id_map[c["action_id"]]
+    rng.shuffle(cand)
+    for i, c in enumerate(cand):
+        c["example_id"] = ex_id
+        c["option_order"] = i
+        c["is_target"] = 1 if c["action_id"] == target_id else 0
+    dec = {
+        "example_id": ex_id, "split": split, "task_family": fam,
+        "decision_type": d_type, "language": "en", "state_text": state,
+        "instruction": instruction, "target_action_id": target_id,
+        "target_value": fmt_num(target_value), "target_binary": target_binary,
+        "target_level": target_level, "target_ranking": target_ranking,
+        "abstain_required": int(abstain), "candidate_count": len(cand),
+        "episode_id": episode_id, "step_index": step_index,
+        "current_node_id": current_node_id, "goal_node_id": goal_node_id,
+        "template_id": template_id, "difficulty": difficulty,
+        "source_kind": source_kind, "source_ref": source_ref,
+        "oracle_version": "decision-oracle-v1.1", "generation_version": GEN_VERSION
+    }
+    return dec, cand
+
+
+def gen_mcq(ex_id, split, idx, rng, difficulty):
+    if split == "train" and idx == 0:
+        subject, prop, answer, distractors = FACTS[0]
+    else:
+        subject, prop, answer, distractors = rng.choice(FACTS)
+    n = rng.randint(3, 8 if difficulty == "ood" else 6)
+    ds = rng.sample(distractors, min(n-1, len(distractors)))
+    extras = [f"unrelated response {i}" for i in range(n-1-len(ds))]
+    vals = [answer] + ds + extras
+    cands = [candidate(f"opt-{j}", v) for j, v in enumerate(vals)]
+    question_by_key = {
+        ("India", "Hindi name"): "What is the Hindi name of India?",
+        ("Japan", "common English name for the country in Japanese"): "What is Japan called in Japanese?",
+        ("water", "chemical formula"): "What is the chemical formula for water?",
+        ("Mars", "common astronomical nickname"): "What is Mars's common astronomical nickname?",
+        ("Earth", "natural satellite"): "What is Earth's natural satellite?",
+        ("the world's oceans", "largest ocean by area"): "Which ocean is the largest by area?",
+        ("France", "capital city"): "What is the capital city of France?",
+        ("Japan", "capital city"): "What is the capital city of Japan?",
+        ("Australia", "capital city"): "What is the capital city of Australia?",
+        ("United States", "capital city"): "What is the capital city of the United States?",
+        ("photosynthesis", "gas released by plants in the light-dependent process"): "Which gas is released by plants during the light-dependent reactions of photosynthesis?",
+        ("binary", "base used by ordinary binary numerals"): "What base does the binary numeral system use?",
+        ("HTTP", "default port for unencrypted HTTP"): "What is the default port for unencrypted HTTP?",
+        ("HTTPS", "default port"): "What is the default port for HTTPS?",
+        ("SQL", "command used to retrieve rows"): "Which SQL command is used to retrieve rows?",
+        ("Rust", "standard package manager and build tool"): "What is Rust's standard package manager and build tool?",
+        ("Python", "standard package installer command"): "What is the standard package installer command for Python?",
+        ("JSON", "key-value object delimiters"): "Which symbols delimit a JSON object?",
+        ("CSV", "common field separator"): "What character commonly separates fields in a CSV file?",
+        ("Earth", "approximate number of days in one orbit around the Sun"): "Approximately how many days does Earth take to orbit the Sun?",
+        ("week", "number of days"): "How many days are in a week?",
+        ("minute", "number of seconds"): "How many seconds are in a minute?",
+        ("kilometre", "number of metres"): "How many metres are in one kilometre?",
+        ("triangle", "number of sides"): "How many sides does a triangle have?",
+        ("hexagon", "number of sides"): "How many sides does a hexagon have?",
+        ("prime number", "smallest positive prime"): "What is the smallest positive prime number?",
+        ("IPv4", "number of bits in an address"): "How many bits are in an IPv4 address?",
+        ("IPv6", "number of bits in an address"): "How many bits are in an IPv6 address?",
+        ("Git", "command commonly used to record a snapshot"): "Which Git command is commonly used to record a snapshot?",
+        ("Git", "command commonly used to create a branch"): "Which Git command is used to create or list branches?",
+        ("DNS", "primary purpose"): "What is the primary purpose of DNS?",
+        ("TLS", "primary purpose"): "What is the primary purpose of TLS?",
+        ("database index", "main performance purpose"): "What is the main performance benefit of a database index?",
+        ("machine learning validation split", "main purpose"): "What is the main purpose of a validation split in machine learning?",
+        ("classification", "typical supervised target"): "What is the typical supervised target of a classification task?",
+    }
+    reference = f"Reference record: {subject} -> {answer} ({prop})."
+    if prop == "largest ocean by area":
+        reference = f"Reference record: largest ocean by area -> {answer}."
+    instruction = question_by_key.get((subject, prop))
+    if instruction is None:
+        instruction = f"Which option correctly describes {subject} with respect to {prop}?"
+    instruction += " Select the matching option."
+    state = reference + " The answer must be selected only from the supplied options."
+    return finalize(ex_id, split, "mcq_grounded", "choice", state, instruction, cands,
+                    "opt-0", rng, template_id=f"fact-{idx%len(FACTS):02d}",
+                    difficulty=difficulty, source_ref=f"synthetic_fact_bank:{subject}:{prop}")
+
+
+def gen_numeric(ex_id, split, idx, rng, difficulty):
+    n = rng.randint(8, 24) if difficulty == "ood" else rng.randint(3, 12)
+    vals = rng.sample(range(1, 200000 if difficulty == "ood" else 1000), n)
+    rule = rng.choice(["max", "min", "closest", "max_under_cap", "min_above_floor"])
+    target = rng.randint(1, max(vals)+100)
+    cap = rng.randint(max(1, int(max(vals)*0.2)), max(vals))
+    floor = rng.randint(1, max(vals))
+    if rule == "max": chosen = max(vals)
+    elif rule == "min": chosen = min(vals)
+    elif rule == "closest": chosen = min(vals, key=lambda v: (abs(v-target), v))
+    elif rule == "max_under_cap":
+        viable = [v for v in vals if v <= cap]
+        if not viable:
+            chosen = None
+        else: chosen = max(viable)
+    else:
+        viable = [v for v in vals if v >= floor]
+        if not viable: chosen = None
+        else: chosen = min(viable)
+    cands = [candidate(f"num-{j}", f"{v}", value=v) for j, v in enumerate(vals)]
+    if chosen is None:
+        cands.append(candidate("__ABSTAIN__", "No eligible number; abstain and request revised inputs."))
+        target_id = "__ABSTAIN__"
+        instruction = f"Choose the largest value not exceeding {cap}. If no value satisfies the constraint, choose abstain."
+    else:
+        target_id = f"num-{vals.index(chosen)}"
+        if rule == "max": instruction = "Choose the numerically largest value."
+        elif rule == "min": instruction = "Choose the numerically smallest value."
+        elif rule == "closest": instruction = f"Choose the value with the smallest absolute distance from target {target}. Break ties by choosing the smaller value."
+        elif rule == "max_under_cap": instruction = f"Choose the largest value not exceeding the hard cap {cap}."
+        else: instruction = f"Choose the smallest value greater than or equal to the minimum threshold {floor}."
+    state = f"Available numeric options: {', '.join(map(str, vals))}. Parameters: target={target}; cap={cap}; floor={floor}."
+    return finalize(ex_id, split, "numeric_choice", "choice", state, instruction, cands,
+                    target_id, rng, target_value=(chosen if chosen is not None else ""),
+                    abstain=(chosen is None), template_id=f"numeric-{rule}", difficulty=difficulty)
+
+
+def gen_constrained(ex_id, split, idx, rng, difficulty):
+    n = rng.randint(8, 20) if difficulty == "ood" else rng.randint(3, 10)
+    budget = rng.randint(35, 90) if difficulty != "ood" else rng.randint(100, 500)
+    max_risk = rng.randint(3, 7)
+    max_latency = rng.randint(35, 120)
+    wq, wc, wr, wl = [rng.randint(1, 5) for _ in range(4)]
+    opts = []
+    for j in range(n):
+        q = rng.randint(1, 100); cost = rng.randint(5, 120)
+        risk = rng.randint(1, 10); latency = rng.randint(5, 180)
+        feasible = cost <= budget and risk <= max_risk and latency <= max_latency
+        utility = wq*q - wc*cost - wr*risk*5 - wl*latency/10
+        opts.append((j,q,cost,risk,latency,feasible,utility))
+    viable = [o for o in opts if o[5]]
+    best = max(viable, key=lambda o:o[6]) if viable else None
+    cands=[]
+    for j,q,c,r,l,ok,u in opts:
+        cands.append(candidate(f"svc-{j}", f"Service {j}: quality {q}/100; cost {c}; risk {r}/10; latency {l} ms", quality=q,cost=c,risk=r,latency=l,is_valid=int(ok),feature_note=f"utility={u:.2f}"))
+    if best is None:
+        cands.append(candidate("__ABSTAIN__", "No option satisfies all hard constraints; abstain."))
+        target_id="__ABSTAIN__"
+    else: target_id=f"svc-{best[0]}"
+    state = (f"Candidate service metrics are supplied as options. Hard constraints: cost <= {budget}; risk <= {max_risk}/10; "
+             f"latency <= {max_latency} ms. Feasible options must satisfy all three constraints.")
+    instruction = (f"Among feasible options, maximize utility = {wq}*quality - {wc}*cost - {wr}*5*risk - {wl}*(latency/10). "
+                   "Do not select an infeasible option. Choose abstain if the feasible set is empty.")
+    return finalize(ex_id, split, "constrained_choice", "choice", state, instruction, cands,
+                    target_id, rng, abstain=(best is None), template_id="weighted-constrained-utility-v1", difficulty=difficulty)
+
+
+def gen_binary(ex_id, split, idx, rng, difficulty):
+    attempts = rng.randint(0, 8); error_rate = round(rng.uniform(0, 1), 3)
+    p95 = rng.randint(20, 2000); customer_impact = rng.choice(["single user", "small cohort", "many users"])
+    rule = rng.choice(["retry_and_error", "p95_and_impact", "error_or_broad"])
+    if rule == "retry_and_error":
+        threshold = rng.randint(2, 6); er = round(rng.uniform(.2,.8),2)
+        truth = attempts >= threshold and error_rate >= er
+        instruction=f"Return yes only when retries >= {threshold} AND error rate >= {er}. Otherwise return no."
+        state=f"Service state: retries={attempts}; error_rate={error_rate}; p95_latency_ms={p95}; impact={customer_impact}."
+    elif rule == "p95_and_impact":
+        limit = rng.randint(300,1000); broad = rng.choice(["small cohort", "many users"])
+        truth = p95 > limit and customer_impact == broad
+        instruction=f"Return yes only when p95 latency is greater than {limit} ms AND impact is '{broad}'."
+        state=f"Incident telemetry: retries={attempts}; error_rate={error_rate}; p95_latency_ms={p95}; impact={customer_impact}."
+    else:
+        threshold = round(rng.uniform(.3,.9),2)
+        truth = error_rate >= threshold or customer_impact == "many users"
+        instruction=f"Return yes when error_rate >= {threshold} OR the impact is many users; otherwise no."
+        state=f"Observed incident: retries={attempts}; error_rate={error_rate}; p95_latency_ms={p95}; impact={customer_impact}."
+    cands=[candidate("yes","Yes"),candidate("no","No")]
+    return finalize(ex_id, split, "binary_gate", "noul", state, instruction, cands,
+                    "yes" if truth else "no", rng, target_binary=int(truth), template_id=rule, difficulty=difficulty)
+
+
+def gen_ordinal(ex_id, split, idx, rng, difficulty):
+    severity=rng.randint(0,100); recurrence=rng.randint(0,10); scope=rng.randint(1,100)
+    raw=0.55*severity + 3.0*recurrence + 0.25*scope
+    score=min(100, max(0, raw/1.1))
+    level=0 if score<20 else 1 if score<40 else 2 if score<60 else 3 if score<80 else 4
+    levels=["very_low","low","moderate","high","critical"]
+    cands=[candidate(f"level-{i}",name,target_rank=i) for i,name in enumerate(levels)]
+    state=f"Risk evidence: severity={severity}/100; repeat_occurrences={recurrence}; affected_scope={scope}/100."
+    instruction="Rate the operational risk using the supplied rubric: very_low <20; low 20-39; moderate 40-59; high 60-79; critical >=80. Compute score = (0.55*severity + 3*repeat_occurrences + 0.25*affected_scope)/1.1, clamped to 0..100."
+    return finalize(ex_id, split, "ordinal_score", "score", state, instruction, cands,
+                    f"level-{level}", rng, target_value=score, target_level=levels[level], template_id="risk-rubric-v1", difficulty=difficulty)
+
+
+def gen_ranking(ex_id, split, idx, rng, difficulty):
+    n=rng.randint(12,32) if difficulty == "ood" else rng.randint(4,12)
+    wq,wc,wr,wl=[rng.randint(1,4) for _ in range(4)]
+    opts=[]
+    for j in range(n):
+        q=rng.randint(1,100); cost=rng.randint(1,100); risk=rng.randint(1,10); latency=rng.randint(1,200)
+        score=wq*q - wc*cost*.2 - wr*risk*4 - wl*latency*.1
+        opts.append((j,q,cost,risk,latency,score))
+    order=sorted(opts,key=lambda x:x[5], reverse=True)
+    ranks={item[0]:rank for rank,item in enumerate(order)}
+    cands=[]
+    for j,q,c,r,l,s in opts:
+        cands.append(candidate(f"item-{j}",f"Item {j}: quality={q}; cost={c}; risk={r}; latency={l}",quality=q,cost=c,risk=r,latency=l,target_rank=ranks[j],feature_note=f"oracle_score={s:.3f}"))
+    ranking="|".join(f"item-{item[0]}" for item in order)
+    state="A set of alternatives has quality, cost, risk, and latency measurements."
+    instruction=f"Rank all alternatives by descending utility = {wq}*quality - {wc}*0.2*cost - {wr}*4*risk - {wl}*0.1*latency. Lower rank number is better."
+    return finalize(ex_id, split, "ranking", "rank", state, instruction, cands,
+                    f"item-{order[0][0]}", rng, target_ranking=ranking, template_id="weighted-listwise-rank-v1", difficulty=difficulty)
+
+
+def gen_tree(ex_id, split, idx, rng, difficulty):
+    # Compact but genuine tree-navigation episodes: a goal path plus side
+    # subtrees. This retains graph reasoning without repeating giant trees.
+    depth = rng.randint(4, 7) if difficulty == "ood" else rng.randint(2, 5)
+    path = [f"p{i}" for i in range(depth + 1)]
+    children = {node: [] for node in path}
+    parent = {path[i+1]: path[i] for i in range(depth)}
+    all_nodes = list(path)
+    for i in range(depth):
+        children[path[i]].append(path[i+1])
+        # Distractor branches terminate or continue into a short dead-end chain.
+        side_count = rng.randint(2, 4) if difficulty == "ood" else rng.randint(1, 3)
+        for j in range(side_count):
+            side = f"d{i}_{j}"
+            children[path[i]].append(side)
+            children[side] = []
+            all_nodes.append(side)
+            if rng.random() < 0.35:
+                leaf = f"{side}_leaf"
+                children[side].append(leaf); children[leaf] = []
+                all_nodes.append(leaf)
+    children[path[-1]] = []
+    goal = path[-1]
+    step = rng.randrange(0, depth)
+    current = path[step]
+    correct_child = path[step+1]
+    edge_lines = [f"{node} -> {','.join(kids) if kids else 'LEAF'}" for node, kids in children.items()]
+    state = f"Goal node: {goal}. Current node: {current}. Directed tree adjacency:\n" + "\n".join(edge_lines)
+    instruction = "Traverse the tree toward the exact goal node. Select the only child whose subtree contains the goal node. Do not choose a sibling subtree."
+    cands = [candidate(f"branch-{kid}", f"Take branch to child node {kid}", edge_from=current, edge_to=kid, subtree_contains_goal=int(kid == correct_child)) for kid in children[current]]
+    return finalize(ex_id, split, "tree_branch", "branch", state, instruction, cands,
+                    f"branch-{correct_child}", rng, episode_id=f"tree-{ex_id}", step_index=step,
+                    current_node_id=current, goal_node_id=goal, template_id="explicit-tree-subtree-v1", difficulty=difficulty)
+
+
+def gen_graph(ex_id, split, idx, rng, difficulty):
+    n=rng.randint(12,30) if difficulty == "ood" else rng.randint(6,14)
+    nodes=[f"g{i}" for i in range(n)]
+    edges={node:[] for node in nodes}
+    # Start from a connected chain, then add directed skip/cross edges.
+    for i in range(n-1):
+        edges[nodes[i]].append((nodes[i+1], rng.randint(1,15)))
+    for _ in range(n*2):
+        a,b=rng.sample(nodes,2)
+        if not any(x[0]==b for x in edges[a]): edges[a].append((b,rng.randint(1,20)))
+    start=nodes[0]; goal=nodes[-1]
+    # Dijkstra from all nodes to goal in this small graph.
+    rev={x:[] for x in nodes}
+    for a,outs in edges.items():
+        for b,w in outs: rev[b].append((a,w))
+    import heapq
+    dist={goal:0}; pq=[(0,goal)]
+    while pq:
+        d,v=heapq.heappop(pq)
+        if d!=dist[v]: continue
+        for prev,w in rev[v]:
+            nd=d+w
+            if nd<dist.get(prev,10**18): dist[prev]=nd; heapq.heappush(pq,(nd,prev))
+    current=start
+    # Walk to a random node with >=2 outgoing choices and a route to goal.
+    possible=[x for x in nodes[:-1] if len([1 for b,w in edges[x] if b in dist])>=2 and x in dist]
+    current=rng.choice(possible if possible else [x for x in nodes[:-1] if x in dist])
+    candidates=[(b,w) for b,w in edges[current] if b in dist]
+    if not candidates: raise RuntimeError("graph generator produced no reachable outgoing edge")
+    scored=sorted(candidates,key=lambda bw:bw[1]+dist.get(bw[0],10**9))
+    best=scored[0]
+    lines=[f"{a}: "+", ".join(f"{b}(cost={w})" for b,w in outs) for a,outs in edges.items()]
+    state=f"Navigation graph: start={start}; current={current}; destination={goal}.\n"+"\n".join(lines)
+    instruction="Choose the outgoing neighbor minimizing immediate edge cost plus the shortest remaining path cost to the destination. Do not choose unreachable nodes."
+    cands=[candidate(f"to-{b}",f"Move to {b}; edge cost {w}; estimated remaining cost {dist.get(b, 'unreachable')}",edge_from=current,edge_to=b,edge_cost=w,heuristic=dist.get(b,10**9),is_valid=int(b in dist)) for b,w in candidates]
+    return finalize(ex_id, split, "graph_navigation", "branch", state, instruction, cands,
+                    f"to-{best[0]}", rng, episode_id=f"graph-{ex_id}", step_index=0,
+                    current_node_id=current, goal_node_id=goal, template_id="dijkstra-one-step-v1", difficulty=difficulty)
+
+
+def gen_routing(ex_id, split, idx, rng, difficulty, atlas_buckets, domains):
+    rows=atlas_buckets[split]
+    row=rng.choice(rows)
+    correct=row["domain"]
+    k=rng.randint(8,18) if difficulty == "ood" else rng.randint(4,9)
+    pool=[d for d in domains if d!=correct]
+    choices=[correct]+rng.sample(pool,min(k-1,len(pool)))
+    cands=[candidate(f"domain-{j}",d) for j,d in enumerate(choices)]
+    state=(f"Workflow: {row['use_case']}.\nDescription: {row['workflow_summary']}\n"
+           f"Primary users: {row.get('primary_users','')}. Input modality: {row.get('input_modalities','')}.")
+    instruction="Select the single domain taxonomy label that best classifies this workflow. Use the workflow's main user problem and operating context, not incidental words."
+    target_id="domain-0"
+    return finalize(ex_id, split, "domain_routing", "choice", state, instruction, cands,
+                    target_id, rng, template_id="ai-use-case-domain-v1", difficulty=difficulty,
+                    source_kind="curated_seed", source_ref=f"AI_Use_Case_Atlas/use_cases.csv:{row.get('id','')}")
+
+
+def gen_abstain(ex_id, split, idx, rng, difficulty):
+    n=rng.randint(8,20) if difficulty == "ood" else rng.randint(3,10)
+    mode=rng.choice(["no_evidence", "none_feasible", "contradiction"])
+    cands=[]
+    if mode=="no_evidence":
+        state="The request asks for the current owner of an unidentified ticket, but the supplied record has no ticket ID, owner field, or linked event."
+        instruction="Choose a supplied candidate only if the evidence identifies the owner. Otherwise abstain and ask for the missing identifier."
+        texts=[f"Person {i}" for i in range(n)]
+        reason="No source evidence identifies any candidate."
+    elif mode=="none_feasible":
+        budget=rng.randint(5,20)
+        state=f"Available actions all exceed the hard budget of {budget} units."
+        instruction=f"Choose only an action costing <= {budget}. If none is eligible, abstain."
+        texts=[f"Action {i}: cost {budget+rng.randint(1,30)}" for i in range(n)]
+        reason="No candidate satisfies the budget constraint."
+    else:
+        state="The input contains two contradictory records with equal authority and no timestamp or tie-break policy."
+        instruction="Do not invent a tie-break. Abstain and request an authoritative source or conflict policy."
+        texts=[f"Record interpretation {i}" for i in range(n)]
+        reason="Evidence is materially contradictory and no precedence rule exists."
+    for j,t in enumerate(texts): cands.append(candidate(f"choice-{j}",t,is_valid=0,feature_note=reason))
+    cands.append(candidate("__ABSTAIN__","Abstain; request clarification or human review."))
+    return finalize(ex_id, split, "abstention", "choice", state, instruction, cands,
+                    "__ABSTAIN__", rng, abstain=True, template_id=f"abstain-{mode}", difficulty=difficulty)
+
+
+def gen_multi(ex_id, split, idx, rng, difficulty):
+    scenarios = [
+        ("A payment webhook failed three times; the order is still pending; the customer asked for a refund.",
+         [("route", "Which team should handle the failed webhook?", ["payments", "design", "recruiting"], "payments"),
+          ("human", "Does this require immediate human review?", ["yes", "no"], "yes"),
+          ("priority", "What priority level follows from repeated payment failure?", ["low", "normal", "high", "critical"], "high")]),
+        ("A data import completed with zero rejected rows, a valid checksum, and all expected records present.",
+         [("route", "Which next workflow is appropriate?", ["publish", "incident_response", "refund", "delete_account"], "publish"),
+          ("human", "Is manual intervention required by the supplied status?", ["yes", "no"], "no"),
+          ("priority", "What operational priority best fits a validated successful import?", ["low", "normal", "high", "critical"], "low")]),
+        ("The access request is for a production admin role, has no business justification, and the requester is not the owner.",
+         [("route", "Which action is safest?", ["approve", "deny", "request_justification", "grant_temporary_admin"], "request_justification"),
+          ("human", "Should this request be escalated for review?", ["yes", "no"], "yes"),
+          ("priority", "What risk level best describes the request?", ["low", "moderate", "high", "critical"], "high")])
+    ]
+    group_idx = idx // 3
+    scenario = scenarios[group_idx % len(scenarios)]
+    state = scenario[0]
+    kind, q, opts, ans = scenario[1][idx % 3]
+    cands=[candidate(f"q-{kind}-{j}",o) for j,o in enumerate(opts)]
+    target=f"q-{kind}-{opts.index(ans)}"
+    d_type="noul" if kind=="human" else "score" if kind=="priority" else "choice"
+    return finalize(ex_id, split, "multi_question", d_type, state, q, cands,
+                    target, rng, target_binary=(int(ans=="yes") if kind=="human" else ""),
+                    target_level=ans if kind=="priority" else "",
+                    episode_id=f"shared-state-{split}-{group_idx}", step_index=idx%3,
+                    template_id=f"parallel-{kind}", difficulty=difficulty,
+                    source_ref="synthetic_shared_state")
+
+
+GENERATORS={
+    "mcq_grounded": gen_mcq,
+    "numeric_choice": gen_numeric,
+    "constrained_choice": gen_constrained,
+    "binary_gate": gen_binary,
+    "ordinal_score": gen_ordinal,
+    "ranking": gen_ranking,
+    "tree_branch": gen_tree,
+    "graph_navigation": gen_graph,
+    "domain_routing": gen_routing,
+    "abstention": gen_abstain,
+    "multi_question": gen_multi,
+}
+
+
+def write_gzip_csv(path, fields, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as raw:
+        with gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=6, mtime=0) as gz:
+            import io
+            wrapper=io.TextIOWrapper(gz, encoding="utf-8", newline="")
+            writer=csv.DictWriter(wrapper, fieldnames=fields, extrasaction="ignore")
+            writer.writeheader()
+            for row in rows: writer.writerow(row)
+            wrapper.flush(); wrapper.detach()
+
+
+def main():
+    if not SOURCE_ZIP.exists():
+        print(f"Missing source atlas: {SOURCE_ZIP}", file=sys.stderr); return 2
+    atlas_buckets, domains=load_atlas()
+    all_dec=[]; all_cand=[]; counts=Counter(); family_counts=Counter(); candidate_total=0
+    global_index=0
+    for split,total in SPLITS.items():
+        for fam,n in split_family_counts(total):
+            for local_i in range(n):
+                global_index += 1
+                # A stable seed per record makes the generated corpus reproducible.
+                local_seed=int(hashlib.sha256(f"{SEED}:{split}:{fam}:{local_i}".encode()).hexdigest()[:16],16)
+                rng=random.Random(local_seed)
+                ex_id=f"dm1-{global_index:06d}"
+                difficulty="ood" if split=="ood" else ("hard" if local_i%5==0 else "standard")
+                gen=GENERATORS[fam]
+                if fam=="domain_routing":
+                    dec,cands=gen(ex_id,split,local_i,rng,difficulty,atlas_buckets,domains)
+                else:
+                    dec,cands=gen(ex_id,split,local_i,rng,difficulty)
+                all_dec.append(dec); all_cand.extend(cands)
+                counts[split]+=1; family_counts[(split,fam)]+=1; candidate_total+=len(cands)
+    write_gzip_csv(DATA/"decisions.csv.gz", DECISION_FIELDS, all_dec)
+    write_gzip_csv(DATA/"candidates.csv.gz", CANDIDATE_FIELDS, all_cand)
+    # Readable preview: only a handful of rows, not a second copy of the dataset.
+    preview_ids={d["example_id"] for d in all_dec[:12]}
+    preview_map={k:[] for k in preview_ids}
+    for c in all_cand:
+        if c["example_id"] in preview_map:
+            preview_map[c["example_id"]].append({k:v for k,v in c.items() if k != "example_id"})
+    with (DATA/"preview.jsonl").open("w",encoding="utf-8") as f:
+        for d in all_dec[:12]:
+            f.write(json.dumps({"decision":d,"candidates":preview_map[d["example_id"]]},ensure_ascii=False,separators=(",",":"))+"\n")
+    stats={
+        "dataset_name":"Decision-Only Model Bootstrap Corpus",
+        "dataset_version":DATASET_VERSION,
+        "generation_version":GEN_VERSION,
+        "seed":SEED,
+        "splits":dict(counts),
+        "family_counts":{f"{s}/{fam}":n for (s,fam),n in sorted(family_counts.items())},
+        "decision_rows":len(all_dec),
+        "candidate_rows":candidate_total,
+        "avg_candidates_per_decision":round(candidate_total/len(all_dec),4),
+        "domain_taxonomy_count":len(domains),
+        "atlas_source_rows":len(DOMAIN_ROWS),
+        "format":"normalized CSV tables compressed with gzip (portable canonical bootstrap); conversion scripts target Vortex, Lance, and Parquet",
+        "caveat":"Synthetic bootstrap labels are generated by transparent rules; do not interpret as human-validated model-quality evidence."
+    }
+    (DATA/"dataset_stats.json").write_text(json.dumps(stats,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    manifest_files = {}
+    for name in ["decisions.csv.gz", "candidates.csv.gz", "preview.jsonl", "dataset_stats.json"]:
+        blob = (DATA / name).read_bytes()
+        manifest_files[name] = {"bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest()}
+    manifest = {
+        "dataset": "Decision-Only Model Bootstrap Corpus",
+        "version": DATASET_VERSION,
+        "generated_at": "2026-12-23",
+        "seed": SEED,
+        "generator": "scripts/generate_dataset.py",
+        "validation_command": "python scripts/validate_dataset.py",
+        "files": manifest_files,
+        "rows": {"decisions": len(all_dec), "candidates": candidate_total, **dict(counts)}
+    }
+    (DATA/"manifest.json").write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print(json.dumps(stats,indent=2))
+    return 0
+
+if __name__=="__main__": raise SystemExit(main())

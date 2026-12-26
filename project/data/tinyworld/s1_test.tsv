@@ -1,0 +1,1201 @@
+# kind	state	question	options	answer	true_p_yes
+coin	coin gold	heads	no|yes	0	0.3
+size	9 + 9	size	low|high|medium	1	
+size	8 + 2	size	medium|high|low	0	
+correct	8 + 2 = 10	correct	yes|no	0	
+correct	9 + 4 = 13	correct	yes|no	0	
+correct	6 + 2 = 8	correct	no|yes	1	
+size	5 + 1	size	low|high|medium	2	
+correct	5 + 6 = 11	correct	no|yes	1	
+family	6 + 5 = 11	family	count|add|copy|sentence|fact	1	
+coin	coin red	heads	yes|no	0	0.9
+correct	5 + 1 = 6	correct	yes|no	0	
+family	count: 36 37 38 39 40	family	count|add|fact|sentence|copy	0	
+size	5 + 8	size	medium|high|low	1	
+correct	6 + 5 = 11	correct	yes|no	0	
+family	count: 3 4 5 6 7	family	copy|fact|sentence|add|count	4	
+family	the red cat follows a young box.	family	copy|fact|sentence|count|add	2	
+coin	coin gold	heads	no|yes	0	0.3
+family	copy: cat bird cat | cat bird cat	family	copy|add|sentence|fact|count	0	
+family	the red robot sees the red box.	family	add|fact|count|sentence|copy	3	
+correct	1 + 5 = 9	correct	yes|no	1	
+family	the big robot finds the green river.	family	copy|sentence|fact|add|count	1	
+family	count: 30 31 32 33 34	family	fact|count|copy|add|sentence	1	
+coin	coin green	heads	yes|no	1	0.5
+family	an ant is tiny.	family	copy|sentence|count|add|fact	4	
+coin	coin red	heads	no|yes	1	0.9
+family	a red bird finds the green tree.	family	count|copy|sentence|add|fact	2	
+coin	coin green	heads	no|yes	0	0.5
+family	a red bird follows the big river.	family	count|fact|copy|add|sentence	4	
+size	3 + 5	size	high|medium|low	1	
+coin	coin gray	heads	no|yes	0	0.1
+correct	6 + 5 = 11	correct	no|yes	1	
+size	9 + 9	size	medium|high|low	1	
+family	sand is dry.	family	sentence|fact|add|copy|count	1	
+correct	9 + 4 = 16	correct	no|yes	0	
+coin	coin green	heads	yes|no	0	0.5
+coin	coin blue	heads	yes|no	0	0.7
+correct	5 + 6 = 11	correct	no|yes	1	
+family	count: 17 18 19 20 21	family	sentence|copy|count|add|fact	2	
+size	5 + 3	size	medium|high|low	0	
+correct	2 + 8 = 11	correct	yes|no	1	
+family	count: 30 31 32 33 34	family	fact|sentence|copy|count|add	3	
+family	4 + 9 = 13	family	fact|count|copy|add|sentence	3	
+size	8 + 2	size	medium|high|low	0	
+family	copy: green dog bird | green dog bird	family	fact|copy|add|count|sentence	1	
+family	copy: fish fish blue | fish fish blue	family	count|sentence|copy|fact|add	2	
+correct	5 + 1 = 9	correct	no|yes	0	
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin green	heads	no|yes	1	0.5
+size	4 + 9	size	low|high|medium	1	
+coin	coin red	heads	yes|no	0	0.9
+family	copy: moon fox dog | moon fox dog	family	copy|sentence|count|add|fact	0	
+correct	4 + 9 = 13	correct	no|yes	1	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin red	heads	no|yes	1	0.9
+correct	9 + 4 = 15	correct	yes|no	1	
+coin	coin red	heads	no|yes	1	0.9
+size	3 + 5	size	medium|high|low	0	
+size	5 + 3	size	high|medium|low	1	
+family	a rock is heavy.	family	copy|sentence|add|count|fact	4	
+family	count: 30 31 32 33 34	family	add|fact|copy|count|sentence	3	
+family	copy: bird fish fox | bird fish fox	family	add|count|copy|sentence|fact	2	
+correct	2 + 8 = 10	correct	yes|no	0	
+size	5 + 1	size	medium|high|low	0	
+coin	coin blue	heads	no|yes	1	0.7
+correct	8 + 5 = 13	correct	no|yes	1	
+coin	coin gray	heads	no|yes	0	0.1
+family	count: 3 4 5 6 7	family	sentence|count|add|copy|fact	1	
+coin	coin gold	heads	no|yes	1	0.3
+size	1 + 5	size	high|low|medium	2	
+family	the rain is wet.	family	fact|count|sentence|copy|add	0	
+correct	4 + 9 = 13	correct	no|yes	1	
+family	honey is sweet.	family	add|count|copy|sentence|fact	4	
+coin	coin blue	heads	yes|no	1	0.7
+coin	coin red	heads	no|yes	1	0.9
+size	9 + 9	size	medium|high|low	1	
+correct	5 + 1 = 8	correct	yes|no	1	
+family	count: 11 12 13 14 15	family	fact|add|sentence|count|copy	3	
+coin	coin gold	heads	yes|no	0	0.3
+correct	8 + 5 = 10	correct	no|yes	0	
+size	8 + 5	size	medium|high|low	1	
+family	count: 36 37 38 39 40	family	copy|add|sentence|fact|count	4	
+correct	5 + 3 = 8	correct	yes|no	0	
+family	copy: bird blue sun | bird blue sun	family	copy|count|add|fact|sentence	0	
+family	6 + 2 = 8	family	sentence|copy|add|count|fact	2	
+coin	coin green	heads	no|yes	0	0.5
+family	count: 30 31 32 33 34	family	copy|fact|count|add|sentence	2	
+coin	coin gold	heads	yes|no	1	0.3
+correct	5 + 6 = 11	correct	no|yes	1	
+correct	6 + 5 = 11	correct	yes|no	0	
+coin	coin red	heads	no|yes	0	0.9
+correct	9 + 9 = 18	correct	no|yes	1	
+coin	coin blue	heads	yes|no	0	0.7
+correct	5 + 1 = 6	correct	yes|no	0	
+family	copy: tree fish dog | tree fish dog	family	add|copy|sentence|fact|count	1	
+coin	coin gold	heads	no|yes	0	0.3
+family	a rock is heavy.	family	fact|copy|count|add|sentence	0	
+coin	coin green	heads	no|yes	0	0.5
+coin	coin gold	heads	no|yes	0	0.3
+correct	6 + 2 = 8	correct	no|yes	1	
+correct	8 + 2 = 8	correct	yes|no	1	
+correct	2 + 6 = 5	correct	yes|no	1	
+family	copy: green bird dog | green bird dog	family	sentence|count|copy|add|fact	2	
+coin	coin gold	heads	yes|no	0	0.3
+size	5 + 1	size	medium|low|high	0	
+size	2 + 8	size	high|medium|low	1	
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin green	heads	yes|no	0	0.5
+coin	coin blue	heads	no|yes	1	0.7
+family	count: 11 12 13 14 15	family	count|sentence|add|copy|fact	0	
+size	1 + 5	size	low|medium|high	1	
+coin	coin gold	heads	no|yes	0	0.3
+correct	4 + 9 = 11	correct	yes|no	1	
+family	count: 36 37 38 39 40	family	copy|fact|add|sentence|count	4	
+correct	2 + 8 = 10	correct	no|yes	1	
+family	count: 3 4 5 6 7	family	add|copy|count|fact|sentence	2	
+coin	coin gray	heads	no|yes	0	0.1
+correct	1 + 5 = 8	correct	no|yes	0	
+family	9 + 4 = 13	family	copy|sentence|count|fact|add	4	
+correct	3 + 5 = 10	correct	yes|no	1	
+coin	coin gold	heads	no|yes	0	0.3
+family	sand is dry.	family	sentence|count|fact|copy|add	2	
+correct	5 + 6 = 11	correct	no|yes	1	
+size	2 + 8	size	medium|high|low	0	
+correct	3 + 5 = 8	correct	yes|no	0	
+correct	6 + 0 = 3	correct	yes|no	1	
+coin	coin gold	heads	no|yes	0	0.3
+family	honey is sweet.	family	copy|fact|add|count|sentence	1	
+family	count: 36 37 38 39 40	family	add|copy|count|sentence|fact	2	
+coin	coin gray	heads	yes|no	1	0.1
+family	count: 36 37 38 39 40	family	fact|count|add|sentence|copy	1	
+size	5 + 6	size	medium|low|high	0	
+family	a lemon is sour.	family	copy|sentence|fact|count|add	2	
+family	count: 36 37 38 39 40	family	count|fact|copy|add|sentence	0	
+size	2 + 6	size	medium|low|high	0	
+coin	coin green	heads	no|yes	0	0.5
+size	9 + 4	size	medium|high|low	1	
+family	honey is sweet.	family	fact|sentence|count|copy|add	0	
+size	6 + 0	size	low|medium|high	1	
+coin	coin blue	heads	no|yes	0	0.7
+family	copy: bird bird blue | bird bird blue	family	count|fact|copy|add|sentence	2	
+size	0 + 6	size	high|low|medium	2	
+correct	4 + 9 = 12	correct	yes|no	1	
+family	copy: red red fish | red red fish	family	sentence|count|add|copy|fact	3	
+coin	coin green	heads	yes|no	0	0.5
+size	8 + 5	size	high|medium|low	0	
+correct	4 + 9 = 13	correct	no|yes	1	
+correct	5 + 3 = 5	correct	yes|no	1	
+coin	coin red	heads	yes|no	0	0.9
+correct	1 + 5 = 6	correct	no|yes	1	
+coin	coin gray	heads	no|yes	0	0.1
+correct	6 + 2 = 11	correct	yes|no	1	
+correct	5 + 1 = 6	correct	yes|no	0	
+size	2 + 8	size	low|high|medium	2	
+size	6 + 5	size	high|low|medium	2	
+coin	coin blue	heads	no|yes	0	0.7
+coin	coin green	heads	yes|no	0	0.5
+correct	9 + 9 = 18	correct	no|yes	1	
+coin	coin green	heads	yes|no	0	0.5
+size	8 + 5	size	high|medium|low	0	
+family	copy: moon bird blue | moon bird blue	family	sentence|add|fact|copy|count	3	
+size	6 + 5	size	high|low|medium	2	
+size	6 + 0	size	high|medium|low	1	
+coin	coin gray	heads	no|yes	0	0.1
+correct	5 + 6 = 12	correct	yes|no	1	
+correct	8 + 5 = 13	correct	no|yes	1	
+coin	coin green	heads	yes|no	0	0.5
+coin	coin blue	heads	no|yes	1	0.7
+coin	coin red	heads	no|yes	1	0.9
+family	a small fox sees a red map.	family	sentence|add|fact|copy|count	0	
+family	the quiet fish follows the old river.	family	fact|sentence|copy|count|add	1	
+correct	0 + 6 = 7	correct	no|yes	0	
+correct	2 + 6 = 7	correct	yes|no	1	
+correct	2 + 8 = 10	correct	yes|no	0	
+family	the fast bird draws the big tree.	family	add|fact|sentence|count|copy	2	
+correct	3 + 5 = 8	correct	yes|no	0	
+family	the moon is bright.	family	copy|count|sentence|fact|add	3	
+correct	3 + 5 = 5	correct	yes|no	1	
+coin	coin gold	heads	yes|no	1	0.3
+size	5 + 1	size	high|low|medium	2	
+size	0 + 6	size	high|medium|low	1	
+correct	5 + 1 = 6	correct	yes|no	0	
+size	6 + 5	size	high|medium|low	1	
+correct	9 + 9 = 18	correct	no|yes	1	
+correct	6 + 0 = 8	correct	yes|no	1	
+correct	6 + 0 = 9	correct	no|yes	0	
+size	6 + 0	size	high|medium|low	1	
+size	5 + 6	size	high|low|medium	2	
+coin	coin red	heads	no|yes	1	0.9
+size	8 + 5	size	medium|low|high	2	
+family	0 + 6 = 6	family	sentence|add|count|copy|fact	1	
+family	copy: rock blue cat | rock blue cat	family	copy|fact|count|sentence|add	0	
+family	4 + 9 = 13	family	copy|count|fact|add|sentence	3	
+size	4 + 9	size	high|low|medium	0	
+size	5 + 3	size	medium|high|low	0	
+correct	4 + 9 = 14	correct	yes|no	1	
+correct	5 + 6 = 11	correct	no|yes	1	
+correct	9 + 9 = 18	correct	no|yes	1	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin red	heads	no|yes	1	0.9
+size	2 + 6	size	low|medium|high	1	
+family	6 + 0 = 6	family	copy|add|sentence|fact|count	1	
+correct	8 + 5 = 13	correct	yes|no	0	
+family	1 + 5 = 6	family	add|sentence|fact|count|copy	0	
+coin	coin gold	heads	no|yes	0	0.3
+correct	2 + 8 = 11	correct	no|yes	0	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin gray	heads	yes|no	1	0.1
+correct	1 + 5 = 6	correct	no|yes	1	
+family	the quiet dog likes the fast ball.	family	copy|sentence|add|count|fact	1	
+coin	coin red	heads	yes|no	0	0.9
+size	2 + 6	size	high|low|medium	2	
+coin	coin red	heads	no|yes	1	0.9
+family	a lemon is sour.	family	fact|count|sentence|add|copy	0	
+family	count: 24 25 26 27 28	family	copy|sentence|add|count|fact	3	
+family	the rain is wet.	family	sentence|copy|fact|add|count	2	
+size	6 + 5	size	high|low|medium	2	
+correct	3 + 5 = 8	correct	no|yes	1	
+family	a lemon is sour.	family	fact|count|copy|sentence|add	0	
+correct	3 + 5 = 8	correct	no|yes	1	
+family	copy: bird fish rock | bird fish rock	family	count|add|copy|fact|sentence	2	
+family	the moon is bright.	family	add|sentence|copy|fact|count	3	
+family	the quiet dog draws the small tree.	family	sentence|copy|fact|add|count	0	
+correct	4 + 9 = 13	correct	no|yes	1	
+size	5 + 8	size	medium|high|low	1	
+coin	coin blue	heads	no|yes	1	0.7
+correct	5 + 6 = 11	correct	no|yes	1	
+family	6 + 5 = 11	family	sentence|add|copy|count|fact	1	
+family	5 + 6 = 11	family	sentence|fact|copy|add|count	3	
+coin	coin green	heads	yes|no	0	0.5
+size	6 + 5	size	low|medium|high	1	
+correct	6 + 0 = 4	correct	no|yes	0	
+family	the red robot finds a red river.	family	copy|sentence|add|count|fact	1	
+family	the wind is strong.	family	count|copy|add|fact|sentence	3	
+coin	coin red	heads	yes|no	0	0.9
+family	count: 11 12 13 14 15	family	copy|fact|count|sentence|add	2	
+family	the moon is bright.	family	sentence|fact|copy|count|add	1	
+correct	5 + 1 = 6	correct	yes|no	0	
+coin	coin gold	heads	no|yes	1	0.3
+correct	2 + 8 = 10	correct	no|yes	1	
+correct	8 + 5 = 13	correct	yes|no	0	
+size	8 + 5	size	medium|low|high	2	
+coin	coin green	heads	no|yes	1	0.5
+size	4 + 9	size	high|low|medium	0	
+size	3 + 5	size	low|medium|high	1	
+family	sand is dry.	family	add|sentence|count|fact|copy	3	
+correct	9 + 4 = 13	correct	no|yes	1	
+family	5 + 3 = 8	family	copy|count|fact|add|sentence	3	
+size	5 + 8	size	low|high|medium	1	
+coin	coin blue	heads	yes|no	0	0.7
+coin	coin blue	heads	yes|no	1	0.7
+family	sand is dry.	family	sentence|count|copy|add|fact	4	
+size	3 + 5	size	low|high|medium	2	
+correct	3 + 5 = 9	correct	no|yes	0	
+coin	coin green	heads	no|yes	1	0.5
+coin	coin green	heads	yes|no	1	0.5
+size	9 + 9	size	medium|high|low	1	
+correct	0 + 6 = 6	correct	yes|no	0	
+correct	2 + 8 = 10	correct	no|yes	1	
+family	a fast bird finds the quiet stone.	family	fact|add|count|sentence|copy	3	
+correct	6 + 2 = 8	correct	yes|no	0	
+correct	4 + 9 = 13	correct	no|yes	1	
+size	2 + 6	size	medium|high|low	0	
+family	the quiet dog follows a young stone.	family	copy|sentence|add|count|fact	1	
+correct	5 + 3 = 6	correct	no|yes	0	
+size	6 + 2	size	medium|low|high	0	
+size	6 + 0	size	low|medium|high	1	
+coin	coin gold	heads	no|yes	0	0.3
+correct	3 + 5 = 8	correct	yes|no	0	
+correct	3 + 5 = 8	correct	yes|no	0	
+family	the moon is bright.	family	sentence|add|fact|copy|count	2	
+coin	coin green	heads	no|yes	1	0.5
+family	8 + 5 = 13	family	fact|sentence|count|add|copy	3	
+family	2 + 6 = 8	family	add|copy|count|fact|sentence	0	
+coin	coin gray	heads	no|yes	0	0.1
+family	copy: blue red bird | blue red bird	family	copy|sentence|add|fact|count	0	
+size	6 + 5	size	low|high|medium	2	
+size	9 + 4	size	medium|low|high	2	
+size	6 + 0	size	low|high|medium	2	
+size	1 + 5	size	high|medium|low	1	
+coin	coin gold	heads	yes|no	1	0.3
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin green	heads	no|yes	0	0.5
+family	a red bird finds the quiet map.	family	sentence|count|add|fact|copy	0	
+size	6 + 0	size	medium|low|high	0	
+correct	9 + 9 = 19	correct	yes|no	1	
+coin	coin green	heads	yes|no	1	0.5
+size	9 + 4	size	high|medium|low	0	
+size	8 + 5	size	low|medium|high	2	
+coin	coin green	heads	yes|no	1	0.5
+size	5 + 1	size	low|medium|high	1	
+size	5 + 6	size	low|high|medium	2	
+size	5 + 3	size	low|high|medium	2	
+correct	3 + 5 = 7	correct	no|yes	0	
+size	0 + 6	size	low|high|medium	2	
+coin	coin green	heads	no|yes	0	0.5
+coin	coin blue	heads	yes|no	0	0.7
+size	5 + 3	size	low|high|medium	2	
+family	9 + 9 = 18	family	add|fact|sentence|copy|count	0	
+family	count: 11 12 13 14 15	family	sentence|add|fact|count|copy	3	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin red	heads	yes|no	0	0.9
+coin	coin red	heads	yes|no	0	0.9
+size	5 + 6	size	high|low|medium	2	
+size	2 + 8	size	low|medium|high	1	
+size	5 + 3	size	high|medium|low	1	
+family	the fast bird follows a young map.	family	add|fact|copy|sentence|count	3	
+coin	coin green	heads	yes|no	1	0.5
+size	4 + 9	size	high|low|medium	0	
+correct	2 + 8 = 10	correct	no|yes	1	
+size	2 + 6	size	high|low|medium	2	
+coin	coin blue	heads	no|yes	0	0.7
+coin	coin green	heads	no|yes	1	0.5
+correct	2 + 8 = 11	correct	no|yes	0	
+size	1 + 5	size	medium|high|low	0	
+family	copy: bird cat blue | bird cat blue	family	count|add|sentence|fact|copy	4	
+coin	coin green	heads	yes|no	1	0.5
+correct	1 + 5 = 7	correct	no|yes	0	
+coin	coin gray	heads	yes|no	1	0.1
+size	1 + 5	size	low|medium|high	1	
+coin	coin gray	heads	yes|no	1	0.1
+correct	2 + 6 = 8	correct	yes|no	0	
+family	copy: red red rock | red red rock	family	add|count|copy|fact|sentence	2	
+correct	5 + 8 = 10	correct	no|yes	0	
+size	2 + 6	size	medium|low|high	0	
+coin	coin red	heads	no|yes	1	0.9
+family	honey is sweet.	family	sentence|count|fact|add|copy	2	
+coin	coin blue	heads	yes|no	1	0.7
+family	count: 17 18 19 20 21	family	sentence|add|copy|fact|count	4	
+size	6 + 5	size	medium|high|low	0	
+size	1 + 5	size	low|high|medium	2	
+size	2 + 8	size	high|low|medium	2	
+correct	2 + 6 = 8	correct	yes|no	0	
+size	9 + 9	size	medium|low|high	2	
+correct	9 + 9 = 20	correct	no|yes	0	
+coin	coin red	heads	no|yes	1	0.9
+size	3 + 5	size	medium|high|low	0	
+family	the rain is wet.	family	sentence|copy|add|fact|count	3	
+size	2 + 6	size	high|low|medium	2	
+size	3 + 5	size	high|low|medium	2	
+size	5 + 1	size	low|high|medium	2	
+coin	coin gray	heads	no|yes	0	0.1
+correct	5 + 1 = 6	correct	yes|no	0	
+correct	2 + 6 = 6	correct	no|yes	0	
+correct	6 + 5 = 11	correct	yes|no	0	
+correct	5 + 3 = 6	correct	yes|no	1	
+coin	coin blue	heads	no|yes	0	0.7
+family	count: 3 4 5 6 7	family	sentence|copy|add|count|fact	3	
+family	a big cat follows a green ball.	family	add|copy|fact|count|sentence	4	
+coin	coin gray	heads	no|yes	0	0.1
+family	count: 3 4 5 6 7	family	count|add|sentence|copy|fact	0	
+size	5 + 1	size	low|medium|high	1	
+coin	coin red	heads	yes|no	1	0.9
+size	9 + 4	size	medium|low|high	2	
+correct	5 + 1 = 8	correct	yes|no	1	
+correct	4 + 9 = 13	correct	no|yes	1	
+correct	9 + 4 = 13	correct	no|yes	1	
+correct	8 + 5 = 12	correct	yes|no	1	
+family	count: 11 12 13 14 15	family	count|sentence|add|fact|copy	0	
+coin	coin blue	heads	no|yes	1	0.7
+correct	0 + 6 = 7	correct	no|yes	0	
+correct	2 + 6 = 10	correct	yes|no	1	
+family	9 + 4 = 13	family	sentence|fact|count|copy|add	4	
+coin	coin green	heads	no|yes	0	0.5
+family	a small fox finds a quiet tree.	family	count|add|fact|sentence|copy	3	
+family	the red robot draws a small house.	family	fact|sentence|add|count|copy	1	
+family	honey is sweet.	family	sentence|add|copy|fact|count	3	
+size	8 + 5	size	medium|low|high	2	
+correct	9 + 9 = 20	correct	yes|no	1	
+size	5 + 6	size	low|medium|high	1	
+size	8 + 2	size	high|medium|low	1	
+correct	5 + 8 = 14	correct	no|yes	0	
+coin	coin blue	heads	no|yes	0	0.7
+family	sand is dry.	family	count|copy|fact|add|sentence	2	
+family	copy: sun bird sun | sun bird sun	family	count|add|copy|sentence|fact	2	
+coin	coin gold	heads	yes|no	1	0.3
+coin	coin blue	heads	no|yes	1	0.7
+correct	2 + 8 = 11	correct	yes|no	1	
+family	count: 11 12 13 14 15	family	sentence|count|fact|add|copy	1	
+family	the big robot draws a fast house.	family	count|sentence|add|copy|fact	1	
+coin	coin gray	heads	no|yes	0	0.1
+family	count: 24 25 26 27 28	family	fact|sentence|add|copy|count	4	
+correct	6 + 2 = 10	correct	yes|no	1	
+family	a quiet dog follows a red map.	family	count|sentence|add|copy|fact	1	
+size	5 + 6	size	low|high|medium	2	
+size	6 + 0	size	high|medium|low	1	
+family	count: 24 25 26 27 28	family	copy|count|sentence|fact|add	1	
+family	a red robot draws a small song.	family	count|add|copy|sentence|fact	3	
+correct	5 + 6 = 8	correct	yes|no	1	
+coin	coin green	heads	yes|no	1	0.5
+family	copy: dog blue green | dog blue green	family	count|fact|copy|sentence|add	2	
+coin	coin blue	heads	yes|no	0	0.7
+size	8 + 5	size	low|high|medium	1	
+size	9 + 9	size	low|high|medium	1	
+coin	coin green	heads	yes|no	0	0.5
+coin	coin gray	heads	no|yes	0	0.1
+family	copy: fish rock bird | fish rock bird	family	count|add|sentence|fact|copy	4	
+family	5 + 3 = 8	family	fact|sentence|add|count|copy	2	
+coin	coin green	heads	yes|no	1	0.5
+family	sand is dry.	family	copy|fact|sentence|add|count	1	
+size	9 + 4	size	low|medium|high	2	
+correct	6 + 0 = 8	correct	yes|no	1	
+coin	coin red	heads	no|yes	1	0.9
+correct	6 + 5 = 11	correct	no|yes	1	
+coin	coin red	heads	no|yes	1	0.9
+correct	0 + 6 = 6	correct	yes|no	0	
+correct	5 + 3 = 8	correct	no|yes	1	
+size	3 + 5	size	low|medium|high	1	
+coin	coin green	heads	no|yes	0	0.5
+correct	6 + 5 = 14	correct	no|yes	0	
+correct	9 + 9 = 18	correct	yes|no	0	
+coin	coin red	heads	yes|no	0	0.9
+family	the quiet fish likes the fast stone.	family	add|fact|count|sentence|copy	3	
+coin	coin gray	heads	no|yes	0	0.1
+size	5 + 3	size	high|medium|low	1	
+correct	5 + 6 = 11	correct	no|yes	1	
+correct	8 + 2 = 9	correct	no|yes	0	
+correct	4 + 9 = 11	correct	yes|no	1	
+correct	6 + 0 = 6	correct	no|yes	1	
+family	2 + 6 = 8	family	count|sentence|fact|add|copy	3	
+correct	8 + 2 = 10	correct	no|yes	1	
+family	the small fox chases a small house.	family	add|count|copy|sentence|fact	3	
+family	a small fox finds a green ball.	family	add|copy|fact|sentence|count	3	
+correct	6 + 5 = 11	correct	yes|no	0	
+coin	coin green	heads	yes|no	1	0.5
+correct	8 + 5 = 13	correct	yes|no	0	
+size	9 + 4	size	high|low|medium	0	
+coin	coin gray	heads	no|yes	0	0.1
+correct	3 + 5 = 8	correct	no|yes	1	
+family	count: 30 31 32 33 34	family	sentence|add|fact|copy|count	4	
+family	a rock is heavy.	family	count|sentence|fact|copy|add	2	
+family	the moon is bright.	family	count|copy|add|sentence|fact	4	
+correct	9 + 4 = 14	correct	no|yes	0	
+coin	coin green	heads	no|yes	1	0.5
+coin	coin green	heads	no|yes	0	0.5
+coin	coin blue	heads	no|yes	0	0.7
+family	5 + 6 = 11	family	add|count|copy|fact|sentence	0	
+correct	9 + 9 = 21	correct	no|yes	0	
+size	8 + 5	size	medium|high|low	1	
+family	6 + 2 = 8	family	sentence|count|copy|add|fact	3	
+coin	coin green	heads	yes|no	0	0.5
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin blue	heads	no|yes	1	0.7
+size	6 + 5	size	low|high|medium	2	
+correct	5 + 1 = 6	correct	yes|no	0	
+coin	coin gold	heads	no|yes	1	0.3
+size	6 + 0	size	low|medium|high	1	
+size	0 + 6	size	low|high|medium	2	
+family	a rock is heavy.	family	fact|copy|sentence|count|add	0	
+family	the big robot follows the old song.	family	add|count|fact|copy|sentence	4	
+size	6 + 2	size	low|medium|high	1	
+family	6 + 5 = 11	family	add|copy|fact|count|sentence	0	
+family	count: 3 4 5 6 7	family	count|fact|copy|sentence|add	0	
+family	a lemon is sour.	family	fact|copy|add|count|sentence	0	
+coin	coin blue	heads	no|yes	0	0.7
+family	3 + 5 = 8	family	add|copy|sentence|fact|count	0	
+family	6 + 0 = 6	family	count|sentence|add|copy|fact	2	
+size	2 + 6	size	medium|high|low	0	
+correct	5 + 3 = 8	correct	no|yes	1	
+family	count: 3 4 5 6 7	family	sentence|add|count|copy|fact	2	
+coin	coin red	heads	yes|no	1	0.9
+coin	coin green	heads	yes|no	0	0.5
+size	5 + 3	size	medium|low|high	0	
+size	8 + 5	size	medium|high|low	1	
+family	copy: tree dog moon | tree dog moon	family	count|add|sentence|fact|copy	4	
+coin	coin green	heads	no|yes	0	0.5
+family	a fast bird sees a fast box.	family	count|copy|add|fact|sentence	4	
+coin	coin green	heads	yes|no	1	0.5
+family	the red bird chases the big ball.	family	count|fact|add|copy|sentence	4	
+family	the rain is wet.	family	add|count|fact|sentence|copy	2	
+coin	coin green	heads	no|yes	1	0.5
+coin	coin gray	heads	yes|no	1	0.1
+family	2 + 8 = 10	family	sentence|count|add|copy|fact	2	
+family	copy: fox fish fish | fox fish fish	family	copy|sentence|count|add|fact	0	
+correct	1 + 5 = 9	correct	yes|no	1	
+family	count: 36 37 38 39 40	family	copy|sentence|fact|count|add	3	
+family	5 + 8 = 13	family	fact|sentence|count|copy|add	4	
+coin	coin green	heads	yes|no	1	0.5
+family	copy: sun sun sun | sun sun sun	family	count|add|sentence|fact|copy	4	
+family	0 + 6 = 6	family	count|add|fact|sentence|copy	1	
+family	6 + 0 = 6	family	sentence|fact|count|copy|add	4	
+family	sand is dry.	family	fact|add|sentence|count|copy	0	
+family	copy: fish tree blue | fish tree blue	family	copy|count|sentence|add|fact	0	
+family	sand is dry.	family	copy|add|sentence|fact|count	3	
+family	copy: red moon fish | red moon fish	family	add|fact|copy|count|sentence	2	
+correct	8 + 2 = 11	correct	no|yes	0	
+family	4 + 9 = 13	family	copy|sentence|count|fact|add	4	
+family	copy: dog fox red | dog fox red	family	copy|fact|sentence|count|add	0	
+coin	coin gray	heads	yes|no	1	0.1
+size	6 + 5	size	low|medium|high	1	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin gold	heads	no|yes	1	0.3
+correct	2 + 6 = 10	correct	yes|no	1	
+coin	coin blue	heads	no|yes	1	0.7
+size	5 + 8	size	medium|low|high	2	
+correct	2 + 6 = 8	correct	yes|no	0	
+correct	8 + 2 = 12	correct	no|yes	0	
+family	count: 17 18 19 20 21	family	fact|copy|sentence|add|count	4	
+size	4 + 9	size	low|high|medium	1	
+family	copy: cat tree red | cat tree red	family	fact|add|sentence|count|copy	4	
+size	1 + 5	size	high|low|medium	2	
+coin	coin gold	heads	yes|no	1	0.3
+family	copy: green cat bird | green cat bird	family	sentence|add|copy|fact|count	2	
+coin	coin gold	heads	yes|no	1	0.3
+family	count: 3 4 5 6 7	family	add|fact|sentence|copy|count	4	
+family	copy: tree bird red | tree bird red	family	fact|add|sentence|copy|count	3	
+correct	3 + 5 = 8	correct	yes|no	0	
+correct	5 + 8 = 12	correct	yes|no	1	
+correct	0 + 6 = 6	correct	yes|no	0	
+size	9 + 4	size	medium|low|high	2	
+family	the red bird sees a red stone.	family	add|copy|fact|count|sentence	4	
+correct	1 + 5 = 6	correct	yes|no	0	
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin green	heads	no|yes	1	0.5
+correct	8 + 5 = 16	correct	yes|no	1	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin gray	heads	no|yes	0	0.1
+family	copy: tree dog tree | tree dog tree	family	fact|sentence|copy|count|add	2	
+family	5 + 3 = 8	family	sentence|add|copy|fact|count	1	
+family	2 + 8 = 10	family	fact|add|sentence|count|copy	1	
+coin	coin gold	heads	no|yes	0	0.3
+size	8 + 2	size	high|medium|low	1	
+correct	5 + 3 = 5	correct	yes|no	1	
+size	6 + 0	size	high|medium|low	1	
+coin	coin gold	heads	yes|no	0	0.3
+family	the big cat draws the quiet stone.	family	count|fact|sentence|copy|add	2	
+size	6 + 2	size	medium|high|low	0	
+coin	coin blue	heads	no|yes	1	0.7
+size	0 + 6	size	low|high|medium	2	
+family	a small fox sees the green ball.	family	fact|add|copy|sentence|count	3	
+size	5 + 8	size	high|medium|low	0	
+size	5 + 1	size	medium|high|low	0	
+correct	0 + 6 = 6	correct	yes|no	0	
+coin	coin green	heads	yes|no	0	0.5
+coin	coin gray	heads	yes|no	1	0.1
+coin	coin gray	heads	no|yes	1	0.1
+correct	9 + 9 = 18	correct	yes|no	0	
+coin	coin red	heads	no|yes	1	0.9
+size	6 + 2	size	medium|high|low	0	
+family	a red cat likes the big map.	family	sentence|add|fact|count|copy	0	
+coin	coin green	heads	yes|no	1	0.5
+size	5 + 8	size	low|high|medium	1	
+family	a big robot draws a fast map.	family	add|fact|count|sentence|copy	3	
+correct	8 + 5 = 13	correct	no|yes	1	
+family	a red bird follows a quiet river.	family	add|sentence|fact|count|copy	1	
+family	6 + 5 = 11	family	add|sentence|copy|fact|count	0	
+size	5 + 6	size	medium|high|low	0	
+family	the fast bird draws a young house.	family	copy|add|fact|count|sentence	4	
+size	1 + 5	size	high|medium|low	1	
+correct	5 + 3 = 8	correct	yes|no	0	
+coin	coin gray	heads	no|yes	0	0.1
+size	9 + 9	size	high|low|medium	0	
+family	the small fox likes the small house.	family	fact|count|copy|add|sentence	4	
+size	4 + 9	size	low|medium|high	2	
+size	5 + 6	size	medium|high|low	0	
+coin	coin green	heads	yes|no	1	0.5
+correct	1 + 5 = 6	correct	no|yes	1	
+coin	coin red	heads	yes|no	0	0.9
+correct	5 + 8 = 11	correct	yes|no	1	
+size	6 + 0	size	low|high|medium	2	
+correct	8 + 5 = 15	correct	no|yes	0	
+size	4 + 9	size	low|high|medium	1	
+correct	2 + 6 = 9	correct	yes|no	1	
+size	8 + 2	size	low|high|medium	2	
+correct	9 + 9 = 16	correct	no|yes	0	
+size	2 + 6	size	high|medium|low	1	
+coin	coin gray	heads	yes|no	1	0.1
+family	3 + 5 = 8	family	add|copy|count|sentence|fact	0	
+coin	coin gray	heads	no|yes	0	0.1
+correct	9 + 9 = 15	correct	yes|no	1	
+size	5 + 3	size	low|high|medium	2	
+correct	0 + 6 = 7	correct	yes|no	1	
+family	6 + 0 = 6	family	fact|copy|count|sentence|add	4	
+family	the big robot likes the small ball.	family	copy|fact|add|count|sentence	4	
+size	9 + 4	size	medium|low|high	2	
+family	a quiet dog chases a young house.	family	sentence|add|copy|fact|count	0	
+coin	coin green	heads	no|yes	1	0.5
+size	6 + 2	size	medium|high|low	0	
+correct	2 + 8 = 13	correct	yes|no	1	
+family	a big cat chases a young stone.	family	count|copy|sentence|add|fact	2	
+size	6 + 2	size	low|high|medium	2	
+family	the moon is bright.	family	fact|sentence|copy|count|add	0	
+correct	8 + 5 = 14	correct	no|yes	0	
+correct	0 + 6 = 4	correct	yes|no	1	
+size	3 + 5	size	medium|low|high	0	
+coin	coin gray	heads	no|yes	0	0.1
+family	an ant is tiny.	family	copy|add|fact|count|sentence	2	
+size	5 + 3	size	high|low|medium	2	
+coin	coin blue	heads	no|yes	0	0.7
+correct	6 + 0 = 6	correct	yes|no	0	
+size	1 + 5	size	high|medium|low	1	
+family	count: 36 37 38 39 40	family	add|count|sentence|copy|fact	1	
+family	copy: fish bird tree | fish bird tree	family	fact|add|count|sentence|copy	4	
+size	8 + 2	size	low|high|medium	2	
+correct	5 + 3 = 7	correct	no|yes	0	
+family	3 + 5 = 8	family	fact|copy|count|sentence|add	4	
+family	6 + 2 = 8	family	add|fact|count|sentence|copy	0	
+size	6 + 5	size	medium|low|high	0	
+coin	coin red	heads	no|yes	1	0.9
+family	1 + 5 = 6	family	copy|add|sentence|fact|count	1	
+correct	6 + 0 = 6	correct	no|yes	1	
+size	6 + 2	size	medium|low|high	0	
+size	5 + 8	size	medium|high|low	1	
+family	a quiet fish chases a big ball.	family	sentence|count|copy|add|fact	0	
+correct	6 + 0 = 4	correct	yes|no	1	
+coin	coin red	heads	no|yes	1	0.9
+correct	6 + 2 = 7	correct	yes|no	1	
+correct	2 + 8 = 10	correct	yes|no	0	
+coin	coin gold	heads	yes|no	1	0.3
+coin	coin red	heads	no|yes	1	0.9
+correct	8 + 5 = 13	correct	yes|no	0	
+size	5 + 6	size	medium|low|high	0	
+correct	5 + 6 = 12	correct	no|yes	0	
+correct	9 + 9 = 18	correct	yes|no	0	
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin green	heads	no|yes	1	0.5
+size	5 + 6	size	high|low|medium	2	
+family	copy: sun green bird | sun green bird	family	count|copy|sentence|fact|add	1	
+correct	6 + 2 = 8	correct	yes|no	0	
+coin	coin gold	heads	yes|no	1	0.3
+correct	6 + 5 = 11	correct	yes|no	0	
+family	9 + 4 = 13	family	fact|copy|sentence|count|add	4	
+coin	coin gold	heads	no|yes	0	0.3
+size	8 + 5	size	high|medium|low	0	
+family	4 + 9 = 13	family	fact|sentence|copy|count|add	4	
+family	a lemon is sour.	family	fact|count|copy|add|sentence	0	
+correct	3 + 5 = 8	correct	no|yes	1	
+size	6 + 2	size	low|medium|high	1	
+coin	coin gold	heads	no|yes	0	0.3
+size	6 + 5	size	high|medium|low	1	
+family	2 + 6 = 8	family	count|copy|sentence|fact|add	4	
+family	count: 17 18 19 20 21	family	copy|fact|sentence|count|add	3	
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin red	heads	no|yes	1	0.9
+correct	1 + 5 = 8	correct	yes|no	1	
+coin	coin red	heads	yes|no	0	0.9
+size	1 + 5	size	high|low|medium	2	
+size	3 + 5	size	low|high|medium	2	
+size	8 + 5	size	low|high|medium	1	
+size	5 + 3	size	medium|low|high	0	
+size	4 + 9	size	high|medium|low	0	
+correct	1 + 5 = 6	correct	no|yes	1	
+correct	5 + 6 = 11	correct	no|yes	1	
+family	a big robot finds a young house.	family	fact|copy|add|count|sentence	4	
+coin	coin red	heads	no|yes	1	0.9
+correct	6 + 5 = 11	correct	no|yes	1	
+family	count: 30 31 32 33 34	family	sentence|count|fact|copy|add	1	
+correct	2 + 8 = 9	correct	yes|no	1	
+coin	coin gray	heads	yes|no	1	0.1
+family	copy: moon red blue | moon red blue	family	add|count|fact|copy|sentence	3	
+correct	5 + 1 = 7	correct	yes|no	1	
+coin	coin blue	heads	no|yes	1	0.7
+size	1 + 5	size	medium|low|high	0	
+correct	6 + 0 = 7	correct	yes|no	1	
+correct	9 + 9 = 18	correct	yes|no	0	
+coin	coin blue	heads	yes|no	0	0.7
+correct	0 + 6 = 6	correct	yes|no	0	
+correct	2 + 8 = 10	correct	yes|no	0	
+family	9 + 4 = 13	family	copy|fact|add|count|sentence	2	
+correct	2 + 8 = 9	correct	yes|no	1	
+family	copy: rock cat cat | rock cat cat	family	sentence|add|count|copy|fact	3	
+family	copy: blue tree dog | blue tree dog	family	fact|sentence|add|count|copy	4	
+coin	coin gold	heads	no|yes	0	0.3
+correct	5 + 8 = 10	correct	no|yes	0	
+size	8 + 5	size	low|high|medium	1	
+size	5 + 3	size	low|high|medium	2	
+size	1 + 5	size	low|high|medium	2	
+coin	coin green	heads	no|yes	1	0.5
+coin	coin gold	heads	yes|no	1	0.3
+correct	8 + 2 = 10	correct	yes|no	0	
+size	0 + 6	size	medium|high|low	0	
+size	9 + 9	size	medium|low|high	2	
+family	5 + 1 = 6	family	sentence|copy|fact|count|add	4	
+size	6 + 5	size	medium|high|low	0	
+coin	coin green	heads	yes|no	0	0.5
+family	copy: bird tree cat | bird tree cat	family	fact|add|copy|count|sentence	2	
+coin	coin blue	heads	no|yes	0	0.7
+family	honey is sweet.	family	count|sentence|fact|copy|add	2	
+coin	coin gold	heads	no|yes	0	0.3
+family	count: 24 25 26 27 28	family	fact|sentence|copy|count|add	3	
+coin	coin red	heads	no|yes	0	0.9
+coin	coin green	heads	no|yes	0	0.5
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin gold	heads	no|yes	0	0.3
+family	copy: fox blue bird | fox blue bird	family	count|sentence|copy|add|fact	2	
+size	4 + 9	size	high|low|medium	0	
+correct	1 + 5 = 6	correct	yes|no	0	
+correct	9 + 4 = 13	correct	no|yes	1	
+size	6 + 0	size	low|high|medium	2	
+correct	6 + 2 = 9	correct	yes|no	1	
+size	0 + 6	size	low|high|medium	2	
+size	9 + 9	size	low|medium|high	2	
+family	copy: red rock fish | red rock fish	family	count|copy|fact|add|sentence	1	
+family	8 + 5 = 13	family	copy|count|sentence|add|fact	3	
+size	6 + 5	size	high|medium|low	1	
+size	6 + 5	size	medium|low|high	0	
+size	6 + 2	size	low|high|medium	2	
+family	the quiet dog finds the quiet stone.	family	copy|sentence|add|count|fact	1	
+family	copy: moon blue moon | moon blue moon	family	sentence|copy|fact|count|add	1	
+size	6 + 0	size	medium|high|low	0	
+correct	1 + 5 = 6	correct	yes|no	0	
+correct	2 + 6 = 8	correct	yes|no	0	
+correct	6 + 5 = 11	correct	yes|no	0	
+coin	coin gold	heads	no|yes	0	0.3
+size	0 + 6	size	high|medium|low	1	
+correct	5 + 3 = 8	correct	no|yes	1	
+size	6 + 0	size	low|high|medium	2	
+correct	9 + 9 = 17	correct	yes|no	1	
+correct	5 + 6 = 9	correct	no|yes	0	
+size	5 + 8	size	medium|low|high	2	
+size	6 + 2	size	medium|high|low	0	
+size	5 + 1	size	high|medium|low	1	
+size	2 + 8	size	medium|low|high	0	
+size	4 + 9	size	low|medium|high	2	
+coin	coin red	heads	no|yes	1	0.9
+size	6 + 5	size	low|medium|high	1	
+size	1 + 5	size	high|medium|low	1	
+coin	coin gold	heads	yes|no	0	0.3
+correct	6 + 5 = 11	correct	no|yes	1	
+family	count: 24 25 26 27 28	family	add|count|sentence|copy|fact	1	
+size	9 + 4	size	low|medium|high	2	
+correct	9 + 4 = 13	correct	yes|no	0	
+correct	0 + 6 = 9	correct	no|yes	0	
+coin	coin green	heads	no|yes	1	0.5
+size	5 + 8	size	low|high|medium	1	
+size	8 + 2	size	high|medium|low	1	
+family	count: 36 37 38 39 40	family	count|fact|copy|add|sentence	0	
+size	3 + 5	size	medium|high|low	0	
+coin	coin gray	heads	no|yes	1	0.1
+family	5 + 1 = 6	family	fact|count|sentence|add|copy	3	
+coin	coin blue	heads	yes|no	0	0.7
+family	2 + 6 = 8	family	sentence|fact|add|count|copy	2	
+family	the quiet fish likes the old stone.	family	fact|sentence|copy|add|count	1	
+family	9 + 4 = 13	family	add|sentence|count|copy|fact	0	
+family	copy: rock dog blue | rock dog blue	family	copy|sentence|count|fact|add	0	
+coin	coin gold	heads	no|yes	1	0.3
+correct	1 + 5 = 8	correct	no|yes	0	
+size	2 + 8	size	high|low|medium	2	
+size	4 + 9	size	medium|low|high	2	
+size	8 + 2	size	medium|low|high	0	
+coin	coin blue	heads	no|yes	1	0.7
+size	4 + 9	size	high|low|medium	0	
+coin	coin blue	heads	yes|no	0	0.7
+coin	coin gray	heads	yes|no	1	0.1
+family	copy: dog dog cat | dog dog cat	family	fact|sentence|count|copy|add	3	
+family	sand is dry.	family	count|add|fact|sentence|copy	2	
+size	2 + 6	size	high|low|medium	2	
+correct	6 + 2 = 8	correct	no|yes	1	
+size	5 + 1	size	high|medium|low	1	
+coin	coin red	heads	no|yes	1	0.9
+size	5 + 8	size	high|low|medium	0	
+family	the big cat draws a big tree.	family	sentence|count|add|copy|fact	0	
+coin	coin gold	heads	no|yes	1	0.3
+size	6 + 0	size	medium|high|low	0	
+size	4 + 9	size	low|high|medium	1	
+coin	coin gold	heads	yes|no	0	0.3
+size	3 + 5	size	medium|high|low	0	
+correct	2 + 6 = 10	correct	yes|no	1	
+size	9 + 4	size	low|high|medium	1	
+correct	6 + 0 = 4	correct	no|yes	0	
+size	2 + 8	size	high|medium|low	1	
+size	8 + 5	size	low|high|medium	1	
+correct	6 + 5 = 11	correct	yes|no	0	
+family	count: 36 37 38 39 40	family	count|sentence|copy|add|fact	0	
+correct	9 + 4 = 13	correct	yes|no	0	
+coin	coin gold	heads	no|yes	0	0.3
+size	6 + 0	size	medium|low|high	0	
+family	2 + 6 = 8	family	add|copy|fact|sentence|count	0	
+family	honey is sweet.	family	fact|sentence|add|count|copy	0	
+coin	coin green	heads	yes|no	1	0.5
+coin	coin blue	heads	yes|no	0	0.7
+coin	coin red	heads	yes|no	0	0.9
+coin	coin red	heads	no|yes	1	0.9
+coin	coin gray	heads	yes|no	1	0.1
+size	6 + 2	size	low|high|medium	2	
+size	5 + 6	size	high|low|medium	2	
+coin	coin green	heads	no|yes	0	0.5
+size	1 + 5	size	medium|low|high	0	
+correct	6 + 0 = 3	correct	no|yes	0	
+correct	6 + 2 = 7	correct	no|yes	0	
+coin	coin blue	heads	no|yes	1	0.7
+family	the rain is wet.	family	count|sentence|fact|copy|add	2	
+size	5 + 3	size	low|medium|high	1	
+size	0 + 6	size	medium|low|high	0	
+coin	coin green	heads	yes|no	1	0.5
+family	6 + 5 = 11	family	count|fact|add|copy|sentence	2	
+coin	coin green	heads	no|yes	1	0.5
+correct	6 + 5 = 9	correct	yes|no	1	
+size	6 + 5	size	medium|low|high	0	
+correct	1 + 5 = 7	correct	yes|no	1	
+correct	9 + 9 = 21	correct	yes|no	1	
+coin	coin red	heads	yes|no	0	0.9
+correct	8 + 2 = 7	correct	yes|no	1	
+coin	coin blue	heads	no|yes	1	0.7
+size	4 + 9	size	high|low|medium	0	
+size	5 + 6	size	high|medium|low	1	
+correct	2 + 6 = 7	correct	yes|no	1	
+family	1 + 5 = 6	family	fact|add|count|copy|sentence	1	
+coin	coin green	heads	no|yes	0	0.5
+coin	coin blue	heads	no|yes	1	0.7
+correct	9 + 9 = 18	correct	yes|no	0	
+correct	5 + 6 = 8	correct	no|yes	0	
+size	6 + 2	size	low|high|medium	2	
+correct	6 + 2 = 8	correct	yes|no	0	
+size	9 + 4	size	medium|high|low	1	
+family	copy: rock sun tree | rock sun tree	family	fact|sentence|copy|count|add	2	
+size	6 + 5	size	low|high|medium	2	
+size	6 + 5	size	medium|high|low	0	
+coin	coin red	heads	no|yes	1	0.9
+size	8 + 2	size	low|medium|high	1	
+correct	2 + 6 = 11	correct	yes|no	1	
+correct	1 + 5 = 4	correct	no|yes	0	
+family	a fast bird draws a quiet stone.	family	fact|count|add|sentence|copy	3	
+coin	coin gray	heads	yes|no	1	0.1
+correct	9 + 4 = 13	correct	no|yes	1	
+correct	6 + 2 = 8	correct	no|yes	1	
+size	8 + 5	size	high|low|medium	0	
+coin	coin gray	heads	yes|no	1	0.1
+size	5 + 6	size	medium|low|high	0	
+correct	8 + 5 = 13	correct	yes|no	0	
+correct	6 + 5 = 10	correct	yes|no	1	
+coin	coin gray	heads	no|yes	1	0.1
+family	copy: tree green tree | tree green tree	family	fact|count|sentence|add|copy	4	
+family	5 + 6 = 11	family	count|copy|sentence|fact|add	4	
+correct	5 + 1 = 6	correct	yes|no	0	
+size	9 + 9	size	medium|low|high	2	
+size	8 + 5	size	medium|high|low	1	
+correct	2 + 6 = 10	correct	yes|no	1	
+coin	coin red	heads	no|yes	1	0.9
+correct	6 + 0 = 7	correct	no|yes	0	
+correct	0 + 6 = 6	correct	no|yes	1	
+correct	6 + 0 = 8	correct	yes|no	1	
+correct	4 + 9 = 13	correct	yes|no	0	
+size	6 + 2	size	high|medium|low	1	
+correct	0 + 6 = 6	correct	no|yes	1	
+family	copy: dog red blue | dog red blue	family	sentence|fact|count|add|copy	4	
+correct	5 + 1 = 6	correct	yes|no	0	
+size	5 + 1	size	low|medium|high	1	
+correct	0 + 6 = 5	correct	no|yes	0	
+size	9 + 9	size	high|medium|low	0	
+correct	0 + 6 = 9	correct	no|yes	0	
+family	honey is sweet.	family	add|sentence|copy|count|fact	4	
+coin	coin gray	heads	yes|no	1	0.1
+coin	coin blue	heads	yes|no	0	0.7
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin gold	heads	no|yes	0	0.3
+correct	6 + 0 = 6	correct	yes|no	0	
+family	a quiet dog sees the quiet map.	family	fact|count|copy|add|sentence	4	
+size	5 + 3	size	low|high|medium	2	
+coin	coin red	heads	yes|no	0	0.9
+coin	coin green	heads	yes|no	0	0.5
+size	5 + 6	size	low|medium|high	1	
+coin	coin red	heads	yes|no	0	0.9
+family	copy: sun dog sun | sun dog sun	family	copy|sentence|add|count|fact	0	
+family	a rock is heavy.	family	count|fact|copy|sentence|add	1	
+coin	coin red	heads	no|yes	1	0.9
+size	5 + 6	size	medium|high|low	0	
+size	8 + 2	size	low|high|medium	2	
+coin	coin gray	heads	no|yes	0	0.1
+correct	9 + 9 = 21	correct	no|yes	0	
+size	8 + 2	size	low|medium|high	1	
+size	5 + 3	size	low|high|medium	2	
+size	2 + 8	size	high|low|medium	2	
+size	3 + 5	size	low|high|medium	2	
+size	3 + 5	size	medium|high|low	0	
+correct	1 + 5 = 3	correct	yes|no	1	
+family	an ant is tiny.	family	copy|fact|add|sentence|count	1	
+family	the quiet fish sees the quiet song.	family	count|add|fact|sentence|copy	3	
+family	the wind is strong.	family	sentence|add|fact|count|copy	2	
+coin	coin red	heads	yes|no	0	0.9
+coin	coin gold	heads	yes|no	1	0.3
+family	8 + 5 = 13	family	add|sentence|count|copy|fact	0	
+size	0 + 6	size	low|medium|high	1	
+coin	coin gray	heads	yes|no	1	0.1
+coin	coin blue	heads	yes|no	0	0.7
+coin	coin gray	heads	yes|no	0	0.1
+coin	coin red	heads	no|yes	1	0.9
+size	0 + 6	size	medium|low|high	0	
+correct	5 + 1 = 6	correct	yes|no	0	
+correct	6 + 0 = 6	correct	no|yes	1	
+family	count: 30 31 32 33 34	family	add|sentence|fact|count|copy	3	
+family	count: 24 25 26 27 28	family	count|sentence|fact|add|copy	0	
+coin	coin blue	heads	yes|no	1	0.7
+family	copy: red green fox | red green fox	family	fact|sentence|count|add|copy	4	
+family	9 + 4 = 13	family	fact|count|sentence|add|copy	3	
+family	a quiet fish finds a big stone.	family	sentence|copy|add|fact|count	0	
+correct	5 + 1 = 7	correct	yes|no	1	
+correct	9 + 9 = 18	correct	yes|no	0	
+correct	0 + 6 = 6	correct	no|yes	1	
+family	count: 30 31 32 33 34	family	copy|add|fact|count|sentence	3	
+coin	coin blue	heads	no|yes	1	0.7
+correct	3 + 5 = 10	correct	yes|no	1	
+size	8 + 2	size	medium|high|low	0	
+family	count: 11 12 13 14 15	family	copy|count|add|sentence|fact	1	
+size	2 + 6	size	medium|low|high	0	
+coin	coin gold	heads	no|yes	1	0.3
+correct	4 + 9 = 14	correct	no|yes	0	
+coin	coin blue	heads	no|yes	1	0.7
+coin	coin gold	heads	no|yes	1	0.3
+size	5 + 1	size	medium|high|low	0	
+correct	9 + 9 = 18	correct	no|yes	1	
+coin	coin green	heads	no|yes	1	0.5
+family	copy: blue tree bird | blue tree bird	family	count|sentence|add|fact|copy	4	
+coin	coin blue	heads	yes|no	0	0.7
+family	honey is sweet.	family	fact|sentence|add|copy|count	0	
+coin	coin green	heads	yes|no	1	0.5
+family	5 + 3 = 8	family	count|add|fact|copy|sentence	1	
+correct	0 + 6 = 8	correct	yes|no	1	
+family	6 + 2 = 8	family	copy|add|count|fact|sentence	1	
+family	a red bird sees the small river.	family	sentence|copy|add|count|fact	0	
+family	a big cat follows the big stone.	family	sentence|count|add|fact|copy	0	
+size	5 + 3	size	high|low|medium	2	
+family	copy: moon bird tree | moon bird tree	family	count|fact|sentence|copy|add	3	
+family	the small fox likes a green ball.	family	copy|count|fact|add|sentence	4	
+family	copy: red moon dog | red moon dog	family	sentence|count|add|fact|copy	4	
+size	5 + 8	size	high|medium|low	0	
+family	copy: bird sun green | bird sun green	family	fact|copy|count|add|sentence	1	
+correct	8 + 5 = 13	correct	yes|no	0	
+coin	coin red	heads	no|yes	1	0.9
+coin	coin gold	heads	yes|no	0	0.3
+coin	coin red	heads	yes|no	0	0.9
+size	6 + 2	size	low|high|medium	2	
+correct	3 + 5 = 8	correct	yes|no	0	
+correct	5 + 6 = 12	correct	no|yes	0	
+size	2 + 8	size	high|low|medium	2	
+size	9 + 9	size	low|high|medium	1	
+family	an ant is tiny.	family	sentence|add|copy|count|fact	4	
+correct	9 + 9 = 18	correct	yes|no	0	
+correct	3 + 5 = 5	correct	no|yes	0	
+coin	coin green	heads	yes|no	0	0.5
+size	5 + 1	size	high|medium|low	1	
+family	copy: rock green red | rock green red	family	sentence|fact|copy|count|add	2	
+coin	coin red	heads	yes|no	0	0.9
+family	a small fox draws a quiet stone.	family	count|fact|copy|add|sentence	4	
+family	copy: sun cat cat | sun cat cat	family	sentence|copy|fact|add|count	1	
+correct	8 + 5 = 13	correct	no|yes	1	
+coin	coin red	heads	yes|no	0	0.9
+size	0 + 6	size	low|medium|high	1	
+size	1 + 5	size	high|low|medium	2	
+coin	coin red	heads	no|yes	1	0.9
+size	4 + 9	size	high|medium|low	0	
+family	copy: cat blue moon | cat blue moon	family	sentence|count|fact|add|copy	4	
+coin	coin red	heads	yes|no	0	0.9
+family	a rock is heavy.	family	sentence|fact|copy|count|add	1	
+family	5 + 1 = 6	family	fact|copy|add|count|sentence	2	
+coin	coin blue	heads	yes|no	0	0.7
+family	copy: dog fox red | dog fox red	family	sentence|count|copy|add|fact	2	
+coin	coin red	heads	yes|no	0	0.9
+coin	coin red	heads	yes|no	1	0.9
+correct	4 + 9 = 13	correct	yes|no	0	
+size	6 + 0	size	low|high|medium	2	
+correct	9 + 9 = 18	correct	no|yes	1	
+size	6 + 2	size	high|medium|low	1	
+size	5 + 8	size	high|low|medium	0	
+correct	3 + 5 = 8	correct	no|yes	1	
+coin	coin gray	heads	yes|no	1	0.1
+size	8 + 2	size	low|medium|high	1	
+size	5 + 6	size	medium|high|low	0	
+correct	5 + 6 = 11	correct	no|yes	1	
+coin	coin blue	heads	no|yes	1	0.7
+family	count: 24 25 26 27 28	family	copy|count|fact|add|sentence	1	
+size	1 + 5	size	low|medium|high	1	
+correct	0 + 6 = 6	correct	no|yes	1	
+family	the small fox finds the big tree.	family	copy|count|add|fact|sentence	4	
+correct	8 + 2 = 9	correct	no|yes	0	
+size	3 + 5	size	medium|high|low	0	
+size	2 + 6	size	low|medium|high	1	
+correct	5 + 1 = 4	correct	no|yes	0	
+correct	5 + 8 = 14	correct	no|yes	0	
+coin	coin green	heads	yes|no	1	0.5
+size	8 + 5	size	medium|low|high	2	
+size	9 + 9	size	high|low|medium	0	
+coin	coin blue	heads	no|yes	1	0.7
+coin	coin gray	heads	no|yes	0	0.1
+coin	coin gray	heads	yes|no	1	0.1
+correct	0 + 6 = 6	correct	no|yes	1	
+size	5 + 6	size	low|high|medium	2	
+correct	9 + 4 = 14	correct	yes|no	1	
+family	count: 11 12 13 14 15	family	sentence|add|fact|count|copy	3	
+family	count: 17 18 19 20 21	family	fact|count|add|copy|sentence	1	
+size	8 + 5	size	medium|low|high	2	
+coin	coin blue	heads	yes|no	0	0.7
+correct	9 + 9 = 16	correct	yes|no	1	
+size	9 + 9	size	high|low|medium	0	
+correct	5 + 3 = 8	correct	yes|no	0	
+coin	coin blue	heads	yes|no	0	0.7
+correct	9 + 9 = 19	correct	yes|no	1	
+coin	coin green	heads	no|yes	1	0.5
+correct	5 + 6 = 11	correct	no|yes	1	
+size	1 + 5	size	high|medium|low	1	
+family	6 + 5 = 11	family	add|copy|count|fact|sentence	0	
+family	count: 3 4 5 6 7	family	add|copy|sentence|fact|count	4	
+size	5 + 1	size	medium|low|high	0	
+coin	coin green	heads	yes|no	1	0.5
+coin	coin green	heads	no|yes	1	0.5
+family	copy: moon bird fish | moon bird fish	family	count|add|copy|fact|sentence	2	
+coin	coin gold	heads	yes|no	0	0.3
+family	a fast bird draws a quiet ball.	family	fact|sentence|copy|add|count	1	
+size	5 + 3	size	low|medium|high	1	
+family	honey is sweet.	family	copy|add|fact|sentence|count	2	
+family	count: 24 25 26 27 28	family	fact|add|count|sentence|copy	2	
+correct	5 + 8 = 13	correct	no|yes	1	
+size	8 + 2	size	high|low|medium	2	
+size	3 + 5	size	high|medium|low	1	
+coin	coin gold	heads	yes|no	1	0.3
+coin	coin green	heads	no|yes	0	0.5
+size	2 + 8	size	low|high|medium	2	
+family	1 + 5 = 6	family	count|copy|sentence|fact|add	4	
+correct	5 + 6 = 14	correct	yes|no	1	
+coin	coin red	heads	no|yes	1	0.9
+correct	5 + 6 = 11	correct	yes|no	0	
+family	a big cat draws a red tree.	family	fact|copy|add|count|sentence	4	
+coin	coin green	heads	no|yes	0	0.5
+correct	8 + 2 = 9	correct	no|yes	0	
+family	copy: moon green sun | moon green sun	family	copy|add|sentence|count|fact	0	
+family	count: 3 4 5 6 7	family	sentence|add|copy|fact|count	4	
+size	5 + 8	size	low|high|medium	1	
+size	5 + 1	size	medium|low|high	0	
+coin	coin green	heads	no|yes	0	0.5
+correct	1 + 5 = 6	correct	yes|no	0	
+size	1 + 5	size	medium|low|high	0	
+family	4 + 9 = 13	family	sentence|copy|add|fact|count	2	
+size	6 + 2	size	high|low|medium	2	
+correct	0 + 6 = 6	correct	no|yes	1	
+size	5 + 6	size	low|medium|high	1	
+family	8 + 2 = 10	family	sentence|add|count|copy|fact	1	
+correct	6 + 5 = 10	correct	yes|no	1	
+coin	coin gray	heads	yes|no	1	0.1
+correct	0 + 6 = 6	correct	yes|no	0	
+correct	6 + 0 = 4	correct	yes|no	1	
+family	copy: fox cat bird | fox cat bird	family	add|sentence|fact|copy|count	3	
+family	copy: blue red cat | blue red cat	family	add|sentence|fact|count|copy	4	
+size	4 + 9	size	medium|high|low	1	
+family	copy: red moon dog | red moon dog	family	fact|copy|add|sentence|count	1	
+family	copy: sun bird dog | sun bird dog	family	copy|count|add|sentence|fact	0	
+correct	4 + 9 = 13	correct	no|yes	1	
+correct	9 + 4 = 10	correct	no|yes	0	
+family	copy: moon green dog | moon green dog	family	copy|fact|add|sentence|count	0	
+coin	coin gold	heads	no|yes	0	0.3
+size	0 + 6	size	low|high|medium	2	
+coin	coin gold	heads	yes|no	0	0.3
+correct	5 + 1 = 6	correct	yes|no	0	
+correct	6 + 0 = 7	correct	yes|no	1	
+coin	coin red	heads	yes|no	0	0.9
+family	the wind is strong.	family	add|count|sentence|copy|fact	4	
+family	a red bird likes a fast house.	family	fact|count|add|copy|sentence	4	
+family	5 + 8 = 13	family	add|fact|sentence|copy|count	0	
+coin	coin gray	heads	no|yes	0	0.1
+family	count: 17 18 19 20 21	family	copy|count|add|sentence|fact	1	
+size	5 + 3	size	high|medium|low	1	
+family	copy: bird blue red | bird blue red	family	fact|sentence|count|copy|add	3	
+coin	coin blue	heads	no|yes	1	0.7
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin green	heads	no|yes	0	0.5
+size	4 + 9	size	medium|low|high	2	
+correct	6 + 0 = 9	correct	yes|no	1	
+coin	coin gold	heads	yes|no	0	0.3
+size	6 + 5	size	low|medium|high	1	
+family	a red robot follows a quiet ball.	family	count|copy|sentence|add|fact	2	
+correct	5 + 6 = 10	correct	no|yes	0	
+size	4 + 9	size	high|low|medium	0	
+correct	1 + 5 = 3	correct	no|yes	0	
+size	4 + 9	size	high|low|medium	0	
+correct	4 + 9 = 10	correct	no|yes	0	
+coin	coin gray	heads	no|yes	0	0.1
+correct	5 + 1 = 6	correct	no|yes	1	
+coin	coin red	heads	yes|no	0	0.9
+coin	coin gold	heads	yes|no	1	0.3
+coin	coin green	heads	no|yes	1	0.5
+family	a big cat likes the small tree.	family	count|copy|sentence|fact|add	2	
+coin	coin gold	heads	yes|no	1	0.3
+correct	5 + 1 = 6	correct	no|yes	1	
+family	count: 17 18 19 20 21	family	add|count|fact|copy|sentence	1	
+family	count: 36 37 38 39 40	family	fact|count|copy|sentence|add	1	
+size	6 + 0	size	low|medium|high	1	
+size	6 + 0	size	medium|high|low	0	
+family	the moon is bright.	family	add|sentence|copy|fact|count	3	
+correct	9 + 9 = 18	correct	no|yes	1	
+correct	6 + 2 = 8	correct	no|yes	1	
+correct	1 + 5 = 6	correct	no|yes	1	
+correct	8 + 5 = 13	correct	no|yes	1	
+family	count: 3 4 5 6 7	family	sentence|copy|count|fact|add	2	
+size	2 + 8	size	low|high|medium	2	
+coin	coin red	heads	no|yes	1	0.9
+size	4 + 9	size	medium|high|low	1	
+family	9 + 4 = 13	family	copy|count|add|fact|sentence	2	
+coin	coin blue	heads	yes|no	0	0.7
+size	0 + 6	size	medium|high|low	0	
+family	the moon is bright.	family	add|count|sentence|copy|fact	4	
+family	the small fox finds a old map.	family	copy|count|add|fact|sentence	4	
+family	honey is sweet.	family	sentence|fact|copy|count|add	1	
+family	6 + 2 = 8	family	copy|sentence|fact|count|add	4	
+family	6 + 5 = 11	family	count|copy|sentence|add|fact	3	
+family	a red robot likes the old stone.	family	fact|copy|sentence|add|count	2	
+family	a fast bird follows the green tree.	family	count|fact|sentence|copy|add	2	
+correct	5 + 8 = 16	correct	no|yes	0	
+correct	2 + 6 = 8	correct	yes|no	0	
+coin	coin gold	heads	yes|no	1	0.3
+coin	coin blue	heads	no|yes	1	0.7
+coin	coin red	heads	no|yes	1	0.9
+correct	5 + 3 = 8	correct	yes|no	0	
+correct	9 + 9 = 18	correct	yes|no	0	
+family	the quiet fish likes the old house.	family	fact|add|copy|sentence|count	3	
+size	8 + 5	size	medium|low|high	2	
+coin	coin gray	heads	yes|no	1	0.1
+size	2 + 6	size	medium|high|low	0	
+family	5 + 3 = 8	family	copy|count|add|fact|sentence	2	
+coin	coin red	heads	yes|no	0	0.9
+family	copy: dog fox fox | dog fox fox	family	sentence|count|add|copy|fact	3	
+correct	4 + 9 = 10	correct	no|yes	0	
+size	2 + 8	size	high|medium|low	1	
+correct	9 + 4 = 13	correct	no|yes	1	
+coin	coin blue	heads	no|yes	1	0.7
+family	6 + 2 = 8	family	fact|copy|count|add|sentence	3	
+family	copy: red green red | red green red	family	sentence|count|copy|add|fact	2	
+coin	coin gray	heads	yes|no	1	0.1
+size	5 + 3	size	low|high|medium	2	
+correct	5 + 8 = 13	correct	yes|no	0	
+correct	5 + 1 = 7	correct	no|yes	0	
+correct	0 + 6 = 6	correct	yes|no	0	
+correct	9 + 9 = 16	correct	no|yes	0	
+coin	coin green	heads	yes|no	0	0.5
+correct	8 + 5 = 15	correct	no|yes	0	
+size	5 + 6	size	low|medium|high	1	
+family	copy: bird sun green | bird sun green	family	count|copy|sentence|add|fact	1	
+size	5 + 6	size	low|medium|high	1	
+family	count: 24 25 26 27 28	family	count|copy|add|fact|sentence	0	
+family	a lemon is sour.	family	sentence|add|fact|count|copy	2	
+family	the red robot chases the small box.	family	add|copy|fact|sentence|count	3	
+coin	coin blue	heads	yes|no	0	0.7
+correct	8 + 5 = 14	correct	no|yes	0	
+family	count: 17 18 19 20 21	family	fact|count|sentence|copy|add	1	
+correct	2 + 8 = 10	correct	no|yes	1	
+correct	3 + 5 = 7	correct	no|yes	0	
+family	count: 17 18 19 20 21	family	sentence|copy|fact|add|count	4	
+family	the quiet fish chases a small stone.	family	count|copy|add|sentence|fact	3	
+coin	coin gold	heads	no|yes	0	0.3
+family	count: 30 31 32 33 34	family	sentence|copy|add|fact|count	4	
+correct	5 + 1 = 9	correct	no|yes	0	
+coin	coin red	heads	no|yes	1	0.9
+size	8 + 2	size	low|medium|high	1	
+correct	6 + 2 = 8	correct	yes|no	0	
+coin	coin blue	heads	no|yes	0	0.7
+coin	coin gold	heads	no|yes	1	0.3
+size	8 + 2	size	medium|low|high	0	
+family	the red robot chases a big box.	family	sentence|fact|copy|count|add	0	
+size	5 + 6	size	high|low|medium	2	
+coin	coin green	heads	no|yes	1	0.5
+coin	coin gray	heads	yes|no	1	0.1
+family	count: 30 31 32 33 34	family	add|copy|count|fact|sentence	2	
+correct	5 + 8 = 15	correct	no|yes	0	
+size	3 + 5	size	medium|low|high	0	
+correct	0 + 6 = 6	correct	no|yes	1	
+coin	coin green	heads	no|yes	0	0.5
+correct	6 + 2 = 10	correct	yes|no	1	
+coin	coin blue	heads	yes|no	0	0.7
+family	a lemon is sour.	family	fact|sentence|copy|add|count	0	
+coin	coin gold	heads	no|yes	0	0.3
+coin	coin red	heads	no|yes	1	0.9
+coin	coin green	heads	no|yes	1	0.5
+coin	coin red	heads	yes|no	0	0.9
+size	4 + 9	size	low|medium|high	2	
+size	6 + 5	size	medium|low|high	0	
+size	5 + 1	size	low|medium|high	1	
+family	copy: bird moon dog | bird moon dog	family	copy|add|fact|sentence|count	0	
+size	4 + 9	size	high|medium|low	0	
+family	the quiet dog likes a young ball.	family	sentence|add|copy|count|fact	0	
+correct	0 + 6 = 4	correct	no|yes	0	
+size	5 + 3	size	medium|low|high	0	
+coin	coin gray	heads	yes|no	0	0.1
+family	the fast bird draws the fast tree.	family	add|count|sentence|copy|fact	2	
+correct	5 + 3 = 8	correct	no|yes	1	
+correct	9 + 9 = 17	correct	no|yes	0	
+correct	5 + 6 = 13	correct	yes|no	1	
+size	1 + 5	size	medium|high|low	0	
+family	the rain is wet.	family	count|sentence|add|fact|copy	3	
+correct	4 + 9 = 13	correct	no|yes	1	
+family	2 + 8 = 10	family	copy|count|add|sentence|fact	2	
+size	6 + 5	size	low|medium|high	1	
+correct	5 + 1 = 8	correct	yes|no	1	
+family	copy: bird red cat | bird red cat	family	count|fact|copy|add|sentence	2	
+size	4 + 9	size	medium|high|low	1	
+coin	coin blue	heads	no|yes	1	0.7
+coin	coin gold	heads	no|yes	0	0.3
+family	a lemon is sour.	family	sentence|copy|fact|count|add	2	
+family	the rain is wet.	family	copy|sentence|add|count|fact	4	
+family	honey is sweet.	family	add|copy|fact|count|sentence	2	
+family	a fast bird likes a big stone.	family	count|copy|add|sentence|fact	3	
+coin	coin gray	heads	no|yes	0	0.1
+correct	6 + 5 = 8	correct	no|yes	0	
+family	2 + 6 = 8	family	copy|fact|count|sentence|add	4	
+size	8 + 5	size	high|low|medium	0	
+family	copy: tree fish sun | tree fish sun	family	count|fact|copy|add|sentence	2	
+family	a fast bird chases the green map.	family	sentence|fact|count|copy|add	0	
+coin	coin blue	heads	no|yes	1	0.7
+family	copy: dog red fox | dog red fox	family	sentence|fact|copy|add|count	2	
+size	5 + 3	size	high|low|medium	2	
+correct	9 + 4 = 13	correct	yes|no	0	

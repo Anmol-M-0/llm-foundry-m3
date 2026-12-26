@@ -1,0 +1,14 @@
+candidate,user_value,technical_moat,execution_risk,reuse_of_existing_ecosystem,recommendation
+Build core experiment manifest + event schemas,High,High,Medium,High,Start in M0-M1
+Rust local-first artifact store,High,Medium,Medium,High,Start in M2; use standard formats
+HTTP/OpenAI-compatible backend adapter,High,Medium,Low,High,Start in M3
+mistral.rs adapter,High,Medium,Medium,High,Start in M3
+Cross-engine benchmark and trace comparison,Very high,High,Medium,High,Core product wedge M3-M4
+Python trainer worker protocol,High,High,Medium,High,M5; start with one trainer
+Rust-native large-scale distributed pretraining,Potentially very high,Very high,Very high,Low,Defer until a proven research gap and team expertise
+Rust-native GPU kernel DSL,Potentially very high,Very high,Very high,Medium,Prototype through CubeCL before building
+Agentic RL rollout coordinator,High,Very high,High,High,Phase 2 after trace/control plane exists
+Custom vector database,Low for core thesis,Medium,High,Low,Do not build; use Qdrant/LanceDB if needed
+Generic Rust agent framework,Medium,Low-medium,Medium,Medium,Use existing frameworks; do not make the core thesis
+KV cache coordinator,High,Very high,High,Medium,Research after measuring incumbent systems
+Tokenization/data packing pipeline,High,High,Medium,High,Potential second wedge

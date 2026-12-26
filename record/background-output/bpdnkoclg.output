@@ -1,0 +1,11 @@
+d2ac159aa9f9
+set exit 0
+independent exit 0
+decoder exit 0
+
+[exited with code 0]
+decoder-lm 44 exit 0
+decoder-lm 43 exit 0
+decoder-lm 42 exit 0
+
+[exited with code 0]

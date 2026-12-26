@@ -1,0 +1,29 @@
+# Seconds-long end-to-end check of the whole pipeline (used by CI and tests).
+schema_version = 1
+name = "smoke"
+seed = 1
+
+[data]
+dir = "../data/tinyworld"
+
+[tokenizer]
+merges = 32
+
+[model]
+d_model = 32
+n_layers = 1
+n_heads = 2
+d_ff = 64
+max_seq_len = 128
+
+[train]
+steps = 60
+batch_size = 8
+seq_len = 32
+warmup_steps = 5
+log_every = 20
+eval_every = 30
+eval_batches = 4
+
+[output]
+runs_dir = "../runs"

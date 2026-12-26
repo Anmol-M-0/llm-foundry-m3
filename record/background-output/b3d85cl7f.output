@@ -1,0 +1,12 @@
+   Compiling foundry-cli v0.1.0 (/home/user/llm-foundry/crates/foundry-cli)
+    Finished `release` profile [optimized] target(s) in 14.59s
+   Compiling foundry-cli v0.1.0 (/home/user/llm-foundry/crates/foundry-cli)
+    Finished `release` profile [optimized] target(s) in 5m 35s
+[ok] allocator: fslabsallocator (allocated 276.8 KiB, mapped 4.0 MiB)
+[ok] allocator settings: decay_ms:1000,huge_cache_mb:16,huge_cache_slots:16,arenas:0,purge:dontneed,thp:default,limit_mb:0 (override with FSLABS_CONF)
+[ok] allocator: fslabsallocator (allocated 276.8 KiB, mapped 4.0 MiB)
+[ok] allocator settings: decay_ms:1000,huge_cache_mb:16,huge_cache_slots:16,arenas:0,purge:dontneed,thp:default,limit_mb:0 (override with FSLABS_CONF)
+[ok] allocator: system (built with --features system-allocator)
+/dev/vda        252G   14G   55G  21% /
+
+[exited with code 0]

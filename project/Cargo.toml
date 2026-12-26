@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/foundry-core",
+    "crates/foundry-mem",
+    "crates/foundry-tokenizer",
+    "crates/foundry-data",
+    "crates/foundry-model",
+    "crates/foundry-s1",
+    "crates/foundry-train",
+    "crates/foundry-cli",
+]
+# The vendored allocator is its own workspace; it is used through path dependencies.
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Anmol-M-0 <amaniyar000@gmail.com>"]
+
+# Dependency policy (see docs/DEPENDENCIES.md): the only external crate is
+# `burn`, with default features off. Everything else is in this workspace or
+# vendored.
+[workspace.dependencies]
+burn = { version = "0.22.1", default-features = false, features = ["std", "flex", "autodiff", "optim", "safetensors"] }
+fslabsallocator = { path = "vendor/fslabsallocator/fslabsallocator" }
+fslabsallocator-ctl = { path = "vendor/fslabsallocator/fslabsallocator-ctl" }
+foundry-core = { path = "crates/foundry-core" }
+foundry-mem = { path = "crates/foundry-mem" }
+foundry-tokenizer = { path = "crates/foundry-tokenizer" }
+foundry-data = { path = "crates/foundry-data" }
+foundry-model = { path = "crates/foundry-model" }
+foundry-s1 = { path = "crates/foundry-s1" }
+foundry-train = { path = "crates/foundry-train" }
+
+[profile.release]
+debug = false
+codegen-units = 4
+
+# Tests train real (tiny) models; unoptimised Burn kernels are too slow for that.
+[profile.test]
+opt-level = 3
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,26 @@
+{
+  "title": "Rust LLM Frontier Research & Project Seed",
+  "research_snapshot": "2026-12-23",
+  "generated_on": "2026-12-23",
+  "scope": [
+    "frontier labs",
+    "model research",
+    "training",
+    "post-training and RL",
+    "inference",
+    "GPU kernels",
+    "data",
+    "evaluation",
+    "agents",
+    "Rust ecosystem"
+  ],
+  "repository_count": 79,
+  "organization_count": 22,
+  "project_recommendation": "Rust LLM Foundry: experiment and evaluation control plane with backend adapters",
+  "status_note": "Snapshot metadata. The validation limitations below describe the research container at snapshot time; the repository-root workspace has since been compiled, tested and trained (see docs/STATUS.md).",
+  "validation_limitations": [
+    "Rust toolchain absent in execution environment; Cargo workspace not compiled or tested",
+    "research is curated rather than exhaustive",
+    "repository activity and licenses require re-check before adoption"
+  ]
+}

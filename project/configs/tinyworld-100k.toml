@@ -1,0 +1,57 @@
+# ~100K-parameter decoder trained on the bundled TinyWorld v2 corpus (LM objective).
+# Run:  foundry data prepare data/tinyworld   (once; deterministic)
+#       foundry train configs/tinyworld-100k.toml
+schema_version = 1
+name = "tinyworld-100k"
+seed = 42
+
+[data]
+dir = "../data/tinyworld"
+# Every file is pinned; a changed dataset fails loudly (see data/tinyworld/DATA.md).
+require_pins = true
+train_sha256 = "sha256:5e8c8d4c16cac897518507ad961448a4ed64f4773650341c31a7e5762c114c4d"
+val_sha256 = "sha256:9db7e7a855c903a1ca7bd3348968c24c89f3961a1d6dbda4c9d23e2181e24434"
+tasks_sha256 = "sha256:1619bdaee74ed68f05259287987a9586b84d96341c7111cf874b23ad1c8aacf5"
+s1_temp_sha256 = "sha256:d2581864ffea0568c0fe9ca653124908db12f3c126720ef56337389ad8fadd0a"
+s1_conf_sha256 = "sha256:a0a878f2a7384d1d5cb4a8810d75d749d45fdf67036408792c9f9c499badf3aa"
+s1_risk_sha256 = "sha256:a3bd87ffa6750bcaf49fde77966743932beb707c8a283e4decad89da31111f3f"
+s1_test_sha256 = "sha256:195bfee7a2d8f5fe0d3adc94c32f3fd0b27922faa4b3a1547a61b2b39438ce04"
+
+[tokenizer]
+merges = 64            # vocab = 256 bytes + 64 merges = 320
+
+[model]
+d_model = 64
+n_layers = 2
+n_heads = 4
+d_ff = 128
+max_seq_len = 128
+rope_theta = 10000.0
+norm_eps = 1e-5
+tie_embeddings = true  # 102,720 parameters with vocab 320
+
+[train]
+steps = 3000
+batch_size = 16
+seq_len = 64
+lr = 3e-3
+min_lr = 3e-4
+warmup_steps = 100
+weight_decay = 0.01
+grad_clip = 1.0
+log_every = 50
+eval_every = 250
+eval_batches = 16
+# LM next-token loss only. See tinyworld-100k-decision.toml for the
+# LM + listwise decision objective.
+decision_weight = 0.0
+
+[eval]
+max_new_tokens = 12
+s1_batch = 32
+s1_alpha = 0.1   # prediction sets cover the answer >= 90% (per task, on average)
+s1_risk = 0.1    # error among answered decisions <= 10% ...
+s1_delta = 0.1   # ... with probability >= 90% over the risk split
+
+[output]
+runs_dir = "../runs"

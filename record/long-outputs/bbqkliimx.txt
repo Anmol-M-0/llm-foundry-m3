@@ -1,0 +1,653 @@
+# Roadmap
+
+Status legend: **done** (implemented and tested here) · **partial** · **open**
+(not started) · **blocked** (needs hardware or access this environment lacks).
+A milestone is closed only when its acceptance checks pass. Compiling is not
+enough.
+
+## Track A: model building library (Burn + Rust)
+
+| # | item | status | notes / acceptance |
+|---|---|---|---|
+| A1 | Typed config, strict parser, unknown-key rejection | done | `foundry-core::config`, 2 tests |
+| A2 | Byte-level BPE tokenizer (train / encode / decode / file) | done | lossless on any bytes, deterministic, 5 tests |
+| A3 | Decoder model: RMSNorm, RoPE, causal MHA, SwiGLU, tied embeddings | done | param count analytic = Burn count; causality test |
+| A4 | KV-cache incremental decoding | done | matches full forward within 1e-4 |
+| A5 | Sampling: greedy, temperature, top-k, top-p, seeded | done | reproducible per seed |
+| A6 | Training loop: AdamW, warm-up + cosine, grad-norm clip, eval | done | |
+| A7 | Checkpoints (safetensors) + reload + hash verify | done | `load_run` refuses tampered runs |
+| A8 | ~100K-param reference model trained on bundled data | done | see `docs/results/` |
+| A9 | Gradient accumulation, mixed precision (bf16/f16) | open | Burn supports both; needs config + tests |
+| A10 | Resume from checkpoint (optimizer state) | open | needs Burnpack record of AdamW state |
+| A11 | GPU backends (wgpu / CUDA / ROCm / Metal via Burn features) | blocked | no GPU here; one feature flag away, untested |
+| A12 | Data-parallel multi-device training | open | Burn has collective ops; not wired |
+| A13 | Quantised inference (int8/int4 PTQ via Burn) | open | |
+| A14 | Model import (safetensors from HF: Llama/Qwen shapes) | open | key remapping exists in burn-store |
+| A15 | Long-context / sliding window, GQA | open | GQA is a small change to attention |
+| A16 | Streaming token-packing data loader over large shards | open | current loader is in-memory |
+| A17 | Custom CubeCL kernels (fused attention) | open | benchmark first (per seed spec) |
+
+## Track B: System One decisions (Jev / laya style)
+
+| # | item | status | notes |
+|---|---|---|---|
+| B1 | Typed questions: noul / choice (2..=255) / score (2..=10) | done | validation mirrors Jev's limits |
+| B2 | All questions × options in **one** batched forward, no generation | done | batching-invariance test |
+| B3 | Temperature calibration; NLL / Brier / ECE report | done | recovers a known 3x over-sharpening |
+| B4 | Ground-truth calibration check (biased coins with known p) | done | `true_p_error` in metrics |
+| B5 | Conformal prediction sets (α = 0.1) + risk-controlled abstain + route | done | idea from laya (Apache-2.0); coverage test |
+| B5b | Separate splits for temperature / conformal / risk threshold / locked test; per-task (Mondrian) gates; Clopper-Pearson risk bound | done (M2) | replaces M1's shared split and `(errors+1)/(answered+1)` heuristic |
+| B11 | Held-out evaluation domains with an overlap audit | done (M2) | `foundry data audit`; 0 overlap on every held-out group |
+| B6 | Non-autoregressive marker encoding (all options in one sequence, laya style) | partial (M2) | native `DecisionRequest`: all options with ID markers in the prompt, scored by equal-length ID candidates; still one row per option |
+| B7 | Training against proper scoring rules beyond cross-entropy (RLCD-like) | partial (M2) | listwise cross-entropy over option IDs (a proper scoring rule), compared to LM-only over 3 seeds; RLCD itself is not public, no parity claimed |
+| B8 | Open-vocabulary questions (instructions the model has not seen) | open | needs a much larger, instruction-diverse corpus |
+| B9 | HTTP / MCP server exposing `/v1/systemone`-shaped API | open | would add deps; discuss first |
+| B10 | Reference: openjev model card (huggingface.co/openjev/openjev) | blocked | host not allowed in this session |
+
+## Track C: experiment control plane (from the seed spec)
+
+| # | item | status | notes |
+|---|---|---|---|
+| C1 | Run directories, append-only events, lifecycle state machine | done | |
+| C2 | Content-addressed artifacts, atomic commit, `verify` | done | tamper test |
+| C2b | Every data file hash-pinned; run seal with optional HMAC-SHA256 (`FOUNDRY_RUN_KEY`); manifest cross-check | done (M2) | unkeyed seals catch accidents only |
+| C3 | Manifest: config, data fingerprints, environment, artifacts | done | |
+| C4 | `runs list / inspect`, `verify`, `validate`, `doctor` | done | |
+| C5 | `compare <run-a> <run-b>` with variance across seeds | done (M2) | `runs compare`, `--seed`, `summary.tsv` |
+| C6 | `reproduce <run>` | open | everything needed is recorded |
+| C7 | OpenAI-compatible HTTP inference adapter, cross-engine eval | open | seed Phase 2 |
+| C8 | OpenTelemetry export | open | |
+| C9 | CI workflow (fmt, clippy -D warnings, test) | open | commands documented in STATUS |
+
+## Track D: allocator (fslabsallocator); see `vendor/fslabsallocator/docs/AI_MEMORY_REQUIREMENTS.md`
+
+**Direction (owner's goal):** fslabsallocator evolves *alongside* LLM Foundry
+and is built around AI use. It is not a general-purpose allocator that we only
+benchmark. Each milestone should feed the allocator real AI memory patterns
+(tensor buffers in training steps, per-phase train/eval peaks, KV caches,
+weight loading, many-thread inference), and each allocator feature should be
+measured on foundry workloads (`scripts/bench_allocator.sh` and the per-phase
+peaks in every run manifest). Concretely, in order: the host tier tuned for
+training and inference loops (M2: runtime config, limits, peaks, futex locks,
+THP); then the paged KV-cache pool and the device-allocator core with a CPU
+mock backend (D8–D10), wired into `foundry-model`; then real device backends
+when hardware is available (D12+). The "keep it as an experiment" advice
+from the M1 review applies to *claims*: it stays the default allocator, and a
+benefit is claimed only once the controlled comparison shows one.
+
+| # | item | status |
+|---|---|---|
+| D0 | Host allocator as the global allocator of every foundry binary, sampled per log step | done |
+| D1 | Phase 1 host: runtime config builder + `FSLABS_CONF` | done (M2) |
+| D2 | Phase 1: adaptive spin -> futex locks, 128-256+ arenas | done (M2): 3-state futex mutex, up to 256 arenas |
+| D3 | Phase 1: O(1) size-segregated large-run search | open |
+| D4 | Phase 1: background purge + cgroup v2 / PSI pressure hook | partial (M2): hard mapped-bytes limit with emergency flush and recoverable failure; no background thread or PSI yet |
+| D5 | Phase 1: THP opt-in, MADV_FREE vs DONTNEED policy | done (M2) |
+| D6 | Phase 1: lock-free ctl metrics, peaks with reset, fragmentation ratio | done (M2); per-phase peaks recorded in every run manifest |
+| D6b | AI workload profile + controlled benchmark against the system allocator | done (M2): +16-24% throughput, 1.76x peak RSS; `scripts/bench_allocator.sh` |
+| D6c | Cut retained memory in evaluation (size-binned huge-cache admission, phase-end purge from per-phase peaks) | open (next): target RSS parity with glibc at equal speed |
+| D7 | Phase 1: debug mode (redzones, poison, double-free, leaks) | open |
+| D8 | Phase 2: `fslabsallocator-device` traits + out-of-band metadata | open (next) |
+| D9 | Phase 2: stream-ordered deferred free + **CPU mock backend** | open (next) |
+| D10 | Phase 2: paged KV-cache block pool (refcount, COW, swap hooks) | open (next) |
+| D11 | Phase 2: pinned-host pool abstraction | open |
+| D12 | Phase 3: CUDA backend via dlopen, VMM expandable segments, graph pools, OOM ladder, ffi | blocked (no GPU/driver) |
+| D13 | Phase 4: multi-GPU, IPC/fabric, NCCL/GDS/RDMA, ROCm, Metal, tenant quotas | blocked |
+| D14 | NUMA arenas, hugetlbfs, mlock, shm pools | open (needs multi-socket host to validate) |
+
+## Next three steps (proposed, after M2)
+
+1. Held-out arithmetic is the weakest skill (held-out addition near 0-10%, the
+   `correct` decision at chance). Try curriculum and digit-level formats before
+   any scaling, and measure with the same held-out audit.
+2. Generalisation benchmarks the review asked for that M2 does not yet have:
+   unseen question templates and distractor options (order changes are already
+   measured as `order_consistency`).
+3. Allocator, evolving with the AI workload: D8-D10 (device-allocator core,
+   CPU mock backend, paged KV pool wired into `foundry-model`'s KV cache), D3
+   (O(1) large-run search, which matters for tensor-sized blocks), and D4's
+   remaining pressure handling. Each step is measured on foundry runs
+   (`scripts/bench_allocator.sh`, per-phase peaks); a benefit is claimed only
+   when that comparison shows one.
+# Status: milestone M2 (2026-12-23)
+
+M2 follows the M1 review: honest held-out evaluation first, a native decision
+API, separate calibration splits, authenticated run seals, and the allocator
+evolved for AI workloads on the host side. The step-by-step record, with every
+command and the reasoning behind it, is [`WORKLOG.md`](WORKLOG.md).
+
+## What works (measured here: 4 vCPU x86_64, no GPU)
+
+| check | result |
+|---|---|
+| Workspace tests (`cargo test --workspace --release`) | **55 passed**, including an end-to-end train → seal → reload → decide → tamper-refusal test |
+| Vendored fslabsallocator suite | **37 passed**, including runtime config, hard limit, peaks, `FSLABS_CONF` |
+| Reference model | **102,720 parameters** (d64, 2 layers, 4 heads, SwiGLU 128, vocab 320, tied) |
+| Data | `tinyworld-v2`; every held-out evaluation group has **0** text overlap with training (`foundry data audit`) |
+| Integrity | all 7 data files hash-pinned; runs sealed (HMAC-SHA256 with `FOUNDRY_RUN_KEY`); `load_run` verifies first |
+
+## Model results (3 seeds, mean ± sd; full table in `results/m2/README.md`)
+
+| held-out | LM only | **LM + listwise decision loss (M2 model)** |
+|---|---|---|
+| S1 locked-test accuracy | 45.6% ± 0.1 | **63.9% ± 3.8** |
+| same answer with options reversed | 28% | 73% |
+| coin \|p − true p\| | 0.241 | 0.071 |
+| gate answered / error among answered (target ≤ 10%) | 0% / — | 11.7% / 10.4% ± 3.4 |
+| add / count / copy exact match | 2 / 74 / 100% | 5 / 74 / 98% |
+| training time, 3000 steps | 91 s | 455 s |
+
+M1's "S1 76%, tasks 100%" are void: the evaluation lines were in the training
+set. The M1 status is kept, marked superseded, in `results/m1/STATUS-M1.md`.
+
+## Known gaps (open)
+
+1. **Arithmetic does not transfer.** Held-out addition ≤ 8%, the `correct`
+   decision is at chance, and `size` is below its majority baseline. The gate
+   abstains on those tasks, which is correct, but the skill is missing.
+2. **Risk control has no margin.** Error among answered was 7.1 / 10.3 / 13.9%
+   across seeds against a 10% target at δ = 0.1. Next: δ = 0.05 and a larger
+   risk split.
+3. Generalisation benchmarks still missing: unseen question templates and
+   distractor options (order changes are measured).
+4. The decision loss costs 5x training time (option scoring every step).
+5. Allocator (controlled comparison, `results/m2/allocator/`): fslabsallocator
+   trains **16-24% faster** than the system allocator with bit-identical results,
+   but uses **1.76x the peak RSS** (92 vs 52 MiB) even with the AI workload profile
+   (huge cache 16 MiB; was 3.5x before tuning). Retained memory during evaluation
+   is the next allocator target. Device tier (D8+) not started.
+
+## Owner decisions needed
+
+* The name **LLM Foundry** collides with MosaicML's project of that name.
+* `<attribution-text>` is still a placeholder (README, ATTRIBUTION.md, crate `authors`).
+* `vendor/fslabsallocator` has **no LICENSE file**; required before any distribution.
+
+## How to reproduce
+
+```bash
+scripts/run_all.sh            # tests, data audit, train the M2 model, verify, decide
+scripts/train_m2.sh           # the 3-seed comparison above
+scripts/bench_allocator.sh    # fslabsallocator vs system allocator
+```
+# Decision-Only Model — Research & Dataset Seed v1.1
+
+**Snapshot:** 2026-12-23  
+**Status:** research/specification + deterministic synthetic bootstrap corpus v1.1.0; no model weights or training implementation are included.
+
+## What we are building
+
+A model that reads a supplied state, a decision instruction and a variable set of legal options, then selects one option. Its primary output is an **action identifier** (for example `A`, `branch-17`, or `approve`) plus optional calibrated probabilities. It does not need to compose a paragraph or generate a free-form explanation.
+
+The same interface supports multiple-choice selection, numerical choice, constrained optimization, routing, yes/no gates, ordinal scores, ranking, abstention, and repeated branch selection while traversing a tree or graph.
+
+## Dataset included
+
+- **120,000** decision records: 84k train, 12k validation, 12k in-distribution test, 12k OOD challenge.
+- **688,370** candidate-action rows (variable candidate-set size; average 5.736 candidates per decision).
+- 11 task families and 42 domain labels sourced from the prior AI Use-Case Atlas. The generator uses opaque per-example action IDs and the validator checks for ID-label shortcuts.
+- Normalized, compacted `data/decisions.csv.gz` and `data/candidates.csv.gz` tables; plus a small JSONL preview.
+- Deterministic generator and data validator in `scripts/`.
+
+This is a **synthetic bootstrap corpus**, not a frontier-scale corpus, not human-annotated evidence, and not proof of model capability. Every synthetic label is produced by a documented deterministic oracle so it can be tested and regenerated. The domain-routing subset is grounded in the bundled 1,010-row AI Use-Case Atlas. External benchmark datasets are listed as ingestion targets, not silently copied into this package.
+
+## Storage strategy
+
+Recommended targets:
+
+1. **Vortex** for compact training files and scan-heavy sequential reads. The included converter uses `VortexWriteOptions.compact()`.
+2. **Lance** when versioned tables, incremental feature columns, curation, embeddings or time travel are useful.
+3. **Parquet** for interchange and the broadest existing ecosystem compatibility.
+
+Vortex is a columnar **file format**; Lance is both a file and a versioned **table format**. We therefore provide separate converters. The runtime used to assemble this seed did not have PyArrow, Vortex or LanceDB packages and had no package-index network access, so native `.vortex`, `.lance` and `.parquet` outputs could not be materialized or verified here. The compact gzip tables are included now; `scripts/convert_dataset.py` creates the target formats in an environment with the optional requirements installed. Native Vortex/Lance/Parquet outputs were not built or verified in this runtime because their Python dependencies were unavailable and the package index could not be reached.
+
+## First read
+
+1. `docs/DECISION_MODEL_SPEC.md` — formal problem and mathematical objectives.
+2. `docs/DATASET_CARD.md` — dataset content, splits and caveats.
+3. `docs/ARCHITECTURE_AND_TRAINING_PLAN.md` — from-random-init model and curriculum.
+4. `docs/FORMAT_GUIDE.md` — Vortex vs Lance vs Parquet and conversion commands.
+5. `docs/RESEARCH_LANDSCAPE.md` — relevant projects in Python and other languages, not Rust-only.
+6. `catalog/decision_research_sources.csv` — machine-readable source-material index.
+
+## Regenerate and validate
+
+```bash
+python scripts/generate_dataset.py
+python scripts/validate_dataset.py
+```
+
+To make a native format (requires `pandas`, `pyarrow`, and the selected format package):
+
+```bash
+pip install -r scripts/requirements-formats.txt
+python scripts/convert_dataset.py --format vortex --output data/vortex
+python scripts/convert_dataset.py --format lance --output data/lance
+python scripts/convert_dataset.py --format parquet --output data/parquet
+```
+
+## Scope boundary
+
+The project name is provisional. This package is a model-research seed, not a Rust implementation. **Implementation language is intentionally deferred**: research, reference implementations, data sources and algorithms are accepted in Python, C++, CUDA, Java, Rust or any other relevant ecosystem. A future production runtime may be written in Rust after architecture and model experiments justify it.
+
+## Provenance
+
+- `reference/rust-llm-frontier-research-seed-2026-12-23.zip` — initial broad frontier repo/lab research.
+- `reference/rust-llm-frontier-usecase-seed-2026-12-23.zip` — prior Rust/AI use-case seed.
+- `reference/forge-rust-intelligence-platform-research-seed-2026-12-23.zip` — expanded Rust intelligence-platform research package.
+- `reference/AI_Use_Case_Atlas_Seed_2026-12-23.zip` — source for domain-routed use-case samples.
+- `catalog/frontier_repository_catalog.csv` — 79-repository reference catalog from the prior work.
+
+## License and data hygiene
+
+The generated synthetic corpus is provided as project-generated research material. Bundled reference ZIPs are included for continuity with the user's prior research artifacts. External repositories and benchmarks are **not** sublicensed by this package. Before ingestion, verify each source's current code license, dataset license, data terms, privacy restrictions, redistribution rights and model-training permissions. `unknown` means do not assume permission.
+# Decision-Only Model — formal technical specification
+
+## 1. Product definition
+
+A **decision-only model** maps an observed state and an explicitly supplied action set to one or more typed decisions. It is a discriminative, set-conditioned model. Its main interface is not free-form natural-language generation.
+
+The observable response can be one caller-defined identifier, such as `A`, `3`, `branch-12`, `approve`, or a generated opaque ID. The identifier is a handle, not the semantic action itself; the caller resolves it to the supplied action payload. For tree navigation, the payload may be the destination child-node number. The service may additionally expose an optional probability vector, calibration metadata and diagnostics. The model must never return an action outside the caller-supplied legal action set.
+
+This is related to, but distinct from, a general language model, a conventional fixed-label classifier, a learning-to-rank model, and the reinforcement-learning algorithm known as Decision Transformer.
+
+## 2. Canonical decision problem
+
+Let:
+
+- \(s\) be the supplied state/evidence (text, structured fields, numeric telemetry, graph/tree state, or a mixture);
+- \(q\) be the decision instruction or typed question;
+- \(A=\{a_1,\ldots,a_n\}\) be a variable-size set of candidate actions/options;
+- \(m_i\in\{0,1\}\) indicate whether candidate \(a_i\) is legally admissible;
+- \(\phi(a_i,s,q)\) be optional structured features for candidate \(i\);
+- \(y\) be the target action or target distribution.
+
+The central function is:
+
+\[
+F_\theta(s,q,A,m,\phi)\rightarrow (z_1,\ldots,z_n),
+\]
+
+where \(z_i\) is a compatibility logit for candidate \(a_i\). The candidate probabilities are:
+
+\[
+p_i=\frac{m_i\exp(z_i/\tau)}{\sum_{j=1}^{n}m_j\exp(z_j/\tau)},
+\qquad \sum_i p_i=1,
+\]
+
+with invalid candidates excluded by the mask and \(\tau\) a calibration/temperature parameter. In implementation, use a numerically stable masked log-softmax. An explicit `__ABSTAIN__` action is added when a caller wants a reject/review path.
+
+The default action is:
+
+\[
+a^*=a_{\arg\max_i p_i}.
+\]
+
+If the API requests a literal single-symbol response, the selected action ID is serialized as that symbol. The *application* maps that ID to its meaning or executes the action. The model does not need a text decoder to narrate the selection.
+
+## 3. Required behavioural properties
+
+### 3.1 Candidate-set permutation equivariance
+
+Reordering candidates must reorder the output probabilities in exactly the same way, without changing the selected semantic action. Candidate position, letter (`A/B/C`), list order or node ID must not act as a spurious label. Training data must randomize option order; models must not use positional embeddings for the candidate-set axis.
+
+### 3.2 Variable cardinality
+
+The same model weights must accept different candidate counts and variable-length candidate descriptions. No fixed output-class vocabulary is assumed. The initial training/evaluation envelope should cover 2–32 candidates; production bounds are an API configuration, not a model architecture constant.
+
+### 3.3 Legal-action masking
+
+Only caller-supplied, currently legal actions can be selected. For tree/graph navigation, the caller passes only the outgoing legal branches at the current node. If the legal set is empty, the protocol must return a typed terminal/abstain result rather than inventing a branch.
+
+### 3.4 Evidence grounding
+
+The model is asked to decide from the supplied evidence and options. It should distinguish `insufficient_evidence`, `contradictory_evidence`, and `no_feasible_option` from a confident selection. The data contract includes an explicit abstain/review action.
+
+### 3.5 Calibration
+
+A probability is an estimate of correctness/frequency, not an assertion of truth. Calibration is measured separately from accuracy. Critical actions require caller-owned thresholds, an escalation path and potentially human approval.
+
+## 4. Typed decision families
+
+| Type | Mathematical task | Output |
+|---|---|---|
+| `CHOICE` | Multiclass conditional choice over supplied \(A\) | one `action_id` + optional \(p_i\) |
+| `NOUL` | Bernoulli probability \(P(y=1\mid s,q)\) | yes/no or probability |
+| `SCORE` | Ordered-level distribution \(P(y=k\mid s,q)\) | level + optional expectation |
+| `RANK` | Permutation of candidates by relevance/utility | ordered `action_id` list |
+| `BRANCH` | Select one legal child from current node | child/edge ID |
+| `ROUTE` | Select destination/queue/tool/workflow | route ID |
+| `GATE` | Pass/block/escalate decision | gate action ID |
+| `ABSTAIN` | Reject when evidence/options are insufficient | explicit review action |
+| `MULTI` | Several typed questions over one shared state | one typed answer per question ID |
+
+`NOUL` is named as a project protocol type because it is the term used in the supplied Jev example; a more neutral internal API alias such as `BINARY` should also be accepted.
+
+For `SCORE`, with ordered levels \(v_1<\cdots<v_K\), return \(p_k\) and optionally the expectation:
+
+\[
+\hat y=\mathbb{E}[v\mid s,q]=\sum_{k=1}^K p_k v_k.
+\]
+
+For `RANK`, the output is a full order or top-\(k\), with item-level rank labels in the training corpus. For `MULTI`, question IDs must bind outputs to their original queries; shared state is encoded once when efficient.
+
+## 5. Numerical selection and constrained optimization
+
+When options are numeric and the instruction is explicit, the model may estimate which option best satisfies the policy. But exact arithmetic, sorting, threshold checks, constraint validation and deterministic tie-breaking should normally be executed by verified code, not approximated by a neural model.
+
+A generic weighted utility task is:
+
+\[
+a^*=\arg\max_{a_i\in A:\,g_r(a_i,s)\le 0,\;h_t(a_i,s)=0} U_\psi(a_i,s,q),
+\]
+
+where hard constraints define the feasible set and \(U_\psi\) is the scored objective. The interface should expose the hard constraints separately from soft preferences. If the feasible set is empty, select `__ABSTAIN__`.
+
+Recommended architecture is hybrid: deterministic operators handle simple numeric predicates and exact optimization; the learned model handles semantic interpretation, ambiguous trade-offs, context-dependent relevance, routing and option descriptions. Always compare the model with an exact solver baseline.
+
+## 6. Tree and graph traversal
+
+A tree episode is a sequence \((s_t,q_t,A_t,y_t)_{t=0}^{T-1}\), where the current node changes after each chosen branch:
+
+\[
+v_{t+1}=\operatorname{child}(v_t,a_t),\qquad a_t\in A_t.
+\]
+
+At each step the model selects one child from the current node's legal children. The path probability under a factorized policy is:
+
+\[
+P(a_{0:T-1}\mid s_{0:T-1})=\prod_{t=0}^{T-1}P(a_t\mid s_t,q_t,A_t).
+\]
+
+Training examples should include current node, goal, relevant adjacency/edge metadata and legal child candidates. Evaluation must measure both per-step accuracy and complete-episode success; a small per-step error can compound over a long path. Graph routing may instead use shortest-path, constrained shortest-path, cost-sensitive or learned heuristic targets.
+
+## 7. Candidate-set architecture hypothesis
+
+Use a shared state/instruction encoder and a permutation-equivariant candidate-set encoder. One candidate scoring formulation is:
+
+\[
+h_s=E_\theta(s,q),\quad h_i=C_\theta(a_i,\phi_i,h_s),
+\]
+
+\[
+\tilde H=\operatorname{SetEncoder}_\theta(h_1,\ldots,h_n),\quad
+z_i=g_\theta(h_s,h_i,\tilde H).
+\]
+
+`SetEncoder` may begin with Deep Sets or a Set Transformer. An attention-based set encoder can model candidate interactions; a simple independent cross-encoder plus shared scorer is an important baseline. Do not assume a Set Transformer wins without ablation. If candidate sets are very large, investigate inducing-point attention, two-stage retrieval-plus-reranking or hierarchical selection.
+
+Text, structured numeric features and graph metadata should have explicit typed input paths. A single flattened text prompt is a baseline, not the only representation. The model should accept Unicode and multilingual text; initial corpus is English-heavy and must not be mistaken for multilingual validation.
+
+## 8. Training objectives
+
+- `CHOICE` / `BRANCH` / top-one `ROUTE`: masked listwise cross-entropy, \(L_{CE}=-\log p_{y}\).
+- Soft labels / ambiguous but graded answers: cross-entropy or KL divergence against an annotated target distribution.
+- `NOUL`: binary cross-entropy.
+- `SCORE`: ordinal cross-entropy or cumulative-link loss; report quadratic weighted kappa where appropriate.
+- `RANK`: pairwise logistic loss, ListNet/ListMLE or another listwise ranking loss; evaluate nDCG, MRR and Kendall/Spearman measures as appropriate.
+- `MULTI`: weighted sum of per-question losses, with shared-state caching.
+- `ABSTAIN`: classification/reject loss plus selective-risk and coverage objectives; do not train abstention only as a rare appended class.
+
+A multi-task objective is:
+
+\[
+L=\sum_{t\in\mathcal T}\lambda_t L_t+\lambda_{cal}L_{cal}+\lambda_{perm}L_{perm},
+\]
+
+where \(L_{perm}\) penalizes non-equivariance under candidate permutations. Calibration can use temperature scaling, vector scaling or other held-out methods after the base model is trained. Do not conflate raw softmax values with calibrated probabilities.
+
+## 9. Interface example
+
+Input:
+
+```json
+{
+  "state": "Reference data: India -> Bharat.",
+  "question": "What is the Hindi name of India?",
+  "decision_type": "CHOICE",
+  "options": [
+    {"id": "A", "text": "Bharat"},
+    {"id": "B", "text": "Nepal"},
+    {"id": "C", "text": "Bhutan"},
+    {"id": "D", "text": "Bangladesh"}
+  ]
+}
+```
+
+Minimal result:
+
+```text
+A
+```
+
+Optional diagnostic result:
+
+```json
+{
+  "selected_action_id": "A",
+  "probabilities": {"A": 0.97, "B": 0.01, "C": 0.01, "D": 0.01},
+  "abstain": false,
+  "model_revision": "decision-model-0.1.0"
+}
+```
+
+Probabilities above are illustrative only, not actual model output.
+
+## 10. Success criteria
+
+At minimum report:
+
+- exact-match decision accuracy and per-family accuracy;
+- candidate-permutation consistency;
+- invalid-action rate (target: zero by mask/protocol construction);
+- top-1 and top-k accuracy; nDCG/MRR for ranking;
+- Brier score, NLL, ECE/reliability diagrams;
+- risk-coverage/AURC and selective accuracy under abstention;
+- tree per-step and whole-episode success;
+- latency percentiles, throughput, memory and scaling by candidate count;
+- OOD generalization across template, domain, language, cardinality and structure.
+
+The model is not frontier-capable merely because it can return one label. The frontier claim requires strong results on withheld real-world data, calibration, OOD tasks, long-horizon traversal and latency/throughput against exact and learned baselines.
+# Architecture and train-from-zero research plan
+
+## 1. The right model class
+
+Start with a **set-conditioned discriminative transformer** or hybrid encoder, not a decoder-only chatbot. Its output layer is a shared candidate scorer whose size is independent of the number of candidate actions.
+
+A first research prototype should compare:
+
+1. **Deterministic baseline:** exact numeric predicates, constraint solver, Dijkstra/A*, explicit rule engine, and keyword/domain baseline where applicable.
+2. **Independent candidate scorer:** encode state/instruction and each candidate with shared weights, then score each pair independently.
+3. **Deep Sets scorer:** per-candidate encodings plus permutation-invariant pooling.
+4. **Set Transformer scorer:** attention over candidate embeddings, no candidate positional encoding; use inducing-point variants if cardinality grows.
+5. **Cross-encoder reranker:** encode `(state, instruction, candidate)` pairs and score each candidate; potentially strong but repeated context compute can be expensive.
+
+Only keep the extra set interaction if it beats the simpler scorer on candidate-interaction tasks and permutation tests.
+
+## 2. Train from random initialization
+
+The user requirement means model parameters start from random initialization and no pretrained checkpoint is imported. It does **not** mean data labels must be hand-written only: algorithmic oracles, licensed corpora, human annotations and optional teacher-generated soft labels can provide supervision, provided their provenance is recorded. If teacher data is used, it must not be described as training from no external supervision.
+
+Suggested phases:
+
+### Phase A — tokenizer and language representation
+
+- Build a tokenizer from the permitted training corpus; preserve Unicode and add special tokens for state, instruction, option, structured feature and action boundaries.
+- Pretrain an encoder with masked-language or span-denoising objectives on a large, legally usable multilingual corpus.
+- Evaluate token coverage, language imbalance and leakage before using task labels.
+- This corpus is intentionally absent from this small seed; choose it only after license, privacy and quality review.
+
+### Phase B — decision pretraining
+
+- Expand algorithmic generators into a broad curriculum: variable candidate counts, random option permutations, hard negatives, paraphrased instructions, structured values, constraints, sets, trees, DAGs and graph search.
+- Generate exact labels with deterministic oracles and store oracle versions.
+- Add contrastive state-option matching and candidate-set consistency objectives.
+- Avoid training on duplicated templates that leak the target through superficial token patterns.
+
+### Phase C — grounded supervised learning
+
+- Ingest external MCQA, retrieval/QA, classification, ranking, tabular and agent-environment datasets with revision pins and licenses.
+- Normalize source examples into state + instruction + candidate table + target action; keep raw source IDs and split lineage.
+- Introduce human-annotated decisions in focused domains and use domain splits to measure transfer.
+- Add hard-negative candidates and `other`/`unknown`/review actions.
+
+### Phase D — calibration and selective prediction
+
+- Tune calibration only on a held-out calibration subset, never the sealed test or OOD test.
+- Compare temperature scaling and alternative calibrators.
+- Train/evaluate abstention as a first-class decision.
+- Set policy thresholds using the real cost of false acceptance and false rejection; the application owns the final thresholds.
+
+### Phase E — environment interaction (optional)
+
+- For tree/graph/workflow agents, use isolated environments with `reset`/`step`/`state` contracts.
+- First use supervised expert trajectories and outcome-based evaluation.
+- Add offline RL or online policy optimization only after deterministic environment rewards, safe resets, replay logging and valid action masks are in place.
+- Do not let the model create arbitrary code execution or action schemas.
+
+## 3. Data growth is a critical dependency
+
+The 120k set only validates the task/data contract. For a frontier ambition, create a data program with:
+
+- billions of permitted text tokens if broad natural-language comprehension is required;
+- millions of diverse synthetic decision states across algorithms and domains;
+- tens/hundreds of thousands of human-reviewed, high-quality real decisions for target domains;
+- many real-world tasks with naturally varying candidate counts and language;
+- adversarial and counterfactual examples, including candidates that differ only by one critical constraint;
+- longitudinal environment trajectories for multi-step routing and navigation;
+- independent evaluation sets with documented provenance.
+
+Do not assume that multiplying synthetic template rows by 1,000 creates 1,000 times more capability.
+
+## 4. Curriculum dimensions
+
+Vary each dimension independently and in combinations:
+
+- candidate count: 2 to 32 initially, then 64/128/256 stress tests;
+- candidate order: every position balanced, randomized and adversarially permuted;
+- label representation: letters, integers, UUID-like IDs, textual action names;
+- language: English first, then Hindi and other supported languages with human review;
+- evidence: complete, partial, noisy, conflicting, stale, missing;
+- difficulty: easy direct match, semantic paraphrase, multi-hop context, competing constraints;
+- structured features: decimals, negative values, units, currencies, dates, missing values, overflow boundaries;
+- tree shape: varying fanout, depth, unbalanced trees, dead ends and repeated node labels;
+- graph shape: cycles, directed edges, disconnected components, weighted and constrained routes;
+- abstention: no match, multiple equally valid matches, contradictory records, unknown labels;
+- distribution shift: unseen domains, option counts, templates, terminology and languages.
+
+## 5. Evaluation and baseline matrix
+
+| Capability | Exact baseline | ML baseline | Key metrics |
+|---|---|---|---|
+| MCQ | lookup/rule where possible | cross-encoder, set scorer | exact accuracy, NLL, ECE |
+| Numeric selection | exact sort/argmin/argmax | candidate scorer | exact accuracy; tie correctness |
+| Constrained choice | solver / enumeration | candidate scorer | feasible-action rate, utility regret |
+| Yes/no | explicit rules | binary classifier | AUROC, AUPRC, Brier, ECE |
+| Ordinal score | deterministic rubric | ordinal model | MAE, QWK, NLL |
+| Ranking | exact utility order | LTR model | nDCG@k, MRR, Kendall tau |
+| Tree branch | tree ancestor lookup | set scorer | step accuracy, episode success |
+| Graph navigation | Dijkstra/A* | learned next-hop | route success, cost regret |
+| Abstention | evidence/constraint checks | selective classifier | coverage, risk, AURC |
+| Multi-question | separate typed handlers | multi-head shared encoder | per-head score, state reuse latency |
+
+A learned model should not be preferred when a deterministic solver solves the same problem exactly, cheaply and transparently.
+
+## 6. Model evaluation gates
+
+Before calling a model useful, it should beat simple baselines on held-out real data, pass candidate permutations, return no invalid actions, calibrate on external data, and maintain quality under OOD shifts. For any high-impact action, require a deterministic safety gate and a human-review path irrespective of model confidence.
+
+## 7. Language and implementation boundary
+
+Research artifacts, source repositories and baseline experiments may use Python, C++, CUDA, Java or Rust. Python-first research projects (PyTorch, TabICL, Set Transformer, Inspect AI, ranking/calibration packages) are valuable reference sources even if the eventual serving/runtime stack is Rust. Port only proven components. Keep a stable dataset schema and experiment manifest at the boundary.
+# Dataset card — Decision-Only Model Bootstrap Corpus v1.1
+
+## Summary
+
+A deterministic, synthetic, supervised dataset for training and testing variable-action decision models. Each row in `decisions.csv.gz` describes one decision state/instruction and the correct action. Each row in `candidates.csv.gz` describes one candidate action belonging to that decision. Join on `example_id`.
+
+| Split | Decision records |
+|---|---:|
+| Train | 84,000 |
+| Validation | 12,000 |
+| Test (in-distribution) | 12,000 |
+| OOD challenge | 12,000 |
+| **Total** | **120,000** |
+
+Candidate rows: **688,370**. Mean candidates per decision: **5.7364**. Domain taxonomy: **42 labels**. Use-case source: **1,010** seed records.
+
+## Task mix
+
+| Family | Count | Supervision |
+|---|---:|---|
+| Grounded MCQ | 15,000 | single correct option from evidence + supplied options |
+| Numeric choice | 18,000 | argmax/min/closest/threshold selection; abstain if infeasible |
+| Constrained choice | 14,400 | utility maximization subject to hard constraints |
+| Binary gate | 12,000 | yes/no with explicit logical criteria |
+| Ordinal score | 7,200 | ordered five-level rubric |
+| Ranking | 12,000 | complete candidate order via explicit utility |
+| Tree branch | 18,000 | choose child whose subtree contains target node |
+| Graph navigation | 7,200 | one-step shortest-path/cost-aware next-hop choice |
+| Domain routing | 9,600 | map a workflow to one of 42 use-case domains |
+| Abstention | 3,600 | no evidence, no feasible action or unresolved contradiction |
+| Multi-question | 3,000 | multiple typed questions over a shared state |
+
+## Record structure
+
+`decisions.csv.gz` fields:
+
+- `example_id`, `split`, `task_family`, `decision_type`, `language`;
+- `state_text`, `instruction`;
+- `target_action_id`, `target_value`, `target_binary`, `target_level`, `target_ranking`, `abstain_required`;
+- `candidate_count`, `episode_id`, `step_index`, `current_node_id`, `goal_node_id`;
+- `template_id`, `difficulty`, `source_kind`, `source_ref`, `oracle_version`, `generation_version`.
+
+`candidates.csv.gz` fields:
+
+- `example_id`, `option_order`, `action_id`, `action_text`;
+- `is_valid`, `is_target`, `target_rank`;
+- numeric feature columns: `value`, `quality`, `cost`, `risk`, `latency`, `distance`, `edge_cost`, `heuristic`;
+- graph fields: `is_blocked`, `edge_from`, `edge_to`, `subtree_contains_goal`;
+- `feature_note`.
+
+All candidates for a decision are stored in a separate normalized table so candidate cardinality is not capped by a fixed tensor width. `option_order` is a transport order only and must not become a model feature. The generator shuffles candidate order. `action_id` is an opaque, request-local handle randomly remapped for every decision; callers resolve it to the actual action payload (for example, `edge_to` for tree/graph branches). Neither `action_id` nor `option_order` may be used as a shortcut feature.
+
+## Source and generation
+
+- Algorithmic labels come from deterministic oracle rules in `scripts/generate_dataset.py`, version `decision-oracle-v1.1`.
+- Grounded MCQ examples contain the target fact in `state_text`; the examples test evidence reading and option selection, not factual recall from a hidden knowledge base.
+- Domain-routing records derive from the bundled AI Use-Case Atlas (1,010 records, 42 domains). The same base use-case record is partitioned into exactly one split.
+- Numeric, utility, binary, ordinal, ranking and graph/tree targets are generated from explicit formulas/rules. Their formulas are provided in the generator and `DECISION_MODEL_SPEC.md`.
+- Validation rejects non-opaque action IDs, duplicate IDs inside a candidate set, ranking/ID mapping mismatches, and dominant per-family target-ID shortcuts.
+- The seed and generator version are recorded for reproducibility.
+
+## Intended uses
+
+- bootstrap supervised training for a small random-initialization prototype;
+- validate data loading, variable candidate batching, masking and model output contracts;
+- train exact-choice, branch-selection, ranking, score and reject heads;
+- test invariance to candidate permutation;
+- compare neural decisions with deterministic numeric and graph oracles;
+- prototype dataset conversion to Vortex/Lance/Parquet.
+
+## Out-of-scope / limitations
+
+- It is not a frontier-scale pretraining corpus; 120k records is not enough to create robust general language competence from random initialization.
+- It is mostly English and does not establish Hindi or multilingual performance.
+- It is synthetic and templated. A model may learn generator artifacts instead of generalizable decision behaviour.
+- It does not contain human-reviewed probabilities or soft labels; probability calibration must be measured on independent, naturally sampled data.
+- It does not contain high-stakes production examples and must not be used to authorize payments, medical actions, access grants or other consequential operations.
+- The MCQ bank is small and evidence is included in the state; it is not a broad factual-knowledge benchmark.
+- The OOD split increases structural and candidate complexity, but still uses the same generator families; it is not a substitute for external-domain generalization.
+
+## Recommended evaluation discipline
+
+1. Keep the OOD split sealed until model selection is complete.
+2. Also ingest public benchmarks under their own pinned revisions and licenses.
+3. Split external corpora by source document, user, environment, scenario family or graph template to prevent near-duplicate leakage.
+4. Add adversarial options, answer-position balancing, candidate permutation and option-count stress tests.
+5. Use human-reviewed data for any claim about real-world decision quality.
+6. Measure calibration, abstention and risk-coverage separately from accuracy.
+
+## External datasets: acquisition targets only
+
+Potential material includes OpenBookQA, ARC, CommonsenseQA, HellaSwag, PIQA, SocialIQA, BoolQ, MMLU, FinQA, BIRD, Spider, GSM8K, HotpotQA, BrowserGym/MiniWoB++, and OpenEnv environments. They are not bundled here. Verify the exact upstream release, data license, source corpus restrictions, redistribution rules and ML-training permissions before ingestion. Several benchmark cards report `unknown` licensing; that is a hard stop until resolved.

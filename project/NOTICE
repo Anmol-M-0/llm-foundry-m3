@@ -1,0 +1,10 @@
+LLM Foundry
+Copyright 2026 Anmol-M-0 (amaniyar000@gmail.com)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or depends on:
+- Burn (https://github.com/tracel-ai/burn), MIT OR Apache-2.0.
+- fslabsallocator 0.1.0 (vendored under vendor/fslabsallocator), as supplied by the project owner (maintained in a separate repository; ignored in git).
+- Research seed "Rust LLM Frontier Research & Project Seed" (research/), Apache-2.0 (original scaffold code and documentation only).
+Design ideas (no code) from laya (Apache-2.0) and jev-code (MIT); see docs/REFERENCES.md.

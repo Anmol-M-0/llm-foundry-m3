@@ -1,0 +1,24 @@
+[package]
+name = "foundry-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "foundry"
+path = "src/main.rs"
+
+[dependencies]
+foundry-core.workspace = true
+foundry-mem.workspace = true
+foundry-tokenizer.workspace = true
+foundry-data.workspace = true
+foundry-model.workspace = true
+foundry-train.workspace = true
+foundry-s1.workspace = true
+burn.workspace = true
+
+[features]
+system-allocator = ["foundry-mem/system-allocator"]

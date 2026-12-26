@@ -1,0 +1,15 @@
+total 26084
+drwxr-xr-x  2 root root     4096 Dec 23 16:52 .
+drwxr-xr-x 13 root root     4096 Dec 23 16:52 ..
+-rw-r--r--  1 root root 26701134 Dec 23 16:52 llm-foundry-M3-wip.zip
+No errors detected in compressed data of dist/llm-foundry-M3-wip.zip.
+ M crates/foundry-data/src/decisions.rs
+?? SNAPSHOT.md
+?? scripts/rule_baselines.py
+
+real	9m30.058s
+user	8m32.907s
+sys	0m13.079s
+Terminated
+
+[exited with code 0]

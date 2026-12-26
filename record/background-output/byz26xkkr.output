@@ -1,0 +1,77 @@
+2
+release exit 0
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 56.44s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.08s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.60s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+fmt 0
+    Checking fslabsallocator-global v0.1.0 (/tmp/claude-0/s/809255496724/scratchpad/alloc-new/fslabsallocator/fslabsallocator-global)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.50s
+stable-x86_64-unknown-linux-gnu (active, default)
+name: CI
+
+on:
+  pull_request:
+    branches: ['master', 'main', 'nightly']
+  push:
+    branches: ['master', 'main', 'nightly']
+
+jobs:
+  test:
+    name: ${{ matrix.os }} (${{ matrix.rust }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, rust: stable }
+          - { os: ubuntu-latest, rust: nightly }
+          - { os: ubuntu-latest, rust: '1.79' }
+          - { os: ubuntu-24.04-arm, rust: stable }
+          - { os: macos-latest, rust: stable }
+          - { os: windows-latest, rust: stable }
+    runs-on: ${{ matrix.os }}
+    steps:
+    - uses: actions/checkout@v4
+    - run: rustup default ${{ matrix.rust }}
+    - run: cargo test --workspace
+    - run: cargo test --workspace --release
+    - if: matrix.rust == 'nightly'
+      run: cargo test -p fslabsallocator --features alloc_trait
+    - if: matrix.rust == 'stable' && matrix.os == 'ubuntu-latest'
+      run: cargo bench -p fslabsallocator
+
+  check:
+    name: Rustfmt and Clippy
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: rustup component add rustfmt clippy
+    - run: cargo fmt --all -- --check
+    - run: cargo clippy --workspace --all-targets -- -D clippy::all
+    - run: cargo doc --workspace --no-deps
+18:required-features = ["alloc_trait"]
+19-
+20-[[bench]]
+21-name = "compare"
+--
+31:[features]
+32-default = []
+33-# Implement the unstable `core::alloc::Allocator` trait (nightly toolchain).
+34:alloc_trait = []
+
+[exited with code 0]

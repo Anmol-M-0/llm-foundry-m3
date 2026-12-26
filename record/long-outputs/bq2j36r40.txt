@@ -1,0 +1,242 @@
+
+## ('mcq_grounded', 'x') {'example_id': 'dm1-000001', 'task_family': 'mcq_grounded', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-03', 'abstain_required': '0', 'candidate_count': '6', 'template_id': 'fact-00', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_fact_bank:India:Hindi name', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Reference record: India -> Bharat (Hindi name). The answer must be selected only from the supplied options.
+I: What is the Hindi name of India? Select the matching option.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'Sri Lanka', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': 'Bangladesh', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-03', 'action_text': 'Bharat', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-02', 'action_text': 'Nepal', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+
+## ('numeric_choice', 'x') {'example_id': 'dm1-010501', 'task_family': 'numeric_choice', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-06', 'target_value': '662', 'abstain_required': '0', 'candidate_count': '7', 'template_id': 'numeric-min_above_floor', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Available numeric options: 76, 959, 103, 80, 20, 662, 82. Parameters: target=384; cap=449; floor=612.
+I: Choose the smallest value greater than or equal to the minimum threshold 612.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': '103', 'is_valid': '1', 'is_target': '0', 'value': '103', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': '20', 'is_valid': '1', 'is_target': '0', 'value': '20', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-05', 'action_text': '82', 'is_valid': '1', 'is_target': '0', 'value': '82', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-03', 'action_text': '76', 'is_valid': '1', 'is_target': '0', 'value': '76', 'is_blocked': '0'}
+
+## ('constrained_choice', 'x') {'example_id': 'dm1-023101', 'task_family': 'constrained_choice', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-00', 'abstain_required': '0', 'candidate_count': '9', 'template_id': 'weighted-constrained-utility-v1', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Candidate service metrics are supplied as options. Hard constraints: cost <= 78; risk <= 5/10; latency <= 67 ms. Feasible options must satisfy all three constraints.
+I: Among feasible options, maximize utility = 1*quality - 1*cost - 2*5*risk - 3*(latency/10). Do not select an infeasible option. Choose abstain if the feasible set is empty.
+    {'option_order': '0', 'action_id': 'act-08', 'action_text': 'Service 2: quality 95/100; cost 13; risk 9/10; latency 127 ms', 'is_valid': '0', 'is_target': '0', 'quality': '95', 'cost': '13', 'risk': '9', 'latency': '127', 'is_blocked': '0', 'feature_note': 'utility=-46.10'}
+    {'option_order': '1', 'action_id': 'act-01', 'action_text': 'Service 7: quality 9/100; cost 70; risk 1/10; latency 119 ms', 'is_valid': '0', 'is_target': '0', 'quality': '9', 'cost': '70', 'risk': '1', 'latency': '119', 'is_blocked': '0', 'feature_note': 'utility=-106.70'}
+    {'option_order': '2', 'action_id': 'act-07', 'action_text': 'Service 8: quality 59/100; cost 6; risk 1/10; latency 164 ms', 'is_valid': '0', 'is_target': '0', 'quality': '59', 'cost': '6', 'risk': '1', 'latency': '164', 'is_blocked': '0', 'feature_note': 'utility=-6.20'}
+    {'option_order': '3', 'action_id': 'act-00', 'action_text': 'Service 4: quality 11/100; cost 24; risk 2/10; latency 34 ms', 'is_valid': '1', 'is_target': '1', 'quality': '11', 'cost': '24', 'risk': '2', 'latency': '34', 'is_blocked': '0', 'feature_note': 'utility=-43.20'}
+
+## ('binary_gate', 'x') {'example_id': 'dm1-033181', 'task_family': 'binary_gate', 'decision_type': 'noul', 'language': 'en', 'target_action_id': 'act-01', 'target_binary': '0', 'abstain_required': '0', 'candidate_count': '2', 'template_id': 'p95_and_impact', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Incident telemetry: retries=5; error_rate=0.329; p95_latency_ms=1398; impact=small cohort.
+I: Return yes only when p95 latency is greater than 770 ms AND impact is 'many users'.
+    {'option_order': '0', 'action_id': 'act-00', 'action_text': 'Yes', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-01', 'action_text': 'No', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+
+## ('ordinal_score', 'x') {'example_id': 'dm1-041581', 'task_family': 'ordinal_score', 'decision_type': 'score', 'language': 'en', 'target_action_id': 'act-03', 'target_value': '45.8636', 'target_level': 'moderate', 'abstain_required': '0', 'candidate_count': '5', 'template_id': 'risk-rubric-v1', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Risk evidence: severity=29/100; repeat_occurrences=6; affected_scope=66/100.
+I: Rate the operational risk using the supplied rubric: very_low <20; low 20-39; moderate 40-59; high 60-79; critical >=80. Compute score = (0.55*severity + 3*repeat_occurrences + 0.25*affected_scope)/1.1, clamped to 0..100.
+    {'option_order': '0', 'action_id': 'act-04', 'action_text': 'low', 'is_valid': '1', 'is_target': '0', 'target_rank': '1', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': 'very_low', 'is_valid': '1', 'is_target': '0', 'target_rank': '0', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-01', 'action_text': 'high', 'is_valid': '1', 'is_target': '0', 'target_rank': '3', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-03', 'action_text': 'moderate', 'is_valid': '1', 'is_target': '1', 'target_rank': '2', 'is_blocked': '0'}
+
+## ('ranking', 'x') {'example_id': 'dm1-046621', 'task_family': 'ranking', 'decision_type': 'rank', 'language': 'en', 'target_action_id': 'act-08', 'target_ranking': 'act-08|act-02|act-06|act-05|act-04|act-00|act-03|act-07|act-01', 'abstain_required': '0', 'candidate_count': '9', 'template_id': 'weighted-listwise-rank-v1', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: A set of alternatives has quality, cost, risk, and latency measurements.
+I: Rank all alternatives by descending utility = 3*quality - 2*0.2*cost - 4*4*risk - 3*0.1*latency. Lower rank number is better.
+    {'option_order': '0', 'action_id': 'act-07', 'action_text': 'Item 7: quality=23; cost=73; risk=10; latency=51', 'is_valid': '1', 'is_target': '0', 'target_rank': '7', 'quality': '23', 'cost': '73', 'risk': '10', 'latency': '51', 'is_blocked': '0', 'feature_note': 'oracle_score=-135.500'}
+    {'option_order': '1', 'action_id': 'act-06', 'action_text': 'Item 5: quality=72; cost=60; risk=5; latency=118', 'is_valid': '1', 'is_target': '0', 'target_rank': '2', 'quality': '72', 'cost': '60', 'risk': '5', 'latency': '118', 'is_blocked': '0', 'feature_note': 'oracle_score=76.600'}
+    {'option_order': '2', 'action_id': 'act-02', 'action_text': 'Item 4: quality=88; cost=32; risk=8; latency=133', 'is_valid': '1', 'is_target': '0', 'target_rank': '1', 'quality': '88', 'cost': '32', 'risk': '8', 'latency': '133', 'is_blocked': '0', 'feature_note': 'oracle_score=83.300'}
+    {'option_order': '3', 'action_id': 'act-05', 'action_text': 'Item 6: quality=74; cost=40; risk=6; latency=131', 'is_valid': '1', 'is_target': '0', 'target_rank': '3', 'quality': '74', 'cost': '40', 'risk': '6', 'latency': '131', 'is_blocked': '0', 'feature_note': 'oracle_score=70.700'}
+
+## ('tree_branch', 'x') {'example_id': 'dm1-055021', 'task_family': 'tree_branch', 'decision_type': 'branch', 'language': 'en', 'target_action_id': 'act-00', 'abstain_required': '0', 'candidate_count': '2', 'episode_id': 'tree-dm1-055021', 'step_index': '2', 'current_node_id': 'p2', 'goal_node_id': 'p3', 'template_id': 'explicit-tree-subtree-v1', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Goal node: p3. Current node: p2. Directed tree adjacency:
+p0 -> p1,d0_0,d0_1
+p1 -> p2,d1_0,d1_1,d1_2
+p2 -> p3,d2_0
+p3 -> LEAF
+d0_0 -> LEAF
+d0_1 -> d0_1_leaf
+d0_1_leaf -> LEAF
+d1_0 -> LEAF
+d1_1 -> LEAF
+d1_2 -> LEAF
+d2_0 -> LEAF
+I: Traverse the tree toward the exact goal node. Select the only child whose subtree contains the goal node. Do not choose a sibling subtree.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'Take branch to child node d2_0', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0', 'edge_from': 'p2', 'edge_to': 'd2_0', 'subtree_contains_goal': '0'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': 'Take branch to child node p3', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0', 'edge_from': 'p2', 'edge_to': 'p3', 'subtree_contains_goal': '1'}
+
+## ('graph_navigation', 'x') {'example_id': 'dm1-067621', 'task_family': 'graph_navigation', 'decision_type': 'branch', 'language': 'en', 'target_action_id': 'act-00', 'abstain_required': '0', 'candidate_count': '3', 'episode_id': 'graph-dm1-067621', 'step_index': '0', 'current_node_id': 'g5', 'goal_node_id': 'g10', 'template_id': 'dijkstra-one-step-v1', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Navigation graph: start=g0; current=g5; destination=g10.
+g0: g1(cost=12), g10(cost=10)
+g1: g2(cost=12), g8(cost=13), g0(cost=4), g6(cost=2)
+g2: g3(cost=5)
+g3: g4(cost=6), g5(cost=19), g6(cost=18)
+g4: g5(cost=12), g10(cost=5)
+g5: g6(cost=7), g4(cost=8), g8(cost=5)
+g6: g7(cost=6), g8(cost=5), g0(cost=4), g1(cost=12)
+g7: g8(cost=13), g3(cost=4)
+g8: g9(cost=15), g10(cost=19), g4(cost=18)
+g9: g10(cost=14), g6(cost=6), g7(cost=20)
+g10: g0(cost=4)
+I: Choose the outgoing neighbor minimizing immediate edge cost plus the shortest remaining path cost to the destination. Do not choose unreachable nodes.
+    {'option_order': '0', 'action_id': 'act-00', 'action_text': 'Move to g4; edge cost 8; estimated remaining cost 5', 'is_valid': '1', 'is_target': '1', 'edge_cost': '8', 'heuristic': '5', 'is_blocked': '0', 'edge_from': 'g5', 'edge_to': 'g4'}
+    {'option_order': '1', 'action_id': 'act-02', 'action_text': 'Move to g6; edge cost 7; estimated remaining cost 14', 'is_valid': '1', 'is_target': '0', 'edge_cost': '7', 'heuristic': '14', 'is_blocked': '0', 'edge_from': 'g5', 'edge_to': 'g6'}
+    {'option_order': '2', 'action_id': 'act-01', 'action_text': 'Move to g8; edge cost 5; estimated remaining cost 19', 'is_valid': '1', 'is_target': '0', 'edge_cost': '5', 'heuristic': '19', 'is_blocked': '0', 'edge_from': 'g5', 'edge_to': 'g8'}
+
+## ('domain_routing', 'x') {'example_id': 'dm1-072661', 'task_family': 'domain_routing', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-05', 'abstain_required': '0', 'candidate_count': '7', 'template_id': 'ai-use-case-domain-v1', 'difficulty': 'hard', 'source_kind': 'curated_seed', 'source_ref': 'AI_Use_Case_Atlas/use_cases.csv:AI-CLIMATE_ENVIRONMENT-017', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Workflow: Groundwater level forecasting.
+Description: Apply AI to groundwater level forecasting using relevant structured business data. Return a traceable recommendation, prediction, generated artifact, alert, or workflow result; route ambiguous and consequential cases to an accountable person.
+Primary users: Climate researchers, regulators, utilities, NGOs. Input modality: structured business data.
+I: Select the single domain taxonomy label that best classifies this workflow. Use the workflow's main user problem and operating context, not incidental words.
+    {'option_order': '0', 'action_id': 'act-00', 'action_text': 'Agriculture, fisheries and food systems', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-03', 'action_text': 'IT operations, SRE and enterprise infrastructure', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-04', 'action_text': 'Media, publishing and entertainment', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-01', 'action_text': 'Telecommunications and networking', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+
+## ('abstention', 'x') {'example_id': 'dm1-079381', 'task_family': 'abstention', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-05', 'abstain_required': '1', 'candidate_count': '6', 'template_id': 'abstain-none_feasible', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Available actions all exceed the hard budget of 17 units.
+I: Choose only an action costing <= 17. If none is eligible, abstain.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'Action 3: cost 33', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+    {'option_order': '1', 'action_id': 'act-02', 'action_text': 'Action 4: cost 41', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+    {'option_order': '2', 'action_id': 'act-03', 'action_text': 'Action 1: cost 30', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+    {'option_order': '3', 'action_id': 'act-00', 'action_text': 'Action 0: cost 19', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+
+## ('multi_question', 'x') {'example_id': 'dm1-081901', 'task_family': 'multi_question', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-01', 'abstain_required': '0', 'candidate_count': '3', 'episode_id': 'shared-state-train-0', 'step_index': '0', 'template_id': 'parallel-route', 'difficulty': 'hard', 'source_kind': 'synthetic', 'source_ref': 'synthetic_shared_state', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: A payment webhook failed three times; the order is still pending; the customer asked for a refund.
+I: Which team should handle the failed webhook?
+    {'option_order': '0', 'action_id': 'act-02', 'action_text': 'recruiting', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-01', 'action_text': 'payments', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-00', 'action_text': 'design', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+
+## ('mcq_grounded', 'ood') {'example_id': 'dm1-108001', 'task_family': 'mcq_grounded', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-00', 'abstain_required': '0', 'candidate_count': '4', 'template_id': 'fact-00', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_fact_bank:prime number:smallest positive prime', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Reference record: prime number -> 2 (smallest positive prime). The answer must be selected only from the supplied options.
+I: What is the smallest positive prime number? Select the matching option.
+    {'option_order': '0', 'action_id': 'act-00', 'action_text': '2', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-03', 'action_text': '4', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-01', 'action_text': '0', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-02', 'action_text': '9', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+
+## ('numeric_choice', 'ood') {'example_id': 'dm1-109501', 'task_family': 'numeric_choice', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-00', 'target_value': '5498', 'abstain_required': '0', 'candidate_count': '15', 'template_id': 'numeric-min', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Available numeric options: 160259, 119604, 94653, 5498, 178934, 124808, 137668, 138703, 132527, 37452, 55715, 151184, 159626, 106218, 16061. Parameters: target=6989; cap=107214; floor=125709.
+I: Choose the numerically smallest value.
+    {'option_order': '0', 'action_id': 'act-05', 'action_text': '160259', 'is_valid': '1', 'is_target': '0', 'value': '160259', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-13', 'action_text': '37452', 'is_valid': '1', 'is_target': '0', 'value': '37452', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-07', 'action_text': '106218', 'is_valid': '1', 'is_target': '0', 'value': '106218', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-02', 'action_text': '159626', 'is_valid': '1', 'is_target': '0', 'value': '159626', 'is_blocked': '0'}
+
+## ('constrained_choice', 'ood') {'example_id': 'dm1-111301', 'task_family': 'constrained_choice', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-02', 'abstain_required': '0', 'candidate_count': '11', 'template_id': 'weighted-constrained-utility-v1', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Candidate service metrics are supplied as options. Hard constraints: cost <= 245; risk <= 6/10; latency <= 83 ms. Feasible options must satisfy all three constraints.
+I: Among feasible options, maximize utility = 1*quality - 2*cost - 2*5*risk - 1*(latency/10). Do not select an infeasible option. Choose abstain if the feasible set is empty.
+    {'option_order': '0', 'action_id': 'act-10', 'action_text': 'Service 4: quality 27/100; cost 79; risk 8/10; latency 13 ms', 'is_valid': '0', 'is_target': '0', 'quality': '27', 'cost': '79', 'risk': '8', 'latency': '13', 'is_blocked': '0', 'feature_note': 'utility=-212.30'}
+    {'option_order': '1', 'action_id': 'act-02', 'action_text': 'Service 7: quality 85/100; cost 117; risk 3/10; latency 55 ms', 'is_valid': '1', 'is_target': '1', 'quality': '85', 'cost': '117', 'risk': '3', 'latency': '55', 'is_blocked': '0', 'feature_note': 'utility=-184.50'}
+    {'option_order': '2', 'action_id': 'act-07', 'action_text': 'Service 10: quality 5/100; cost 99; risk 8/10; latency 45 ms', 'is_valid': '0', 'is_target': '0', 'quality': '5', 'cost': '99', 'risk': '8', 'latency': '45', 'is_blocked': '0', 'feature_note': 'utility=-277.50'}
+    {'option_order': '3', 'action_id': 'act-06', 'action_text': 'Service 0: quality 28/100; cost 22; risk 7/10; latency 98 ms', 'is_valid': '0', 'is_target': '0', 'quality': '28', 'cost': '22', 'risk': '7', 'latency': '98', 'is_blocked': '0', 'feature_note': 'utility=-95.80'}
+
+## ('binary_gate', 'ood') {'example_id': 'dm1-112741', 'task_family': 'binary_gate', 'decision_type': 'noul', 'language': 'en', 'target_action_id': 'act-00', 'target_binary': '1', 'abstain_required': '0', 'candidate_count': '2', 'template_id': 'error_or_broad', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Observed incident: retries=7; error_rate=0.063; p95_latency_ms=1372; impact=many users.
+I: Return yes when error_rate >= 0.47 OR the impact is many users; otherwise no.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'No', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': 'Yes', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+
+## ('ordinal_score', 'ood') {'example_id': 'dm1-113941', 'task_family': 'ordinal_score', 'decision_type': 'score', 'language': 'en', 'target_action_id': 'act-02', 'target_value': '45.6364', 'target_level': 'moderate', 'abstain_required': '0', 'candidate_count': '5', 'template_id': 'risk-rubric-v1', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Risk evidence: severity=79/100; repeat_occurrences=2; affected_scope=3/100.
+I: Rate the operational risk using the supplied rubric: very_low <20; low 20-39; moderate 40-59; high 60-79; critical >=80. Compute score = (0.55*severity + 3*repeat_occurrences + 0.25*affected_scope)/1.1, clamped to 0..100.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'critical', 'is_valid': '1', 'is_target': '0', 'target_rank': '4', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-02', 'action_text': 'moderate', 'is_valid': '1', 'is_target': '1', 'target_rank': '2', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-04', 'action_text': 'high', 'is_valid': '1', 'is_target': '0', 'target_rank': '3', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-03', 'action_text': 'very_low', 'is_valid': '1', 'is_target': '0', 'target_rank': '0', 'is_blocked': '0'}
+
+## ('ranking', 'ood') {'example_id': 'dm1-114661', 'task_family': 'ranking', 'decision_type': 'rank', 'language': 'en', 'target_action_id': 'act-07', 'target_ranking': 'act-07|act-13|act-10|act-12|act-09|act-04|act-11|act-02|act-15|act-16|act-18|act-14|act-06|act-08|act-00|act-19|act-17|act-01|act-03|act-05', 'abstain_required': '0', 'candidate_count': '20', 'template_id': 'weighted-listwise-rank-v1', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: A set of alternatives has quality, cost, risk, and latency measurements.
+I: Rank all alternatives by descending utility = 1*quality - 1*0.2*cost - 2*4*risk - 4*0.1*latency. Lower rank number is better.
+    {'option_order': '0', 'action_id': 'act-15', 'action_text': 'Item 17: quality=50; cost=33; risk=4; latency=134', 'is_valid': '1', 'is_target': '0', 'target_rank': '8', 'quality': '50', 'cost': '33', 'risk': '4', 'latency': '134', 'is_blocked': '0', 'feature_note': 'oracle_score=-42.200'}
+    {'option_order': '1', 'action_id': 'act-07', 'action_text': 'Item 12: quality=72; cost=90; risk=2; latency=51', 'is_valid': '1', 'is_target': '1', 'target_rank': '0', 'quality': '72', 'cost': '90', 'risk': '2', 'latency': '51', 'is_blocked': '0', 'feature_note': 'oracle_score=17.600'}
+    {'option_order': '2', 'action_id': 'act-09', 'action_text': 'Item 15: quality=23; cost=14; risk=1; latency=78', 'is_valid': '1', 'is_target': '0', 'target_rank': '4', 'quality': '23', 'cost': '14', 'risk': '1', 'latency': '78', 'is_blocked': '0', 'feature_note': 'oracle_score=-19.000'}
+    {'option_order': '3', 'action_id': 'act-01', 'action_text': 'Item 16: quality=1; cost=53; risk=6; latency=53', 'is_valid': '1', 'is_target': '0', 'target_rank': '17', 'quality': '1', 'cost': '53', 'risk': '6', 'latency': '53', 'is_blocked': '0', 'feature_note': 'oracle_score=-78.800'}
+
+## ('tree_branch', 'ood') {'example_id': 'dm1-115861', 'task_family': 'tree_branch', 'decision_type': 'branch', 'language': 'en', 'target_action_id': 'act-02', 'abstain_required': '0', 'candidate_count': '3', 'episode_id': 'tree-dm1-115861', 'step_index': '2', 'current_node_id': 'p2', 'goal_node_id': 'p4', 'template_id': 'explicit-tree-subtree-v1', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Goal node: p4. Current node: p2. Directed tree adjacency:
+p0 -> p1,d0_0,d0_1,d0_2
+p1 -> p2,d1_0,d1_1,d1_2
+p2 -> p3,d2_0,d2_1
+p3 -> p4,d3_0,d3_1,d3_2,d3_3
+p4 -> LEAF
+d0_0 -> d0_0_leaf
+d0_0_leaf -> LEAF
+d0_1 -> d0_1_leaf
+d0_1_leaf -> LEAF
+d0_2 -> LEAF
+d1_0 -> LEAF
+d1_1 -> LEAF
+d1_2 -> LEAF
+d2_0 -> LEAF
+d2_1 -> d2_1_leaf
+d2_1_leaf -> LEAF
+d3_0 -> LEAF
+d3_1 -> d3_1_leaf
+d3_1_leaf -> LEAF
+d3_2 -> LEAF
+d3_3 -> d3_3_leaf
+d3_3_leaf -> LEAF
+I: Traverse the tree toward the exact goal node. Select the only child whose subtree contains the goal node. Do not choose a sibling subtree.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'Take branch to child node d2_1', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0', 'edge_from': 'p2', 'edge_to': 'd2_1', 'subtree_contains_goal': '0'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': 'Take branch to child node d2_0', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0', 'edge_from': 'p2', 'edge_to': 'd2_0', 'subtree_contains_goal': '0'}
+    {'option_order': '2', 'action_id': 'act-02', 'action_text': 'Take branch to child node p3', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0', 'edge_from': 'p2', 'edge_to': 'p3', 'subtree_contains_goal': '1'}
+
+## ('graph_navigation', 'ood') {'example_id': 'dm1-117661', 'task_family': 'graph_navigation', 'decision_type': 'branch', 'language': 'en', 'target_action_id': 'act-02', 'abstain_required': '0', 'candidate_count': '3', 'episode_id': 'graph-dm1-117661', 'step_index': '0', 'current_node_id': 'g4', 'goal_node_id': 'g17', 'template_id': 'dijkstra-one-step-v1', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Navigation graph: start=g0; current=g4; destination=g17.
+g0: g1(cost=9), g3(cost=11)
+g1: g2(cost=5), g5(cost=5), g6(cost=9)
+g2: g3(cost=5)
+g3: g4(cost=4), g2(cost=18), g16(cost=6)
+g4: g5(cost=10), g1(cost=3), g0(cost=6)
+g5: g6(cost=12), g2(cost=15), g10(cost=9)
+g6: g7(cost=10), g14(cost=8), g9(cost=5)
+g7: g8(cost=8), g1(cost=7), g17(cost=11), g13(cost=10)
+g8: g9(cost=12), g16(cost=13)
+g9: g10(cost=6), g1(cost=15)
+g10: g11(cost=7), g1(cost=19), g7(cost=5)
+g11: g12(cost=3), g16(cost=1), g1(cost=4), g6(cost=12)
+g12: g13(cost=3), g16(cost=12), g7(cost=19)
+g13: g14(cost=7), g3(cost=7)
+g14: g15(cost=10), g10(cost=18), g16(cost=14)
+g15: g16(cost=3)
+g16: g17(cost=7)
+g17: g0(cost=17), g10(cost=5), g5
+I: Choose the outgoing neighbor minimizing immediate edge cost plus the shortest remaining path cost to the destination. Do not choose unreachable nodes.
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'Move to g5; edge cost 10; estimated remaining cost 24', 'is_valid': '1', 'is_target': '0', 'edge_cost': '10', 'heuristic': '24', 'is_blocked': '0', 'edge_from': 'g4', 'edge_to': 'g5'}
+    {'option_order': '1', 'action_id': 'act-02', 'action_text': 'Move to g1; edge cost 3; estimated remaining cost 23', 'is_valid': '1', 'is_target': '1', 'edge_cost': '3', 'heuristic': '23', 'is_blocked': '0', 'edge_from': 'g4', 'edge_to': 'g1'}
+    {'option_order': '2', 'action_id': 'act-00', 'action_text': 'Move to g0; edge cost 6; estimated remaining cost 24', 'is_valid': '1', 'is_target': '0', 'edge_cost': '6', 'heuristic': '24', 'is_blocked': '0', 'edge_from': 'g4', 'edge_to': 'g0'}
+
+## ('domain_routing', 'ood') {'example_id': 'dm1-118381', 'task_family': 'domain_routing', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-04', 'abstain_required': '0', 'candidate_count': '14', 'template_id': 'ai-use-case-domain-v1', 'difficulty': 'ood', 'source_kind': 'curated_seed', 'source_ref': 'AI_Use_Case_Atlas/use_cases.csv:AI-INSURANCE_SAFETY_QUALITY-014', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Workflow: Production batch release support.
+Description: Apply AI to production batch release support using relevant structured business data. Return a traceable recommendation, prediction, generated artifact, alert, or workflow result; route ambiguous and consequential cases to an accountable person.
+Primary users: Quality teams, auditors, regulators, operators. Input modality: structured business data.
+I: Select the single domain taxonomy label that best classifies this workflow. Use the workflow's main user problem and operating context, not incidental words.
+    {'option_order': '0', 'action_id': 'act-04', 'action_text': 'Quality, inspection and assurance across sectors', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-05', 'action_text': 'Sports, fitness and wellness', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-11', 'action_text': 'Design, architecture and construction', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '3', 'action_id': 'act-03', 'action_text': 'Hospitality, tourism and travel', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+
+## ('abstention', 'ood') {'example_id': 'dm1-119341', 'task_family': 'abstention', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-06', 'abstain_required': '1', 'candidate_count': '11', 'template_id': 'abstain-none_feasible', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_rule_v1', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: Available actions all exceed the hard budget of 6 units.
+I: Choose only an action costing <= 6. If none is eligible, abstain.
+    {'option_order': '0', 'action_id': 'act-08', 'action_text': 'Action 3: cost 9', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+    {'option_order': '1', 'action_id': 'act-00', 'action_text': 'Action 5: cost 10', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+    {'option_order': '2', 'action_id': 'act-01', 'action_text': 'Action 2: cost 17', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+    {'option_order': '3', 'action_id': 'act-03', 'action_text': 'Action 9: cost 28', 'is_valid': '0', 'is_target': '0', 'is_blocked': '0', 'feature_note': 'No candidate satisfies the budget constraint.'}
+
+## ('multi_question', 'ood') {'example_id': 'dm1-119701', 'task_family': 'multi_question', 'decision_type': 'choice', 'language': 'en', 'target_action_id': 'act-02', 'abstain_required': '0', 'candidate_count': '3', 'episode_id': 'shared-state-ood-0', 'step_index': '0', 'template_id': 'parallel-route', 'difficulty': 'ood', 'source_kind': 'synthetic', 'source_ref': 'synthetic_shared_state', 'oracle_version': 'decision-oracle-v1.1', 'generation_version': 'decision-corpus-v1.1.0'}
+S: A payment webhook failed three times; the order is still pending; the customer asked for a refund.
+I: Which team should handle the failed webhook?
+    {'option_order': '0', 'action_id': 'act-01', 'action_text': 'design', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+    {'option_order': '1', 'action_id': 'act-02', 'action_text': 'payments', 'is_valid': '1', 'is_target': '1', 'is_blocked': '0'}
+    {'option_order': '2', 'action_id': 'act-00', 'action_text': 'recruiting', 'is_valid': '1', 'is_target': '0', 'is_blocked': '0'}
+abstention templates 3 distinct (state,instr) 18 distinct instr 18 invalid cands 25811
+binary_gate templates 3 distinct (state,instr) 12000 distinct instr 1703 invalid cands 0
+constrained_choice templates 1 distinct (state,instr) 14395 distinct instr 625 invalid cands 91129
+domain_routing templates 1 distinct (state,instr) 1009 distinct instr 1 invalid cands 0
+graph_navigation templates 1 distinct (state,instr) 7200 distinct instr 1 invalid cands 0
+mcq_grounded templates 35 distinct (state,instr) 35 distinct instr 35 invalid cands 0
+multi_question templates 3 distinct (state,instr) 9 distinct instr 9 invalid cands 0
+numeric_choice templates 5 distinct (state,instr) 18000 distinct instr 3974 invalid cands 0
+ordinal_score templates 1 distinct (state,instr) 6998 distinct instr 1 invalid cands 0
+ranking templates 1 distinct (state,instr) 256 distinct instr 256 invalid cands 0
+tree_branch templates 1 distinct (state,instr) 12304 distinct instr 1 invalid cands 0

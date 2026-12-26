@@ -1,0 +1,48 @@
+# M3 decision model, scorer = set: options attend to each other (the M3 model).
+# Data: scripts/prepare_decisions.sh. Run: foundry train configs/decision-set.toml
+kind = "decision"
+schema_version = 1
+name = "decision-set"
+seed = 42
+
+[data]
+dir = "../data/decisions"
+train_sha256 = "sha256:e5ff2687d47391dde33dfc356bcf7ddba08f01c85022e0ecfa3ed48a075bec2e"
+val_sha256 = "sha256:cdc10f1eb2a00e63d951125817875abd270119d3ab8713e59449d006df7ee155"
+temp_sha256 = "sha256:fb59b4e9cca3969b6fea295e698d45d6c95ad036d0c9ea1010cf1c525574515a"
+conf_sha256 = "sha256:d533354200228aec0d11017a356eb1f6713deb903481bb7761f52b6fa62e82e0"
+risk_sha256 = "sha256:3bf70acb78d7862daf9bb17dbcab7185af02d1f61a60b70ae5e92732b0b3d25f"
+test_sha256 = "sha256:35b00cfcb9f69b0e92ed51cf259dd3c45240f32672d0deb61a1444f8fe9281e6"
+ood_sha256 = "sha256:5ef04ede88b6f642948afaddc1563e96e81ebe8cfd937ffbb779e771c7e67cc6"
+
+[tokenizer]
+merges = 256          # digits are never merged
+
+[model]
+scorer = "set"
+d_model = 64
+n_heads = 2
+d_ff = 128
+n_layers = 2          # shared state/option encoder
+n_cross = 1
+n_decision = 1
+max_seq_len = 1536
+
+[train]
+steps = 2000
+batch_size = 32
+lr = 2e-3
+min_lr = 1e-4
+warmup_steps = 200
+weight_decay = 0.01
+grad_clip = 1.0
+log_every = 100
+eval_every = 500
+
+[eval]
+alpha = 0.1
+risk = 0.1
+delta = 0.05
+
+[output]
+runs_dir = "../runs"

@@ -1,0 +1,1600 @@
+a green fox sees a big song.
+count: 33 34 35 36 37
+copy: red rock red | red rock red
+3 + 2 = 5
+the night is dark.
+count: 2 3 4 5 6
+a young child sees a big song.
+a young frog draws a fast map.
+the young robot chases the young river.
+copy: dog bird dog | dog bird dog
+ice is cold.
+the night is dark.
+3 + 8 = 11
+count: 15 16 17 18 19
+s1: coin gray ? heads [A] no [B] yes -> A
+a fast fish chases a small river.
+7 + 2 = 9
+ice is cold.
+copy: bird fox red | bird fox red
+the small fish likes a old river.
+a stone is hard.
+s1: 4 + 2 ? size [A] medium [B] low [C] high -> A
+5 + 5 = 10
+s1: coin red ? heads [A] yes [B] no -> A
+a big fish sees a green stone.
+copy: cat fish tree | cat fish tree
+copy: moon fox cat | moon fox cat
+count: 22 23 24 25 26
+a whale is big.
+the red fish likes a red stone.
+s1: the fast robot sees a green river. ? family [A] copy [B] fact [C] count [D] sentence [E] add -> D
+the old fish sees a small ball.
+copy: moon dog dog | moon dog dog
+count: 39 40 41 42 43
+the snow is cold.
+copy: tree bird moon | tree bird moon
+6 + 3 = 9
+s1: a red frog chases the big river. ? family [A] sentence [B] count [C] fact [D] add [E] copy -> A
+6 + 9 = 15
+a red fish follows the big house.
+count: 37 38 39 40 41
+the sun is hot.
+copy: bird dog fish | bird dog fish
+0 + 8 = 8
+3 + 8 = 11
+count: 7 8 9 10 11
+8 + 3 = 11
+count: 9 10 11 12 13
+copy: cat rock dog | cat rock dog
+copy: blue bird fish | blue bird fish
+s1: ice is cold. ? family [A] sentence [B] add [C] fact [D] copy [E] count -> C
+7 + 3 = 10
+s1: coin green ? heads [A] yes [B] no -> B
+the sky is blue.
+the sea is deep.
+8 + 6 = 14
+s1: coin red ? heads [A] yes [B] no -> A
+6 + 1 = 7
+the grass is green.
+s1: 9 + 6 ? size [A] high [B] low [C] medium -> A
+copy: tree green fish | tree green fish
+the fast frog sees the young stone.
+copy: blue red blue | blue red blue
+the sun is hot.
+copy: tree red tree | tree red tree
+3 + 4 = 7
+count: 10 11 12 13 14
+5 + 0 = 5
+s1: coin green ? heads [A] yes [B] no -> B
+s1: a fast dog finds a green house. ? family [A] sentence [B] count [C] copy [D] add [E] fact -> A
+a green fish follows a big river.
+count: 37 38 39 40 41
+a fast frog follows the young box.
+a small bird likes a fast ball.
+the small bird follows the small tree.
+s1: 0 + 8 = 8 ? correct [A] no [B] yes -> B
+copy: blue fish cat | blue fish cat
+s1: coin blue ? heads [A] no [B] yes -> B
+copy: green green bird | green green bird
+2 + 7 = 9
+a young robot sees a fast song.
+a mouse is small.
+count: 25 26 27 28 29
+copy: cat sun rock | cat sun rock
+count: 13 14 15 16 17
+the snow is cold.
+copy: red green moon | red green moon
+copy: rock cat fish | rock cat fish
+a young dog draws the small tree.
+count: 1 2 3 4 5
+the sky is blue.
+copy: sun fish red | sun fish red
+copy: red fox tree | red fox tree
+count: 27 28 29 30 31
+5 + 0 = 5
+a mouse is small.
+6 + 7 = 13
+4 + 2 = 6
+4 + 0 = 4
+the sky is blue.
+copy: green tree dog | green tree dog
+count: 19 20 21 22 23
+the grass is green.
+s1: 7 + 3 ? size [A] medium [B] low [C] high -> A
+a stone is hard.
+9 + 5 = 14
+a whale is big.
+2 + 9 = 11
+s1: coin blue ? heads [A] no [B] yes -> B
+the fast dog follows the red house.
+count: 6 7 8 9 10
+s1: coin gray ? heads [A] no [B] yes -> A
+copy: blue green rock | blue green rock
+1 + 3 = 4
+a young cat finds a red stone.
+the sky is blue.
+copy: bird sun cat | bird sun cat
+s1: 3 + 4 ? size [A] low [B] medium [C] high -> B
+9 + 2 = 11
+a fast fish finds a green box.
+copy: rock rock cat | rock rock cat
+fire is hot.
+the young fox finds the fast box.
+count: 34 35 36 37 38
+count: 8 9 10 11 12
+a green bird likes the old tree.
+copy: bird dog red | bird dog red
+the fast dog follows the fast ball.
+s1: coin green ? heads [A] no [B] yes -> B
+a quiet cat follows the fast song.
+a stone is hard.
+the sky is blue.
+a green frog chases the young river.
+copy: bird rock sun | bird rock sun
+copy: cat fox tree | cat fox tree
+8 + 9 = 17
+5 + 0 = 5
+0 + 5 = 5
+copy: fox rock moon | fox rock moon
+2 + 3 = 5
+copy: fox red red | fox red red
+count: 32 33 34 35 36
+the small robot finds the red stone.
+a mouse is small.
+the young bird finds the fast house.
+count: 5 6 7 8 9
+copy: tree blue tree | tree blue tree
+0 + 0 = 0
+a big dog follows a quiet map.
+copy: green cat cat | green cat cat
+count: 13 14 15 16 17
+5 + 9 = 14
+copy: green sun rock | green sun rock
+s1: coin gray ? heads [A] no [B] yes -> A
+0 + 8 = 8
+s1: 4 + 0 = 4 ? correct [A] no [B] yes -> B
+s1: 8 + 1 = 9 ? correct [A] yes [B] no -> A
+fire is hot.
+s1: 6 + 9 ? size [A] medium [B] low [C] high -> C
+copy: fish cat blue | fish cat blue
+copy: blue tree red | blue tree red
+a quiet frog likes a red tree.
+copy: blue bird fox | blue bird fox
+the quiet bird follows the quiet box.
+copy: bird fish red | bird fish red
+copy: fox sun blue | fox sun blue
+s1: coin blue ? heads [A] yes [B] no -> A
+count: 37 38 39 40 41
+s1: 1 + 3 ? size [A] medium [B] high [C] low -> C
+0 + 0 = 0
+s1: 7 + 9 ? size [A] high [B] low [C] medium -> A
+s1: 5 + 5 = 7 ? correct [A] no [B] yes -> A
+the red fish finds the small river.
+s1: 1 + 0 ? size [A] high [B] medium [C] low -> C
+count: 32 33 34 35 36
+the snow is cold.
+a whale is big.
+the green robot follows a young song.
+copy: green rock green | green rock green
+a fast fox sees a green tree.
+the old fish sees the red stone.
+copy: tree dog cat | tree dog cat
+count: 13 14 15 16 17
+the sun is hot.
+copy: cat rock fox | cat rock fox
+s1: 7 + 8 = 17 ? correct [A] no [B] yes -> A
+the snow is cold.
+the fast child finds a red stone.
+7 + 7 = 14
+s1: coin gray ? heads [A] yes [B] no -> B
+a green child finds the fast ball.
+copy: red blue fox | red blue fox
+s1: coin red ? heads [A] yes [B] no -> A
+copy: tree fish green | tree fish green
+s1: coin red ? heads [A] yes [B] no -> A
+the snow is cold.
+a small robot chases the fast box.
+the young robot likes the old box.
+a whale is big.
+count: 23 24 25 26 27
+2 + 3 = 5
+copy: bird fish sun | bird fish sun
+a green frog follows a small map.
+the green frog sees the small song.
+s1: 8 + 1 ? size [A] medium [B] high [C] low -> A
+s1: 6 + 9 ? size [A] high [B] medium [C] low -> A
+the red dog follows the fast box.
+the green child draws the big tree.
+count: 25 26 27 28 29
+the snow is cold.
+a fast fish finds a old box.
+the small child draws a red river.
+a green fox likes the quiet river.
+1 + 8 = 9
+6 + 7 = 13
+the sun is hot.
+s1: 4 + 6 = 10 ? correct [A] no [B] yes -> B
+s1: a fast fox draws a young stone. ? family [A] sentence [B] count [C] fact [D] copy [E] add -> A
+s1: the small robot likes a big map. ? family [A] fact [B] add [C] copy [D] sentence [E] count -> D
+4 + 1 = 5
+copy: fish cat cat | fish cat cat
+s1: 5 + 2 = 7 ? correct [A] yes [B] no -> A
+the snow is cold.
+a stone is hard.
+s1: 2 + 5 = 7 ? correct [A] no [B] yes -> B
+a young cat draws the small ball.
+the young fox likes a green house.
+a old cat finds the fast box.
+a fast cat chases a big stone.
+copy: cat tree moon | cat tree moon
+the small robot sees the green river.
+the sun is hot.
+s1: 0 + 5 ? size [A] medium [B] low [C] high -> B
+count: 18 19 20 21 22
+count: 34 35 36 37 38
+the green dog sees the old stone.
+s1: 9 + 3 = 9 ? correct [A] no [B] yes -> A
+the red fox draws a small ball.
+the sun is hot.
+count: 25 26 27 28 29
+copy: fish cat cat | fish cat cat
+count: 39 40 41 42 43
+7 + 8 = 15
+s1: coin green ? heads [A] no [B] yes -> B
+copy: dog fox green | dog fox green
+the sky is blue.
+the sun is hot.
+9 + 6 = 15
+ice is cold.
+the night is dark.
+the sea is deep.
+a mouse is small.
+s1: a mouse is small. ? family [A] count [B] copy [C] sentence [D] fact [E] add -> D
+count: 25 26 27 28 29
+count: 37 38 39 40 41
+6 + 1 = 7
+the night is dark.
+copy: dog dog sun | dog dog sun
+count: 8 9 10 11 12
+copy: dog bird green | dog bird green
+the sea is deep.
+4 + 8 = 12
+the young cat chases a green map.
+a young bird follows the quiet tree.
+s1: 4 + 7 = 11 ? family [A] count [B] sentence [C] fact [D] add [E] copy -> D
+count: 10 11 12 13 14
+the old fish likes the green ball.
+count: 20 21 22 23 24
+ice is cold.
+the sun is hot.
+s1: coin gold ? heads [A] no [B] yes -> B
+the sun is hot.
+the green fish chases the small map.
+4 + 4 = 8
+count: 12 13 14 15 16
+the green robot sees a red song.
+the night is dark.
+count: 15 16 17 18 19
+s1: a big fish sees a small river. ? family [A] add [B] sentence [C] copy [D] count [E] fact -> B
+count: 12 13 14 15 16
+the sun is hot.
+copy: fish fish cat | fish fish cat
+6 + 8 = 14
+copy: green fish dog | green fish dog
+a whale is big.
+s1: coin blue ? heads [A] no [B] yes -> B
+a small child draws the green song.
+the big fox finds the big box.
+fire is hot.
+a quiet frog follows the green song.
+fire is hot.
+count: 4 5 6 7 8
+copy: blue fish green | blue fish green
+count: 29 30 31 32 33
+copy: cat bird fox | cat bird fox
+copy: red moon cat | red moon cat
+the sea is deep.
+copy: dog fish blue | dog fish blue
+s1: coin green ? heads [A] yes [B] no -> A
+s1: 9 + 8 = 15 ? correct [A] no [B] yes -> A
+s1: 6 + 4 = 10 ? correct [A] no [B] yes -> B
+count: 10 11 12 13 14
+s1: 9 + 5 ? size [A] low [B] high [C] medium -> B
+a quiet child follows the old house.
+copy: sun red red | sun red red
+count: 20 21 22 23 24
+copy: red cat blue | red cat blue
+a fast dog draws a young house.
+the snow is cold.
+a fast frog finds a red stone.
+count: 28 29 30 31 32
+the big fish follows the old house.
+s1: 4 + 4 = 7 ? correct [A] no [B] yes -> A
+a green dog draws the small map.
+the young robot draws the red ball.
+9 + 0 = 9
+copy: blue cat fish | blue cat fish
+copy: dog red rock | dog red rock
+a whale is big.
+count: 14 15 16 17 18
+s1: 2 + 2 ? size [A] low [B] medium [C] high -> A
+count: 27 28 29 30 31
+the snow is cold.
+0 + 2 = 2
+copy: fish red dog | fish red dog
+a fast fish chases the red house.
+copy: red sun sun | red sun sun
+copy: fox green sun | fox green sun
+4 + 8 = 12
+the snow is cold.
+2 + 9 = 11
+s1: 0 + 5 = 5 ? correct [A] no [B] yes -> B
+copy: rock blue dog | rock blue dog
+9 + 8 = 17
+copy: tree moon tree | tree moon tree
+copy: rock cat moon | rock cat moon
+9 + 7 = 16
+6 + 3 = 9
+the old child finds the young stone.
+a feather is light.
+s1: 1 + 8 = 6 ? correct [A] yes [B] no -> B
+copy: green fish rock | green fish rock
+the sea is deep.
+the night is dark.
+the fast fish sees the red house.
+a big frog finds the small river.
+0 + 8 = 8
+copy: fox fox rock | fox fox rock
+s1: a green frog follows a green river. ? family [A] add [B] fact [C] sentence [D] count [E] copy -> C
+the grass is green.
+copy: moon dog fox | moon dog fox
+the grass is green.
+the sky is blue.
+a young robot chases a red song.
+s1: 2 + 7 ? size [A] medium [B] high [C] low -> A
+the grass is green.
+7 + 2 = 9
+s1: the grass is green. ? family [A] add [B] copy [C] count [D] sentence [E] fact -> E
+7 + 7 = 14
+s1: 5 + 2 ? size [A] medium [B] high [C] low -> A
+a mouse is small.
+1 + 9 = 10
+5 + 2 = 7
+copy: dog red rock | dog red rock
+the sky is blue.
+a small dog follows the red song.
+the sun is hot.
+s1: 2 + 3 ? size [A] high [B] medium [C] low -> C
+s1: 6 + 8 = 14 ? correct [A] yes [B] no -> A
+the sky is blue.
+count: 29 30 31 32 33
+copy: moon green tree | moon green tree
+copy: blue red tree | blue red tree
+count: 6 7 8 9 10
+s1: 0 + 3 ? size [A] low [B] medium [C] high -> A
+fire is hot.
+a mouse is small.
+1 + 1 = 2
+count: 39 40 41 42 43
+count: 8 9 10 11 12
+count: 8 9 10 11 12
+6 + 8 = 14
+count: 21 22 23 24 25
+the snow is cold.
+ice is cold.
+a quiet frog chases the small stone.
+count: 31 32 33 34 35
+s1: coin red ? heads [A] no [B] yes -> A
+copy: red moon cat | red moon cat
+count: 34 35 36 37 38
+a green dog likes the small stone.
+5 + 7 = 12
+count: 28 29 30 31 32
+s1: 8 + 7 = 13 ? correct [A] yes [B] no -> B
+the grass is green.
+copy: sun cat tree | sun cat tree
+count: 25 26 27 28 29
+5 + 2 = 7
+2 + 4 = 6
+copy: moon sun dog | moon sun dog
+s1: coin red ? heads [A] no [B] yes -> B
+s1: 1 + 2 ? size [A] medium [B] low [C] high -> B
+4 + 2 = 6
+s1: 9 + 1 ? size [A] low [B] medium [C] high -> B
+s1: 5 + 9 = 15 ? correct [A] yes [B] no -> B
+1 + 4 = 5
+2 + 4 = 6
+a green fish finds a small tree.
+9 + 8 = 17
+copy: tree green red | tree green red
+copy: cat fox cat | cat fox cat
+the green cat draws the red box.
+count: 9 10 11 12 13
+copy: dog rock red | dog rock red
+copy: fox fox cat | fox fox cat
+1 + 1 = 2
+the snow is cold.
+copy: cat moon dog | cat moon dog
+a stone is hard.
+copy: tree rock rock | tree rock rock
+count: 26 27 28 29 30
+copy: moon rock green | moon rock green
+copy: moon fish blue | moon fish blue
+s1: 5 + 0 = 5 ? correct [A] yes [B] no -> A
+count: 29 30 31 32 33
+a feather is light.
+the big fox follows a old stone.
+3 + 1 = 4
+count: 1 2 3 4 5
+5 + 2 = 7
+the small cat follows the young house.
+the sky is blue.
+count: 5 6 7 8 9
+count: 18 19 20 21 22
+the night is dark.
+count: 25 26 27 28 29
+count: 22 23 24 25 26
+count: 28 29 30 31 32
+count: 32 33 34 35 36
+5 + 2 = 7
+a quiet child follows a small ball.
+6 + 4 = 10
+count: 23 24 25 26 27
+the old child likes the green river.
+copy: green green green | green green green
+the sky is blue.
+count: 25 26 27 28 29
+1 + 0 = 1
+a young dog sees the quiet map.
+copy: dog bird tree | dog bird tree
+the sun is hot.
+the fast dog sees the green house.
+count: 9 10 11 12 13
+4 + 8 = 12
+a young bird chases the big map.
+a mouse is small.
+a small robot finds a quiet house.
+4 + 3 = 7
+a small child likes a young song.
+fire is hot.
+copy: sun sun cat | sun sun cat
+copy: moon cat dog | moon cat dog
+s1: 9 + 7 ? size [A] high [B] low [C] medium -> A
+count: 23 24 25 26 27
+s1: 7 + 7 = 14 ? correct [A] yes [B] no -> A
+s1: 1 + 3 = 7 ? correct [A] yes [B] no -> B
+copy: cat dog green | cat dog green
+a quiet robot sees the red tree.
+4 + 1 = 5
+9 + 5 = 14
+ice is cold.
+copy: bird bird green | bird bird green
+a feather is light.
+copy: red rock bird | red rock bird
+copy: rock moon rock | rock moon rock
+a big frog chases a big box.
+a green fox sees the fast river.
+count: 22 23 24 25 26
+the night is dark.
+the big fox chases a red tree.
+1 + 6 = 7
+count: 10 11 12 13 14
+count: 32 33 34 35 36
+fire is hot.
+fire is hot.
+a stone is hard.
+copy: cat moon rock | cat moon rock
+the sea is deep.
+a fast fox finds a big house.
+s1: 5 + 7 ? size [A] high [B] low [C] medium -> A
+the grass is green.
+the big fish chases a fast map.
+the snow is cold.
+a small frog follows the red song.
+copy: rock red fox | rock red fox
+a green frog likes the big river.
+count: 12 13 14 15 16
+the big dog sees a big house.
+copy: green blue red | green blue red
+a green frog chases a green song.
+the grass is green.
+2 + 1 = 3
+s1: coin red ? heads [A] no [B] yes -> B
+the green fish likes a small river.
+6 + 4 = 10
+copy: moon fish bird | moon fish bird
+count: 33 34 35 36 37
+the young fox follows a small ball.
+the fast robot likes a quiet tree.
+the small cat finds the big ball.
+1 + 7 = 8
+s1: copy: sun fox cat | sun fox cat ? family [A] sentence [B] fact [C] add [D] count [E] copy -> E
+the sky is blue.
+the fast dog chases a small map.
+0 + 7 = 7
+0 + 0 = 0
+a whale is big.
+s1: the snow is cold. ? family [A] copy [B] add [C] sentence [D] count [E] fact -> E
+the sea is deep.
+count: 13 14 15 16 17
+count: 14 15 16 17 18
+copy: sun cat dog | sun cat dog
+a fast robot follows the big house.
+1 + 2 = 3
+count: 33 34 35 36 37
+4 + 8 = 12
+count: 20 21 22 23 24
+s1: count: 18 19 20 21 22 ? family [A] add [B] sentence [C] fact [D] count [E] copy -> D
+1 + 8 = 9
+4 + 0 = 4
+a feather is light.
+s1: 3 + 1 ? size [A] high [B] medium [C] low -> C
+copy: bird dog sun | bird dog sun
+count: 19 20 21 22 23
+the night is dark.
+7 + 2 = 9
+a small dog likes the fast tree.
+a feather is light.
+count: 6 7 8 9 10
+a green frog follows a big stone.
+s1: 0 + 9 = 8 ? correct [A] yes [B] no -> B
+s1: 2 + 4 = 9 ? correct [A] yes [B] no -> B
+a old cat sees the small river.
+s1: 7 + 8 = 15 ? correct [A] yes [B] no -> A
+copy: cat blue sun | cat blue sun
+s1: 9 + 8 ? size [A] low [B] high [C] medium -> B
+the quiet bird chases the small box.
+s1: the snow is cold. ? family [A] fact [B] sentence [C] count [D] copy [E] add -> A
+copy: cat blue bird | cat blue bird
+the green robot follows the big map.
+the sea is deep.
+the young bird draws a young box.
+2 + 5 = 7
+copy: blue green bird | blue green bird
+copy: fish cat moon | fish cat moon
+copy: sun rock fish | sun rock fish
+the fast fox likes the young stone.
+a mouse is small.
+the sun is hot.
+a feather is light.
+the snow is cold.
+1 + 2 = 3
+s1: 6 + 8 = 12 ? correct [A] no [B] yes -> A
+count: 16 17 18 19 20
+count: 13 14 15 16 17
+copy: moon sun sun | moon sun sun
+s1: 7 + 8 = 15 ? correct [A] yes [B] no -> A
+the sky is blue.
+s1: 7 + 1 = 9 ? correct [A] yes [B] no -> B
+s1: 4 + 5 = 9 ? family [A] count [B] fact [C] add [D] sentence [E] copy -> C
+6 + 7 = 13
+5 + 9 = 14
+the old bird follows the small song.
+the quiet frog likes a fast river.
+s1: 1 + 8 ? size [A] low [B] high [C] medium -> C
+a feather is light.
+copy: rock sun sun | rock sun sun
+fire is hot.
+count: 15 16 17 18 19
+copy: dog red dog | dog red dog
+the young cat follows a big stone.
+copy: sun rock moon | sun rock moon
+count: 10 11 12 13 14
+4 + 1 = 5
+count: 27 28 29 30 31
+copy: green blue bird | green blue bird
+copy: blue fish sun | blue fish sun
+7 + 0 = 7
+3 + 6 = 9
+count: 37 38 39 40 41
+count: 18 19 20 21 22
+the sky is blue.
+the grass is green.
+s1: count: 20 21 22 23 24 ? family [A] fact [B] sentence [C] copy [D] add [E] count -> E
+copy: bird dog tree | bird dog tree
+copy: dog rock tree | dog rock tree
+a big bird finds a small river.
+s1: the green frog likes a young tree. ? family [A] fact [B] copy [C] count [D] sentence [E] add -> D
+count: 2 3 4 5 6
+fire is hot.
+s1: 5 + 2 = 6 ? correct [A] yes [B] no -> B
+the green fish chases the red tree.
+the young dog likes a old tree.
+the small bird follows a old river.
+count: 21 22 23 24 25
+copy: green moon bird | green moon bird
+copy: red green cat | red green cat
+copy: cat tree bird | cat tree bird
+count: 29 30 31 32 33
+s1: coin gray ? heads [A] no [B] yes -> A
+a fast fish likes a green box.
+0 + 9 = 9
+the green dog sees the red river.
+count: 8 9 10 11 12
+copy: blue fox bird | blue fox bird
+copy: fox tree tree | fox tree tree
+count: 26 27 28 29 30
+count: 2 3 4 5 6
+copy: green sun moon | green sun moon
+count: 4 5 6 7 8
+s1: coin blue ? heads [A] yes [B] no -> B
+the green bird chases a small song.
+fire is hot.
+count: 5 6 7 8 9
+a small robot likes the green river.
+copy: dog dog moon | dog dog moon
+the night is dark.
+ice is cold.
+count: 39 40 41 42 43
+9 + 6 = 15
+the young fish chases the big river.
+count: 33 34 35 36 37
+7 + 4 = 11
+2 + 2 = 4
+copy: bird rock green | bird rock green
+fire is hot.
+3 + 3 = 6
+8 + 3 = 11
+7 + 1 = 8
+count: 29 30 31 32 33
+8 + 3 = 11
+count: 27 28 29 30 31
+copy: cat green bird | cat green bird
+a whale is big.
+the grass is green.
+the red dog follows the young box.
+count: 34 35 36 37 38
+s1: coin blue ? heads [A] yes [B] no -> A
+copy: fish blue green | fish blue green
+s1: coin green ? heads [A] no [B] yes -> B
+s1: coin gold ? heads [A] no [B] yes -> B
+the night is dark.
+s1: 1 + 8 ? size [A] low [B] medium [C] high -> B
+copy: dog fish sun | dog fish sun
+count: 19 20 21 22 23
+5 + 2 = 7
+9 + 5 = 14
+s1: 6 + 7 ? size [A] high [B] medium [C] low -> A
+count: 7 8 9 10 11
+a red dog draws the old box.
+copy: tree fox cat | tree fox cat
+the fast fish draws the old song.
+copy: cat blue rock | cat blue rock
+5 + 5 = 10
+copy: fox red red | fox red red
+copy: bird rock tree | bird rock tree
+s1: count: 16 17 18 19 20 ? family [A] sentence [B] add [C] fact [D] copy [E] count -> E
+copy: fox fish sun | fox fish sun
+copy: rock bird dog | rock bird dog
+count: 39 40 41 42 43
+fire is hot.
+count: 21 22 23 24 25
+count: 6 7 8 9 10
+count: 33 34 35 36 37
+the young cat follows the green house.
+a quiet fox finds the young ball.
+a big fox sees the quiet song.
+8 + 4 = 12
+3 + 6 = 9
+a big fox draws the red river.
+copy: dog sun green | dog sun green
+a fast cat chases the fast map.
+s1: 2 + 9 ? size [A] low [B] high [C] medium -> C
+s1: copy: fish cat rock | fish cat rock ? family [A] count [B] fact [C] add [D] copy [E] sentence -> D
+s1: 4 + 8 = 12 ? correct [A] no [B] yes -> B
+a old fish likes the young stone.
+0 + 0 = 0
+count: 0 1 2 3 4
+s1: a small child draws the green box. ? family [A] sentence [B] fact [C] copy [D] add [E] count -> A
+s1: count: 2 3 4 5 6 ? family [A] fact [B] add [C] sentence [D] copy [E] count -> E
+copy: cat fish green | cat fish green
+the night is dark.
+the night is dark.
+s1: 8 + 3 ? size [A] low [B] medium [C] high -> B
+a stone is hard.
+a mouse is small.
+the green child follows the red stone.
+s1: 6 + 9 = 17 ? correct [A] yes [B] no -> B
+s1: 1 + 9 ? size [A] low [B] medium [C] high -> B
+count: 12 13 14 15 16
+the sun is hot.
+s1: coin blue ? heads [A] yes [B] no -> A
+the grass is green.
+s1: count: 27 28 29 30 31 ? family [A] count [B] sentence [C] add [D] fact [E] copy -> A
+the young dog chases a quiet song.
+a green bird draws a quiet house.
+copy: dog fox rock | dog fox rock
+count: 1 2 3 4 5
+a fast fish likes a old song.
+s1: 1 + 1 = 2 ? family [A] copy [B] sentence [C] fact [D] add [E] count -> D
+the snow is cold.
+4 + 6 = 10
+copy: cat fox green | cat fox green
+a quiet cat finds the red river.
+3 + 2 = 5
+copy: blue fish rock | blue fish rock
+copy: sun blue sun | sun blue sun
+count: 38 39 40 41 42
+9 + 0 = 9
+a feather is light.
+1 + 6 = 7
+8 + 0 = 8
+count: 6 7 8 9 10
+6 + 9 = 15
+count: 19 20 21 22 23
+2 + 0 = 2
+7 + 9 = 16
+count: 35 36 37 38 39
+s1: coin gray ? heads [A] yes [B] no -> B
+copy: sun fox fox | sun fox fox
+a stone is hard.
+a mouse is small.
+the old bird chases the big box.
+the snow is cold.
+copy: dog sun moon | dog sun moon
+copy: moon fish moon | moon fish moon
+a green cat likes the old tree.
+copy: rock bird fish | rock bird fish
+the grass is green.
+the sky is blue.
+the red fox sees a quiet tree.
+copy: blue fish bird | blue fish bird
+a feather is light.
+1 + 7 = 8
+a small cat likes the red ball.
+a mouse is small.
+s1: coin gold ? heads [A] yes [B] no -> B
+1 + 0 = 1
+4 + 2 = 6
+copy: red moon cat | red moon cat
+0 + 3 = 3
+copy: rock rock tree | rock rock tree
+5 + 7 = 12
+s1: 4 + 6 = 10 ? family [A] add [B] copy [C] fact [D] sentence [E] count -> A
+copy: rock dog rock | rock dog rock
+3 + 2 = 5
+the old dog likes a red river.
+count: 25 26 27 28 29
+copy: blue cat green | blue cat green
+3 + 4 = 7
+s1: coin gold ? heads [A] yes [B] no -> B
+2 + 9 = 11
+a big dog chases a quiet ball.
+3 + 2 = 5
+2 + 3 = 5
+a old fox finds a small house.
+a small fish chases a young tree.
+the sky is blue.
+a small frog follows the red house.
+s1: coin gray ? heads [A] no [B] yes -> B
+s1: 8 + 8 = 16 ? correct [A] yes [B] no -> A
+s1: coin blue ? heads [A] no [B] yes -> A
+the sun is hot.
+count: 37 38 39 40 41
+the night is dark.
+ice is cold.
+s1: a old frog follows the red ball. ? family [A] add [B] copy [C] fact [D] sentence [E] count -> D
+copy: red fish moon | red fish moon
+8 + 4 = 12
+a mouse is small.
+copy: tree moon fish | tree moon fish
+the young fox likes a red stone.
+a young frog follows the red box.
+copy: cat fox cat | cat fox cat
+s1: 3 + 2 ? size [A] low [B] high [C] medium -> A
+7 + 4 = 11
+s1: 9 + 2 ? size [A] low [B] medium [C] high -> B
+a feather is light.
+copy: rock dog dog | rock dog dog
+copy: fish moon red | fish moon red
+count: 32 33 34 35 36
+5 + 2 = 7
+a young fish follows the young river.
+the old fish sees a quiet song.
+copy: cat dog moon | cat dog moon
+the quiet robot follows the fast ball.
+a small fish chases the green river.
+count: 31 32 33 34 35
+count: 1 2 3 4 5
+2 + 1 = 3
+s1: coin gray ? heads [A] yes [B] no -> B
+the snow is cold.
+count: 26 27 28 29 30
+a fast fox draws the big box.
+copy: rock fish green | rock fish green
+count: 33 34 35 36 37
+8 + 1 = 9
+s1: 6 + 1 = 4 ? correct [A] no [B] yes -> A
+the quiet child likes the old box.
+the sky is blue.
+7 + 9 = 16
+fire is hot.
+count: 2 3 4 5 6
+7 + 7 = 14
+the quiet fox chases the fast tree.
+6 + 1 = 7
+copy: red blue red | red blue red
+9 + 0 = 9
+s1: 1 + 4 ? size [A] low [B] high [C] medium -> A
+a green frog draws the quiet river.
+a fast fish follows a old house.
+count: 22 23 24 25 26
+s1: coin gold ? heads [A] yes [B] no -> B
+count: 23 24 25 26 27
+s1: count: 10 11 12 13 14 ? family [A] copy [B] sentence [C] fact [D] add [E] count -> E
+copy: green bird fox | green bird fox
+copy: dog bird fox | dog bird fox
+the grass is green.
+s1: 4 + 3 = 7 ? correct [A] yes [B] no -> A
+ice is cold.
+the night is dark.
+s1: 2 + 1 = 1 ? correct [A] no [B] yes -> A
+ice is cold.
+s1: the small robot follows the old box. ? family [A] add [B] count [C] fact [D] sentence [E] copy -> D
+fire is hot.
+s1: 6 + 9 = 15 ? correct [A] yes [B] no -> A
+the small dog finds a fast song.
+the young child follows the small house.
+count: 10 11 12 13 14
+fire is hot.
+6 + 3 = 9
+0 + 4 = 4
+the night is dark.
+8 + 8 = 16
+3 + 6 = 9
+a quiet bird chases a old ball.
+the old robot finds a small box.
+the big frog likes the red song.
+a red fish finds the red house.
+2 + 7 = 9
+the quiet fox follows the quiet ball.
+the night is dark.
+the snow is cold.
+copy: rock fish bird | rock fish bird
+s1: 3 + 9 ? size [A] medium [B] high [C] low -> B
+s1: 6 + 8 = 14 ? correct [A] no [B] yes -> B
+count: 7 8 9 10 11
+copy: bird rock fox | bird rock fox
+fire is hot.
+count: 39 40 41 42 43
+s1: 2 + 1 ? size [A] medium [B] low [C] high -> B
+a red child follows the old ball.
+s1: 5 + 9 = 13 ? correct [A] no [B] yes -> A
+the snow is cold.
+s1: the sun is hot. ? family [A] fact [B] copy [C] add [D] count [E] sentence -> A
+s1: 9 + 1 = 10 ? correct [A] yes [B] no -> A
+7 + 0 = 7
+count: 35 36 37 38 39
+count: 8 9 10 11 12
+s1: count: 7 8 9 10 11 ? family [A] sentence [B] add [C] count [D] fact [E] copy -> C
+a quiet cat finds a green stone.
+copy: blue sun tree | blue sun tree
+2 + 2 = 4
+count: 6 7 8 9 10
+s1: coin blue ? heads [A] yes [B] no -> A
+9 + 2 = 11
+a whale is big.
+a small bird finds the green stone.
+s1: 9 + 6 = 15 ? correct [A] yes [B] no -> A
+a small frog finds a quiet tree.
+copy: red fish red | red fish red
+a red frog draws a quiet tree.
+7 + 7 = 14
+s1: 8 + 1 = 8 ? correct [A] yes [B] no -> B
+copy: red cat sun | red cat sun
+copy: tree tree bird | tree tree bird
+s1: count: 21 22 23 24 25 ? family [A] count [B] copy [C] add [D] fact [E] sentence -> A
+count: 39 40 41 42 43
+count: 18 19 20 21 22
+copy: dog moon cat | dog moon cat
+count: 27 28 29 30 31
+0 + 1 = 1
+copy: fish bird sun | fish bird sun
+a mouse is small.
+copy: fish cat red | fish cat red
+copy: fox dog red | fox dog red
+0 + 2 = 2
+s1: 9 + 0 = 10 ? correct [A] no [B] yes -> A
+6 + 4 = 10
+3 + 6 = 9
+a red child likes a small map.
+ice is cold.
+count: 2 3 4 5 6
+the sun is hot.
+the night is dark.
+fire is hot.
+count: 21 22 23 24 25
+the snow is cold.
+ice is cold.
+8 + 8 = 16
+1 + 2 = 3
+s1: 1 + 6 ? size [A] low [B] high [C] medium -> C
+s1: the sun is hot. ? family [A] sentence [B] copy [C] add [D] fact [E] count -> D
+copy: dog red sun | dog red sun
+count: 27 28 29 30 31
+a old bird chases the quiet tree.
+count: 21 22 23 24 25
+count: 21 22 23 24 25
+copy: fish cat green | fish cat green
+copy: blue rock green | blue rock green
+s1: 4 + 6 ? size [A] medium [B] low [C] high -> A
+s1: 0 + 0 = 0 ? correct [A] no [B] yes -> B
+copy: moon fox moon | moon fox moon
+s1: 9 + 8 ? size [A] low [B] medium [C] high -> C
+copy: sun bird tree | sun bird tree
+the green fox finds a quiet house.
+s1: the snow is cold. ? family [A] add [B] sentence [C] copy [D] fact [E] count -> D
+0 + 0 = 0
+the sea is deep.
+s1: coin green ? heads [A] yes [B] no -> A
+copy: moon sun moon | moon sun moon
+count: 25 26 27 28 29
+s1: coin gold ? heads [A] no [B] yes -> B
+fire is hot.
+s1: a mouse is small. ? family [A] copy [B] sentence [C] add [D] fact [E] count -> D
+1 + 3 = 4
+count: 15 16 17 18 19
+count: 4 5 6 7 8
+s1: coin red ? heads [A] no [B] yes -> B
+copy: red moon fox | red moon fox
+s1: 6 + 1 = 4 ? correct [A] no [B] yes -> A
+copy: dog cat tree | dog cat tree
+s1: coin gray ? heads [A] yes [B] no -> B
+a whale is big.
+copy: bird rock cat | bird rock cat
+copy: bird moon tree | bird moon tree
+ice is cold.
+s1: a big child chases the red river. ? family [A] copy [B] fact [C] count [D] add [E] sentence -> E
+a stone is hard.
+count: 26 27 28 29 30
+a big child draws a green house.
+the sea is deep.
+s1: 0 + 3 = 0 ? correct [A] yes [B] no -> B
+count: 35 36 37 38 39
+the old frog chases the young stone.
+the sun is hot.
+9 + 0 = 9
+0 + 1 = 1
+s1: 0 + 2 = 0 ? correct [A] yes [B] no -> B
+count: 6 7 8 9 10
+9 + 1 = 10
+the night is dark.
+s1: 1 + 8 ? size [A] low [B] medium [C] high -> B
+ice is cold.
+2 + 0 = 2
+the sky is blue.
+count: 28 29 30 31 32
+the old cat draws a fast tree.
+8 + 8 = 16
+the sea is deep.
+the quiet robot chases a old house.
+the fast child likes a small box.
+6 + 4 = 10
+0 + 0 = 0
+s1: 2 + 4 = 8 ? correct [A] yes [B] no -> B
+s1: copy: moon cat fox | moon cat fox ? family [A] fact [B] count [C] add [D] sentence [E] copy -> E
+a big child likes the quiet map.
+fire is hot.
+8 + 6 = 14
+a green fox follows the quiet house.
+ice is cold.
+fire is hot.
+0 + 5 = 5
+a stone is hard.
+fire is hot.
+s1: 1 + 7 ? size [A] medium [B] high [C] low -> A
+count: 0 1 2 3 4
+a feather is light.
+4 + 5 = 9
+the fast robot draws the red map.
+the quiet child follows the red song.
+s1: coin red ? heads [A] no [B] yes -> B
+copy: cat fox red | cat fox red
+count: 7 8 9 10 11
+the sea is deep.
+count: 8 9 10 11 12
+1 + 7 = 8
+a big fox sees a red ball.
+copy: fox red fox | fox red fox
+a green bird likes the old tree.
+4 + 6 = 10
+a young child draws a young house.
+count: 1 2 3 4 5
+5 + 4 = 9
+count: 7 8 9 10 11
+s1: coin green ? heads [A] no [B] yes -> A
+copy: sun bird rock | sun bird rock
+a big child likes a green tree.
+s1: a mouse is small. ? family [A] fact [B] copy [C] count [D] add [E] sentence -> A
+count: 8 9 10 11 12
+count: 9 10 11 12 13
+count: 14 15 16 17 18
+count: 5 6 7 8 9
+the young fish likes a old box.
+s1: 1 + 9 = 10 ? correct [A] yes [B] no -> A
+copy: blue fox green | blue fox green
+s1: 3 + 9 ? size [A] medium [B] high [C] low -> B
+s1: 4 + 8 = 12 ? family [A] sentence [B] fact [C] copy [D] count [E] add -> E
+s1: 5 + 7 = 12 ? correct [A] yes [B] no -> A
+ice is cold.
+count: 13 14 15 16 17
+s1: 1 + 6 = 7 ? family [A] count [B] add [C] copy [D] sentence [E] fact -> B
+a old dog finds the big map.
+copy: moon tree blue | moon tree blue
+count: 4 5 6 7 8
+ice is cold.
+fire is hot.
+4 + 6 = 10
+the quiet bird finds a small tree.
+copy: cat red sun | cat red sun
+copy: tree rock red | tree rock red
+7 + 6 = 13
+3 + 3 = 6
+s1: 3 + 8 ? size [A] medium [B] low [C] high -> A
+the sky is blue.
+count: 8 9 10 11 12
+copy: fish cat bird | fish cat bird
+count: 19 20 21 22 23
+s1: coin gold ? heads [A] yes [B] no -> B
+s1: count: 7 8 9 10 11 ? family [A] copy [B] add [C] fact [D] count [E] sentence -> D
+s1: 9 + 5 = 16 ? correct [A] no [B] yes -> A
+3 + 1 = 4
+a quiet fox chases a fast box.
+count: 2 3 4 5 6
+ice is cold.
+s1: 0 + 7 ? size [A] high [B] medium [C] low -> B
+6 + 6 = 12
+a small fish finds the old house.
+s1: 2 + 3 = 2 ? correct [A] yes [B] no -> B
+the sky is blue.
+s1: coin green ? heads [A] yes [B] no -> B
+count: 12 13 14 15 16
+s1: copy: green sun blue | green sun blue ? family [A] add [B] copy [C] count [D] fact [E] sentence -> B
+a stone is hard.
+s1: coin green ? heads [A] no [B] yes -> B
+count: 27 28 29 30 31
+copy: red cat green | red cat green
+s1: 7 + 5 ? size [A] medium [B] high [C] low -> B
+copy: tree red tree | tree red tree
+copy: fox fish green | fox fish green
+count: 12 13 14 15 16
+count: 37 38 39 40 41
+7 + 6 = 13
+s1: 0 + 3 ? size [A] low [B] medium [C] high -> A
+1 + 3 = 4
+s1: count: 27 28 29 30 31 ? family [A] sentence [B] fact [C] copy [D] count [E] add -> D
+count: 28 29 30 31 32
+s1: 5 + 2 = 7 ? correct [A] yes [B] no -> A
+a old bird chases a big house.
+count: 35 36 37 38 39
+copy: moon red fish | moon red fish
+6 + 3 = 9
+copy: blue dog tree | blue dog tree
+6 + 3 = 9
+copy: dog moon cat | dog moon cat
+fire is hot.
+count: 7 8 9 10 11
+the sun is hot.
+count: 15 16 17 18 19
+the big frog draws the small box.
+a big dog chases the small tree.
+the quiet child draws the small ball.
+3 + 4 = 7
+the red dog follows the young ball.
+the fast child chases a green tree.
+a fast cat sees the fast box.
+count: 14 15 16 17 18
+s1: coin green ? heads [A] yes [B] no -> A
+copy: fish green green | fish green green
+count: 5 6 7 8 9
+count: 34 35 36 37 38
+count: 1 2 3 4 5
+copy: green blue moon | green blue moon
+the big bird draws a small tree.
+copy: green moon blue | green moon blue
+s1: a red frog sees a fast song. ? family [A] add [B] fact [C] count [D] sentence [E] copy -> D
+a whale is big.
+count: 32 33 34 35 36
+a young fish finds the green ball.
+copy: cat moon bird | cat moon bird
+count: 33 34 35 36 37
+copy: green green tree | green green tree
+copy: bird bird sun | bird bird sun
+the snow is cold.
+a mouse is small.
+the old dog sees a red stone.
+2 + 5 = 7
+count: 4 5 6 7 8
+1 + 4 = 5
+copy: blue tree green | blue tree green
+s1: 7 + 0 = 8 ? correct [A] no [B] yes -> A
+the young fish sees a green stone.
+s1: 0 + 4 ? size [A] low [B] high [C] medium -> A
+s1: 3 + 1 = 3 ? correct [A] yes [B] no -> B
+the young frog chases the red ball.
+s1: count: 1 2 3 4 5 ? family [A] count [B] sentence [C] add [D] copy [E] fact -> A
+3 + 1 = 4
+copy: sun tree rock | sun tree rock
+7 + 6 = 13
+the snow is cold.
+the sun is hot.
+the old child likes a quiet map.
+a young child finds the green house.
+a quiet robot draws a red river.
+the big dog draws the young river.
+the sky is blue.
+a fast frog likes a quiet box.
+s1: a stone is hard. ? family [A] count [B] add [C] fact [D] copy [E] sentence -> C
+count: 7 8 9 10 11
+s1: 2 + 5 = 7 ? family [A] copy [B] fact [C] sentence [D] add [E] count -> D
+the sea is deep.
+a quiet fox follows a small ball.
+copy: bird sun cat | bird sun cat
+1 + 2 = 3
+copy: fish moon tree | fish moon tree
+count: 25 26 27 28 29
+4 + 6 = 10
+count: 27 28 29 30 31
+copy: green fox sun | green fox sun
+count: 22 23 24 25 26
+copy: moon fox blue | moon fox blue
+count: 21 22 23 24 25
+copy: cat fox fox | cat fox fox
+count: 19 20 21 22 23
+the sky is blue.
+the sun is hot.
+8 + 3 = 11
+the sun is hot.
+the young fish follows a red tree.
+count: 35 36 37 38 39
+the red fish likes a red tree.
+the sea is deep.
+a young bird likes the small river.
+s1: 6 + 6 = 12 ? correct [A] no [B] yes -> B
+count: 37 38 39 40 41
+a big dog follows the quiet stone.
+count: 12 13 14 15 16
+count: 29 30 31 32 33
+fire is hot.
+s1: coin blue ? heads [A] no [B] yes -> A
+4 + 8 = 12
+a whale is big.
+count: 8 9 10 11 12
+count: 31 32 33 34 35
+the young robot sees the small river.
+s1: 2 + 4 = 6 ? correct [A] no [B] yes -> B
+s1: 6 + 3 ? size [A] low [B] medium [C] high -> B
+7 + 5 = 12
+the snow is cold.
+count: 32 33 34 35 36
+8 + 4 = 12
+s1: count: 39 40 41 42 43 ? family [A] copy [B] sentence [C] add [D] fact [E] count -> E
+copy: blue bird sun | blue bird sun
+the big fish draws the green river.
+copy: dog dog blue | dog dog blue
+copy: tree tree moon | tree tree moon
+s1: 4 + 0 = 4 ? correct [A] yes [B] no -> A
+s1: coin gold ? heads [A] no [B] yes -> A
+count: 14 15 16 17 18
+copy: blue fish fox | blue fish fox
+the sky is blue.
+a stone is hard.
+count: 31 32 33 34 35
+count: 9 10 11 12 13
+copy: bird green blue | bird green blue
+a stone is hard.
+s1: coin gray ? heads [A] no [B] yes -> A
+copy: cat cat rock | cat cat rock
+7 + 5 = 12
+s1: 3 + 7 = 10 ? correct [A] yes [B] no -> A
+4 + 1 = 5
+count: 1 2 3 4 5
+fire is hot.
+fire is hot.
+the fast fox draws the quiet box.
+the small frog likes the red house.
+count: 2 3 4 5 6
+s1: 3 + 2 ? size [A] low [B] high [C] medium -> A
+count: 28 29 30 31 32
+s1: 9 + 8 = 20 ? correct [A] no [B] yes -> A
+count: 13 14 15 16 17
+a young dog sees the small house.
+a big dog draws the old river.
+the small frog follows the fast tree.
+the grass is green.
+6 + 6 = 12
+copy: cat red rock | cat red rock
+s1: 5 + 4 = 12 ? correct [A] no [B] yes -> A
+the red fish draws a young stone.
+s1: count: 38 39 40 41 42 ? family [A] sentence [B] fact [C] copy [D] add [E] count -> E
+count: 19 20 21 22 23
+a old fish follows a old house.
+the green robot chases the fast stone.
+copy: tree sun fox | tree sun fox
+s1: 4 + 1 = 5 ? correct [A] yes [B] no -> A
+the green fish chases the quiet song.
+copy: tree blue red | tree blue red
+count: 23 24 25 26 27
+a old fox chases the young map.
+s1: copy: bird cat fish | bird cat fish ? family [A] sentence [B] copy [C] count [D] fact [E] add -> B
+the grass is green.
+s1: coin gray ? heads [A] no [B] yes -> A
+s1: copy: sun tree sun | sun tree sun ? family [A] add [B] count [C] copy [D] fact [E] sentence -> C
+copy: red dog rock | red dog rock
+4 + 3 = 7
+count: 32 33 34 35 36
+a feather is light.
+count: 8 9 10 11 12
+8 + 8 = 16
+a big dog follows the red tree.
+count: 20 21 22 23 24
+s1: coin gray ? heads [A] yes [B] no -> B
+a fast cat follows a small river.
+ice is cold.
+the young fox likes a small box.
+count: 37 38 39 40 41
+count: 34 35 36 37 38
+count: 4 5 6 7 8
+the night is dark.
+4 + 1 = 5
+a stone is hard.
+s1: count: 31 32 33 34 35 ? family [A] sentence [B] fact [C] copy [D] count [E] add -> D
+9 + 1 = 10
+count: 25 26 27 28 29
+count: 27 28 29 30 31
+count: 8 9 10 11 12
+the snow is cold.
+count: 15 16 17 18 19
+a stone is hard.
+8 + 8 = 16
+s1: copy: tree tree bird | tree tree bird ? family [A] sentence [B] count [C] fact [D] add [E] copy -> E
+3 + 7 = 10
+1 + 0 = 1
+5 + 2 = 7
+the grass is green.
+the green fish draws a quiet stone.
+a big child follows the fast ball.
+6 + 4 = 10
+copy: fox tree moon | fox tree moon
+a old fish finds the quiet box.
+a feather is light.
+7 + 5 = 12
+the young fish likes the small house.
+0 + 8 = 8
+the sun is hot.
+copy: fox cat green | fox cat green
+a big fox likes a old box.
+8 + 6 = 14
+count: 16 17 18 19 20
+s1: 6 + 3 = 9 ? correct [A] no [B] yes -> B
+a old robot follows the old box.
+a old cat sees the small tree.
+s1: coin red ? heads [A] no [B] yes -> B
+the grass is green.
+copy: sun bird cat | sun bird cat
+6 + 7 = 13
+a quiet child finds the fast map.
+the night is dark.
+count: 6 7 8 9 10
+s1: 1 + 4 = 5 ? correct [A] yes [B] no -> A
+s1: coin red ? heads [A] no [B] yes -> B
+count: 2 3 4 5 6
+the night is dark.
+copy: sun red sun | sun red sun
+count: 16 17 18 19 20
+count: 13 14 15 16 17
+9 + 2 = 11
+a stone is hard.
+a small bird likes the quiet river.
+a fast frog finds the young song.
+count: 23 24 25 26 27
+copy: blue blue dog | blue blue dog
+s1: the old bird follows the fast tree. ? family [A] copy [B] count [C] fact [D] add [E] sentence -> E
+copy: tree sun fish | tree sun fish
+1 + 7 = 8
+the quiet robot follows the green river.
+the sea is deep.
+count: 35 36 37 38 39
+s1: coin green ? heads [A] yes [B] no -> A
+count: 19 20 21 22 23
+count: 39 40 41 42 43
+9 + 3 = 12
+count: 25 26 27 28 29
+s1: coin blue ? heads [A] yes [B] no -> B
+copy: fox cat fox | fox cat fox
+3 + 9 = 12
+copy: fish red blue | fish red blue
+3 + 1 = 4
+s1: 1 + 2 ? size [A] high [B] low [C] medium -> B
+8 + 3 = 11
+8 + 4 = 12
+count: 37 38 39 40 41
+copy: sun tree bird | sun tree bird
+the sky is blue.
+copy: moon fox tree | moon fox tree
+copy: blue blue fish | blue blue fish
+s1: 8 + 7 ? size [A] low [B] medium [C] high -> C
+a young bird finds the old house.
+s1: the young bird finds a fast stone. ? family [A] count [B] copy [C] sentence [D] add [E] fact -> C
+2 + 9 = 11
+the sun is hot.
+s1: 0 + 3 = 3 ? correct [A] yes [B] no -> A
+a feather is light.
+5 + 9 = 14
+copy: bird moon tree | bird moon tree
+the snow is cold.
+copy: tree green fox | tree green fox
+copy: fish red dog | fish red dog
+4 + 1 = 5
+the grass is green.
+a red fish chases the young song.
+count: 8 9 10 11 12
+copy: rock dog sun | rock dog sun
+a red frog draws a red stone.
+a whale is big.
+count: 34 35 36 37 38
+a mouse is small.
+1 + 7 = 8
+copy: moon cat moon | moon cat moon
+s1: a fast child draws the big river. ? family [A] copy [B] fact [C] sentence [D] add [E] count -> C
+a quiet robot follows a old box.
+9 + 7 = 16
+s1: count: 1 2 3 4 5 ? family [A] count [B] fact [C] add [D] copy [E] sentence -> A
+count: 10 11 12 13 14
+a fast dog likes the old river.
+a feather is light.
+copy: fox fish rock | fox fish rock
+count: 31 32 33 34 35
+s1: 6 + 7 ? size [A] high [B] medium [C] low -> A
+s1: coin gray ? heads [A] yes [B] no -> B
+copy: tree dog red | tree dog red
+4 + 5 = 9
+a small cat sees a old house.
+the small cat chases the small map.
+s1: coin gold ? heads [A] yes [B] no -> B
+ice is cold.
+7 + 7 = 14
+s1: coin gold ? heads [A] yes [B] no -> B
+s1: coin green ? heads [A] no [B] yes -> B
+a stone is hard.
+copy: cat blue red | cat blue red
+a young frog finds a fast box.
+the sea is deep.
+ice is cold.
+s1: copy: fish sun dog | fish sun dog ? family [A] add [B] count [C] copy [D] fact [E] sentence -> C
+2 + 2 = 4
+s1: coin green ? heads [A] no [B] yes -> B
+7 + 9 = 16
+the big frog finds the small song.
+2 + 2 = 4
+a stone is hard.
+3 + 9 = 12
+the sky is blue.
+8 + 3 = 11
+copy: moon green cat | moon green cat
+the sea is deep.
+s1: 4 + 0 = 4 ? correct [A] yes [B] no -> A
+a fast fish sees the fast stone.
+the sky is blue.
+a whale is big.
+copy: tree moon fox | tree moon fox
+a old fox likes the small tree.
+the big fox finds a quiet house.
+3 + 3 = 6
+count: 38 39 40 41 42
+count: 29 30 31 32 33
+3 + 9 = 12
+s1: 9 + 2 ? size [A] low [B] medium [C] high -> B
+count: 16 17 18 19 20
+8 + 3 = 11
+9 + 1 = 10
+7 + 3 = 10
+copy: rock bird dog | rock bird dog
+5 + 5 = 10
+the big frog follows the small box.
+the sky is blue.
+s1: 3 + 3 ? size [A] medium [B] low [C] high -> A
+count: 29 30 31 32 33
+count: 4 5 6 7 8
+count: 8 9 10 11 12
+a quiet cat draws a big map.
+s1: 8 + 9 = 20 ? correct [A] yes [B] no -> B
+count: 21 22 23 24 25
+copy: dog fish red | dog fish red
+the young cat finds a red box.
+s1: 6 + 9 = 15 ? correct [A] no [B] yes -> B
+s1: 4 + 4 ? size [A] medium [B] high [C] low -> A
+count: 26 27 28 29 30
+count: 21 22 23 24 25
+s1: 2 + 5 = 7 ? correct [A] no [B] yes -> B
+4 + 4 = 8
+0 + 4 = 4
+a whale is big.
+count: 6 7 8 9 10
+the sea is deep.
+the young fish chases a red ball.
+count: 2 3 4 5 6
+a feather is light.
+count: 6 7 8 9 10
+s1: the big dog follows a old river. ? family [A] fact [B] count [C] add [D] sentence [E] copy -> D
+a mouse is small.
+0 + 0 = 0
+the big fox chases a green song.
+a small dog follows a young house.
+copy: dog rock dog | dog rock dog
+8 + 7 = 15
+9 + 7 = 16
+s1: coin red ? heads [A] no [B] yes -> B
+copy: rock fish sun | rock fish sun
+s1: 8 + 9 ? size [A] medium [B] low [C] high -> C
+copy: blue green green | blue green green
+a fast robot sees a small stone.
+the fast fish sees the fast map.
+copy: tree sun fish | tree sun fish
+copy: tree fish blue | tree fish blue
+copy: dog rock fish | dog rock fish
+2 + 5 = 7
+a stone is hard.
+s1: 0 + 9 = 9 ? correct [A] no [B] yes -> B
+a fast frog draws the old map.
+count: 9 10 11 12 13
+a old bird sees a fast river.
+s1: a whale is big. ? family [A] copy [B] count [C] add [D] fact [E] sentence -> D
+count: 34 35 36 37 38
+the fast child chases a big box.
+the young bird sees the small house.
+the sky is blue.
+s1: 9 + 5 = 14 ? correct [A] yes [B] no -> A
+fire is hot.
+count: 7 8 9 10 11
+count: 7 8 9 10 11
+7 + 8 = 15
+s1: coin blue ? heads [A] no [B] yes -> B
+s1: copy: blue bird fox | blue bird fox ? family [A] sentence [B] copy [C] add [D] count [E] fact -> B
+count: 10 11 12 13 14
+copy: red bird fox | red bird fox
+copy: dog bird tree | dog bird tree
+copy: blue rock fox | blue rock fox
+s1: coin gray ? heads [A] no [B] yes -> A
+7 + 5 = 12
+2 + 2 = 4
+copy: green dog green | green dog green
+4 + 1 = 5
+count: 21 22 23 24 25
+0 + 4 = 4
+a feather is light.
+count: 26 27 28 29 30
+a old cat draws a big box.
+count: 15 16 17 18 19
+a feather is light.
+6 + 4 = 10
+4 + 6 = 10
+count: 2 3 4 5 6
+a quiet cat finds a small ball.
+a mouse is small.
+5 + 2 = 7
+a stone is hard.
+copy: rock dog tree | rock dog tree
+s1: coin blue ? heads [A] yes [B] no -> B
+the big dog follows the old stone.
+s1: coin red ? heads [A] no [B] yes -> B
+count: 18 19 20 21 22
+the young robot draws a fast song.
+a whale is big.
+the sky is blue.
+s1: coin green ? heads [A] no [B] yes -> B
+count: 33 34 35 36 37
+count: 4 5 6 7 8
+the grass is green.
+the big fox follows a fast song.
+the fast fish finds the green river.
+s1: coin gold ? heads [A] yes [B] no -> B
+count: 20 21 22 23 24
+copy: bird cat cat | bird cat cat
+the sea is deep.
+s1: coin gray ? heads [A] no [B] yes -> A
+s1: count: 31 32 33 34 35 ? family [A] count [B] fact [C] sentence [D] add [E] copy -> A
+9 + 7 = 16
+s1: 4 + 6 ? size [A] low [B] high [C] medium -> C
+the young fox likes the fast river.
+the quiet bird likes a young house.
+ice is cold.
+a green frog follows a big stone.
+7 + 8 = 15
+s1: 1 + 1 ? size [A] low [B] medium [C] high -> A
+s1: 0 + 8 = 10 ? correct [A] yes [B] no -> B
+2 + 5 = 7
+copy: dog blue moon | dog blue moon
+5 + 4 = 9
+s1: coin blue ? heads [A] yes [B] no -> B
+copy: bird cat fox | bird cat fox
+count: 38 39 40 41 42
+s1: 8 + 9 = 17 ? correct [A] yes [B] no -> A
+the night is dark.
+count: 29 30 31 32 33
+s1: 9 + 0 = 10 ? correct [A] yes [B] no -> B
+7 + 7 = 14
+3 + 8 = 11
+s1: 1 + 1 = 4 ? correct [A] yes [B] no -> B
+s1: 7 + 3 = 13 ? correct [A] yes [B] no -> B
+count: 39 40 41 42 43
+0 + 0 = 0
+the red dog follows the old song.
+the snow is cold.
+a feather is light.
+copy: red blue tree | red blue tree
+s1: 4 + 6 ? size [A] medium [B] high [C] low -> A
+s1: 1 + 7 = 8 ? correct [A] yes [B] no -> A
+copy: sun tree dog | sun tree dog
+count: 10 11 12 13 14
+s1: 0 + 7 = 7 ? correct [A] no [B] yes -> B
+the grass is green.
+3 + 8 = 11
+6 + 7 = 13
+the grass is green.
+a small child sees the quiet stone.
+count: 2 3 4 5 6
+s1: coin gray ? heads [A] no [B] yes -> A
+count: 5 6 7 8 9
+the sun is hot.
+s1: coin blue ? heads [A] no [B] yes -> A
+count: 21 22 23 24 25
+s1: coin gold ? heads [A] yes [B] no -> B
+9 + 8 = 17
+copy: fox red tree | fox red tree
+the quiet fox follows the red tree.
+copy: bird rock cat | bird rock cat
+s1: 5 + 0 = 5 ? correct [A] yes [B] no -> A
+9 + 2 = 11
+a fast child sees a old house.
+a quiet fox sees a small song.
+the sea is deep.
+count: 35 36 37 38 39
+s1: coin red ? heads [A] no [B] yes -> B
+the sea is deep.
+4 + 6 = 10
+copy: cat green sun | cat green sun
+count: 25 26 27 28 29
+3 + 4 = 7
+copy: blue fox moon | blue fox moon
+a old dog sees a quiet ball.
+s1: 8 + 1 ? size [A] medium [B] high [C] low -> A
+s1: 5 + 0 ? size [A] low [B] high [C] medium -> A
+count: 0 1 2 3 4
+s1: coin green ? heads [A] yes [B] no -> A
+s1: 4 + 4 = 8 ? family [A] add [B] count [C] fact [D] sentence [E] copy -> A
+copy: red fish rock | red fish rock
+the quiet frog follows the quiet stone.
+2 + 2 = 4
+count: 19 20 21 22 23
+count: 35 36 37 38 39
+a big child finds the red tree.
+s1: 3 + 8 = 11 ? correct [A] no [B] yes -> B
+copy: red cat fish | red cat fish
+copy: fox dog bird | fox dog bird
+6 + 7 = 13
+the snow is cold.
+fire is hot.
+5 + 9 = 14
+count: 31 32 33 34 35
+s1: 5 + 9 = 11 ? correct [A] yes [B] no -> B
+s1: count: 19 20 21 22 23 ? family [A] count [B] fact [C] sentence [D] copy [E] add -> A
+s1: 8 + 6 = 17 ? correct [A] yes [B] no -> B
+the sea is deep.
+2 + 5 = 7
+s1: 7 + 8 ? size [A] high [B] medium [C] low -> A
+copy: rock green bird | rock green bird
+s1: coin green ? heads [A] yes [B] no -> B
+copy: tree cat dog | tree cat dog
+the night is dark.
+count: 35 36 37 38 39
+a green frog likes a big map.
+s1: coin red ? heads [A] yes [B] no -> A
+count: 28 29 30 31 32
+fire is hot.
+the snow is cold.
+s1: 6 + 1 = 9 ? correct [A] yes [B] no -> B
+copy: rock fish sun | rock fish sun
+copy: dog moon rock | dog moon rock
+4 + 4 = 8

@@ -1,0 +1,16 @@
+[package]
+name = "foundry-mem"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+fslabsallocator.workspace = true
+fslabsallocator-ctl.workspace = true
+
+[features]
+# Use the platform's system allocator instead of fslabsallocator, for
+# controlled comparisons (`scripts/bench_allocator.sh`).
+system-allocator = []

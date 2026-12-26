@@ -1,0 +1,10 @@
+/target
+/runs
+*.log
+/target-*
+**/target/
+/runs/bench-alloc*
+!docs/results/**/*.log
+/dist
+/data/decisions/*.tsv
+/vendor/fslabsallocator/

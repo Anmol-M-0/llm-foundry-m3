@@ -1,0 +1,8 @@
+   Compiling foundry-train v0.1.0 (/home/user/llm-foundry/crates/foundry-train)
+   Compiling foundry-cli v0.1.0 (/home/user/llm-foundry/crates/foundry-cli)
+    Finished `release` profile [optimized] target(s) in 10.70s
+done in 3463s (training 2847s), peak RSS 2.0 GiB
+done in 3573s (training 2981s), peak RSS 1.4 GiB
+done in 3737s (training 3141s), peak RSS 1.5 GiB
+
+[killed]

@@ -1,0 +1,17 @@
+compare-decision.txt
+compare-lm.txt
+tinyworld-100k-decision-s42.log
+108
+139 tool calls, 958471 bytes
+# Commands and outputs
+
+Every command and file edit from the working session, in order, with the output as I saw it (long outputs were cut by the tool). Times are UTC. Left out: my private reasoning, system text, memory look
+
+Narrative and reasons: [`../WORKLOG.md`](../WORKLOG.md), sections 17-28.
+
+
+**User / notification** (14:35:55)
+0
+a84f602 M3: results, allocator benchmark, docs and command log
+3a832ff Worklog: state exactly what the decide check covered
+7f59325 M3: baseline fairness checks, table and benchmark scripts

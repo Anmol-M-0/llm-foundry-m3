@@ -1,0 +1,527 @@
+//! `foundry`: build, train, inspect and query small LLMs and System One
+//! decision models. fslabsallocator is the process allocator.
+
+use std::path::{Path, PathBuf};
+use std::process::ExitCode;
+
+use foundry_core::json::{read_flat_field, Json};
+use foundry_core::rng::Rng;
+use foundry_core::run;
+use foundry_core::{bail, Error, Result};
+use foundry_model::sample::{generate, SamplerConfig};
+use foundry_s1::{DecisionOption, DecisionRequest, Question};
+use foundry_train::{data, load_run, run_experiment, ExperimentConfig};
+
+foundry_mem::install_global_allocator!();
+
+const HELP: &str = "\
+foundry - build small LLMs close to the machine (Rust + Burn + fslabsallocator)
+
+USAGE:
+  foundry <COMMAND> [ARGS]
+
+COMMANDS:
+  doctor                          Check the toolchain, backend and allocator
+  data prepare <dir>              Write the bundled TinyWorld dataset (deterministic)
+  data audit <dir>                Exact-text overlap of every evaluation group with training
+  validate <config.toml>          Parse and validate an experiment config
+  train <config.toml> [--seed N] [--name NAME]
+                                  Run an experiment: tokenizer, training, eval, calibration
+  runs list [--runs <dir>]        List run directories and their status
+  runs inspect <run-dir>          Print a run's summary metrics
+  runs compare <run-dir>...       Mean, sd, min and max of every summary metric across runs
+  verify <run-dir>                Re-hash artifacts, cross-check the manifest, check the seal
+                                  (HMAC-authenticated when FOUNDRY_RUN_KEY is set)
+  generate <run-dir> --prompt <text> [--max-tokens N] [--temperature T]
+                                  [--top-k K] [--top-p P] [--seed S]
+  decide <run-dir> --state <text> --question <text> --option ID=description...
+                [--task <kind>] [--permutations N] [--json]
+                                  One decision: prints the chosen ID, or ABSTAIN
+  s1 <run-dir> --state <text> [--noul name=instructions]...
+                [--choice name=instructions:opt1,opt2,...]...
+                [--score name=instructions:low,mid,high]... [--task <kind>]
+                                  Typed, calibrated decisions as JSON
+  version                         Print the version
+";
+
+fn main() -> ExitCode {
+    // Allocator settings tuned for this workload (FSLABS_CONF overrides).
+    foundry_mem::apply_ai_profile();
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match dispatch(&args) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("error: {e}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn dispatch(args: &[String]) -> Result<()> {
+    let a: Vec<&str> = args.iter().map(String::as_str).collect();
+    match a.as_slice() {
+        [] | ["help"] | ["-h"] | ["--help"] => {
+            print!("{HELP}");
+            Ok(())
+        }
+        ["version"] | ["-V"] | ["--version"] => {
+            println!("foundry {}", env!("CARGO_PKG_VERSION"));
+            Ok(())
+        }
+        ["doctor"] => doctor(),
+        ["data", "prepare", dir] => {
+            for (f, d) in data::prepare_tinyworld(Path::new(dir))? {
+                println!("{f:<14} {d}");
+            }
+            Ok(())
+        }
+        ["data", "audit", dir] => {
+            let cfg = foundry_train::config::DataConfig { dir: PathBuf::from(dir), pins: Vec::new(), require_pins: false };
+            let ds = data::load(&cfg)?;
+            print!("{}", ds.audit().to_markdown());
+            Ok(())
+        }
+        ["validate", path] => {
+            let cfg = ExperimentConfig::from_file(Path::new(path))?;
+            println!("ok: {} (seed {}, {} steps, batch {}x{})", cfg.name, cfg.seed, cfg.train.steps, cfg.train.batch_size, cfg.train.seq_len);
+            let ds = data::load(&cfg.data)?;
+            for w in ds.warnings {
+                println!("warning: {w}");
+            }
+            println!("data ok: {}", cfg.data.dir.display());
+            Ok(())
+        }
+        ["train", path, rest @ ..] => {
+            let mut cfg = ExperimentConfig::from_file(Path::new(path))?;
+            let fl = flags(rest, &["seed", "name"])?;
+            if let Some(s) = one(&fl, "seed")? {
+                cfg.seed = s.parse().map_err(|_| Error::new(format!("--seed: cannot parse '{s}'")))?;
+            }
+            if let Some(n) = one(&fl, "name")? {
+                cfg.name = n.to_string();
+            }
+            let out = run_experiment(&cfg, &mut |line| println!("{line}"))?;
+            println!("\nrun directory: {}", out.run_dir.display());
+            Ok(())
+        }
+        ["runs", "list", rest @ ..] => runs_list(rest),
+        ["runs", "inspect", dir] => runs_inspect(Path::new(dir)),
+        ["runs", "compare", dirs @ ..] if !dirs.is_empty() => runs_compare(dirs),
+        ["verify", dir] => {
+            let problems = run::verify(Path::new(dir))?;
+            if problems.is_empty() {
+                let n = run::read_artifacts(Path::new(dir))?.len();
+                let (state, _) = run::check_seal(Path::new(dir), run::key_from_env().as_deref())?;
+                println!("ok: {n} artifacts match artifacts.tsv and the manifest; {}", state.describe());
+                Ok(())
+            } else {
+                bail!("{} problem(s):\n  {}", problems.len(), problems.join("\n  "))
+            }
+        }
+        ["generate", dir, rest @ ..] => cmd_generate(Path::new(dir), rest),
+        ["s1", dir, rest @ ..] => cmd_s1(Path::new(dir), rest),
+        ["decide", dir, rest @ ..] => cmd_decide(Path::new(dir), rest),
+        _ => bail!("unknown command '{}'; run 'foundry help'", a.join(" ")),
+    }
+}
+
+/// Flags that take no value.
+const SWITCHES: &[&str] = &["json"];
+
+/// Parse `--flag value` pairs; repeated flags keep every value. Switches
+/// (see [`SWITCHES`]) get the value `true`.
+fn flags<'a>(rest: &[&'a str], allowed: &[&str]) -> Result<Vec<(&'a str, &'a str)>> {
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < rest.len() {
+        let f = rest[i];
+        let Some(name) = f.strip_prefix("--") else { bail!("unexpected argument '{f}'") };
+        if !allowed.contains(&name) {
+            bail!("unknown flag '{f}' (allowed: --{})", allowed.join(", --"));
+        }
+        if SWITCHES.contains(&name) {
+            out.push((name, "true"));
+            i += 1;
+            continue;
+        }
+        let Some(v) = rest.get(i + 1) else { bail!("flag '{f}' needs a value") };
+        out.push((name, *v));
+        i += 2;
+    }
+    Ok(out)
+}
+
+fn one<'a>(fl: &[(&str, &'a str)], name: &str) -> Result<Option<&'a str>> {
+    let v: Vec<&str> = fl.iter().filter(|(k, _)| *k == name).map(|(_, v)| *v).collect();
+    match v.len() {
+        0 => Ok(None),
+        1 => Ok(Some(v[0])),
+        _ => bail!("--{name} given more than once"),
+    }
+}
+
+fn num<T: std::str::FromStr>(fl: &[(&str, &str)], name: &str, default: T) -> Result<T> {
+    match one(fl, name)? {
+        None => Ok(default),
+        Some(v) => v.parse().map_err(|_| Error::new(format!("--{name}: cannot parse '{v}'"))),
+    }
+}
+
+fn cmd_generate(dir: &Path, rest: &[&str]) -> Result<()> {
+    let fl = flags(rest, &["prompt", "max-tokens", "temperature", "top-k", "top-p", "seed"])?;
+    let prompt = one(&fl, "prompt")?.ok_or_else(|| Error::new("--prompt is required"))?;
+    let lm = load_run(dir)?;
+    let cfg = SamplerConfig { temperature: num(&fl, "temperature", 0.0)?, top_k: num(&fl, "top-k", 0)?, top_p: num(&fl, "top-p", 1.0)? };
+    let mut rng = Rng::new(num(&fl, "seed", 0u64)?);
+    let max = num(&fl, "max-tokens", 48usize)?;
+    let g = generate(&lm.model, &lm.tokenizer.encode(prompt), max, &cfg, &mut rng, |_| false, &lm.device)?;
+    println!("{}{}", prompt, lm.tokenizer.decode(&g.tokens)?);
+    Ok(())
+}
+
+fn split_q(spec: &str, flag: &str) -> Result<(String, String, Option<Vec<String>>)> {
+    let (name, rest) = spec.split_once('=').ok_or_else(|| Error::new(format!("--{flag} expects name=instructions[:options]")))?;
+    match rest.rsplit_once(':') {
+        Some((instr, opts)) if flag != "noul" => Ok((name.into(), instr.into(), Some(opts.split(',').map(|s| s.trim().to_string()).collect()))),
+        _ if flag != "noul" => bail!("--{flag} {spec}: options are required after ':'"),
+        _ => Ok((name.into(), rest.into(), None)),
+    }
+}
+
+fn cmd_decide(dir: &Path, rest: &[&str]) -> Result<()> {
+    let fl = flags(rest, &["state", "question", "option", "task", "permutations", "json"])?;
+    let state = one(&fl, "state")?.ok_or_else(|| Error::new("--state is required"))?;
+    let question = one(&fl, "question")?.ok_or_else(|| Error::new("--question is required"))?;
+    let mut options = Vec::new();
+    for (k, v) in &fl {
+        if *k == "option" {
+            let (id, desc) = v.split_once('=').ok_or_else(|| Error::new(format!("--option {v}: expected ID=description")))?;
+            options.push(DecisionOption::new(id.trim(), desc.trim()));
+        }
+    }
+    let req = DecisionRequest { state: state.into(), question: question.into(), options, task: one(&fl, "task")?.map(String::from) };
+    let lm = load_run(dir)?;
+    let mut s1 = lm.system_one();
+    s1.permutations = num(&fl, "permutations", 1usize)?;
+    let r = s1.decide(&req)?;
+    if one(&fl, "json")?.is_some() {
+        print!("{}", r.to_json().with("model", dir.display().to_string()).with("temperature", lm.temperature).to_pretty());
+    } else {
+        println!("{}", r.answer_text());
+    }
+    Ok(())
+}
+
+fn cmd_s1(dir: &Path, rest: &[&str]) -> Result<()> {
+    let fl = flags(rest, &["state", "noul", "choice", "score", "task"])?;
+    let task = one(&fl, "task")?;
+    let state = one(&fl, "state")?.ok_or_else(|| Error::new("--state is required"))?;
+    let mut qs = Vec::new();
+    for (k, v) in &fl {
+        match *k {
+            "noul" => {
+                let (n, i, _) = split_q(v, "noul")?;
+                qs.push(Question::noul(&n, &i));
+                if let Some(t) = task {
+                    let q = qs.pop().unwrap();
+                    qs.push(q.with_task(t));
+                }
+            }
+            "choice" | "score" => {
+                let (n, i, o) = split_q(v, k)?;
+                let o = o.unwrap_or_default();
+                let o: Vec<&str> = o.iter().map(String::as_str).collect();
+                let q = if *k == "choice" { Question::choice(&n, &i, &o) } else { Question::score(&n, &i, &o) };
+                qs.push(match task {
+                    Some(t) => q.with_task(t),
+                    None => q,
+                });
+            }
+            _ => {}
+        }
+    }
+    let lm = load_run(dir)?;
+    let resp = lm.system_one().evaluate(state, &qs)?;
+    print!("{}", resp.to_json().with("model", dir.display().to_string()).with("temperature", lm.temperature).to_pretty());
+    Ok(())
+}
+
+fn runs_list(rest: &[&str]) -> Result<()> {
+    let fl = flags(rest, &["runs"])?;
+    let root = PathBuf::from(one(&fl, "runs")?.unwrap_or("runs"));
+    let dirs = run::list(&root)?;
+    if dirs.is_empty() {
+        println!("no runs under {}", root.display());
+    }
+    for d in dirs {
+        let status = run::last_status(&d)?;
+        let loss = std::fs::read_to_string(d.join("metrics.json")).ok().and_then(|m| read_flat_field(&m, "final_val_loss")).unwrap_or_else(|| "-".into());
+        println!("{:<10} val_loss {:<20} {}", status, loss, d.display());
+    }
+    Ok(())
+}
+
+fn runs_inspect(dir: &Path) -> Result<()> {
+    println!("status: {}", run::last_status(dir)?);
+    let m = std::fs::read_to_string(dir.join("metrics.json")).map_err(|e| Error::new(format!("{}: no metrics.json ({e})", dir.display())))?;
+    for k in ["run_id", "data_version", "params", "initial_val_loss", "final_val_loss", "final_val_ppl", "tokens_per_second", "train_seconds", "total_seconds", "s1_order_consistency"] {
+        if let Some(v) = read_flat_field(&m, k) {
+            println!("{k:<18} {v}");
+        }
+    }
+    println!("artifacts:");
+    for a in run::read_artifacts(dir)? {
+        println!("  {:<16} {:<20} {:>9} B  {}", a.role, a.file, a.bytes, a.sha256);
+    }
+    let (state, _) = run::check_seal(dir, run::key_from_env().as_deref())?;
+    println!("seal: {}", state.describe());
+    println!("full metrics: {}", dir.join("metrics.json").display());
+    Ok(())
+}
+
+fn runs_compare(dirs: &[&str]) -> Result<()> {
+    let mut keys: Vec<String> = Vec::new();
+    let mut table: Vec<Vec<(String, f64)>> = Vec::new();
+    for d in dirs {
+        let problems = run::verify(Path::new(d))?;
+        if !problems.is_empty() {
+            bail!("{d} failed verification: {}", problems.join("; "));
+        }
+        let text = std::fs::read_to_string(Path::new(d).join("summary.tsv")).map_err(|e| Error::new(format!("{d}: no summary.tsv ({e})")))?;
+        let mut row = Vec::new();
+        for l in text.lines() {
+            if let Some((k, v)) = l.split_once('\t') {
+                if !keys.iter().any(|x| x == k) {
+                    keys.push(k.to_string());
+                }
+                row.push((k.to_string(), v.parse().unwrap_or(f64::NAN)));
+            }
+        }
+        table.push(row);
+    }
+    println!("{} runs: {}", dirs.len(), dirs.join(" "));
+    println!("{:<34} {:>10} {:>9} {:>10} {:>10}  n", "metric", "mean", "sd", "min", "max");
+    for k in &keys {
+        let v: Vec<f64> = table.iter().filter_map(|r| r.iter().find(|(x, _)| x == k).map(|(_, v)| *v)).filter(|v| v.is_finite()).collect();
+        if v.is_empty() {
+            continue;
+        }
+        let n = v.len() as f64;
+        let mean = v.iter().sum::<f64>() / n;
+        let sd = if v.len() > 1 { (v.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / (n - 1.0)).sqrt() } else { f64::NAN };
+        let (lo, hi) = v.iter().fold((f64::INFINITY, f64::NEG_INFINITY), |(a, b), x| (a.min(*x), b.max(*x)));
+        println!("{k:<34} {mean:>10.4} {sd:>9.4} {lo:>10.4} {hi:>10.4}  {}", v.len());
+    }
+    Ok(())
+}
+
+fn doctor() -> Result<()> {
+    println!("foundry {}", env!("CARGO_PKG_VERSION"));
+    println!("[ok] backend: burn 0.22.1 flex (pure Rust CPU), autodiff enabled");
+    let cpus = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1);
+    println!("[ok] cpus: {cpus}");
+    if foundry_mem::ALLOCATOR_NAME == "system" {
+        println!("[ok] allocator: system (built with --features system-allocator)");
+    } else if foundry_mem::MemSnapshot::allocator_active() {
+        let s = foundry_mem::MemSnapshot::now();
+        println!("[ok] allocator: fslabsallocator (allocated {}, mapped {})", foundry_mem::human_bytes(s.allocated), foundry_mem::human_bytes(s.mapped));
+        println!("[ok] allocator settings: {} (override with FSLABS_CONF)", foundry_mem::allocator_settings());
+    } else {
+        println!("[!!] allocator: fslabsallocator is NOT serving allocations");
+    }
+    let dev = burn::prelude::Device::flex();
+    let x = burn::prelude::Tensor::<2>::ones([2, 2], &dev);
+    let s: f32 = x.clone().matmul(x).sum().into_scalar();
+    if (s - 8.0).abs() < 1e-6 {
+        println!("[ok] tensor smoke test: matmul");
+    } else {
+        bail!("tensor smoke test failed: got {s}, want 8");
+    }
+    let _ = Json::Null;
+    Ok(())
+}
+crates/foundry-core/src/rng.rs:7:pub struct Rng {
+crates/foundry-core/src/rng.rs:21:    pub fn new(seed: u64) -> Self {
+crates/foundry-core/src/rng.rs:27:    pub fn derive(seed: u64, label: &str) -> Self {
+crates/foundry-core/src/rng.rs:36:    pub fn next_u64(&mut self) -> u64 {
+crates/foundry-core/src/rng.rs:49:    pub fn below(&mut self, n: u64) -> u64 {
+crates/foundry-core/src/rng.rs:62:    pub fn index(&mut self, n: usize) -> usize {
+crates/foundry-core/src/rng.rs:67:    pub fn f64(&mut self) -> f64 {
+crates/foundry-core/src/rng.rs:72:    pub fn choose<'a, T>(&mut self, items: &'a [T]) -> &'a T {
+crates/foundry-core/src/rng.rs:77:    pub fn shuffle<T>(&mut self, items: &mut [T]) {
+crates/foundry-core/src/sha256.rs:20:pub struct Sha256 {
+crates/foundry-core/src/sha256.rs:35:    pub fn new() -> Self {
+crates/foundry-core/src/sha256.rs:48:    pub fn update(&mut self, mut data: &[u8]) {
+crates/foundry-core/src/sha256.rs:73:    pub fn finalize(mut self) -> [u8; 32] {
+crates/foundry-core/src/sha256.rs:125:pub fn hex(bytes: &[u8]) -> String {
+crates/foundry-core/src/sha256.rs:136:pub fn digest_bytes(data: &[u8]) -> String {
+crates/foundry-core/src/sha256.rs:143:pub fn digest_file(path: &Path) -> crate::Result<String> {
+crates/foundry-core/src/sha256.rs:159:pub fn hmac_sha256(key: &[u8], msg: &[u8]) -> [u8; 32] {
+crates/foundry-core/src/sha256.rs:179:pub fn ct_eq(a: &[u8], b: &[u8]) -> bool {
+crates/foundry-core/src/json.rs:10:pub enum Json {
+crates/foundry-core/src/json.rs:27:    pub fn obj() -> Self {
+crates/foundry-core/src/json.rs:32:    pub fn with(mut self, key: &str, value: impl Into<Json>) -> Self {
+crates/foundry-core/src/json.rs:40:    pub fn to_compact(&self) -> String {
+crates/foundry-core/src/json.rs:47:    pub fn to_pretty(&self) -> String {
+crates/foundry-core/src/json.rs:174:pub fn read_flat_field(text: &str, key: &str) -> Option<String> {
+crates/foundry-core/src/lib.rs:24:pub struct Error {
+crates/foundry-core/src/lib.rs:31:    pub fn new(message: impl Into<String>) -> Self {
+crates/foundry-core/src/config.rs:16:pub enum Value {
+crates/foundry-core/src/config.rs:43:pub struct Config {
+crates/foundry-core/src/config.rs:50:    pub fn parse(text: &str) -> Result<Self> {
+crates/foundry-core/src/config.rs:87:    pub fn from_file(path: &std::path::Path) -> Result<Self> {
+crates/foundry-core/src/config.rs:99:    pub fn has(&self, key: &str) -> bool {
+crates/foundry-core/src/config.rs:104:    pub fn str_or(&self, key: &str, default: &str) -> Result<String> {
+crates/foundry-core/src/config.rs:113:    pub fn str_req(&self, key: &str) -> Result<String> {
+crates/foundry-core/src/config.rs:122:    pub fn usize_or(&self, key: &str, default: usize) -> Result<usize> {
+crates/foundry-core/src/config.rs:132:    pub fn u64_or(&self, key: &str, default: u64) -> Result<u64> {
+crates/foundry-core/src/config.rs:137:    pub fn f64_or(&self, key: &str, default: f64) -> Result<f64> {
+crates/foundry-core/src/config.rs:147:    pub fn bool_or(&self, key: &str, default: bool) -> Result<bool> {
+crates/foundry-core/src/config.rs:156:    pub fn strs_or(&self, key: &str, default: &[&str]) -> Result<Vec<String>> {
+crates/foundry-core/src/config.rs:171:    pub fn f64s_or(&self, key: &str, default: &[f64]) -> Result<Vec<f64>> {
+crates/foundry-core/src/config.rs:187:    pub fn finish(&self) -> Result<()> {
+crates/foundry-core/src/run.rs:40:pub enum RunStatus {
+crates/foundry-core/src/run.rs:53:    pub fn as_str(self) -> &'static str {
+crates/foundry-core/src/run.rs:63:    pub fn is_terminal(self) -> bool {
+crates/foundry-core/src/run.rs:68:    pub fn can_transition_to(self, next: RunStatus) -> bool {
+crates/foundry-core/src/run.rs:75:pub fn now_ms() -> u64 {
+crates/foundry-core/src/run.rs:81:pub struct ArtifactRecord {
+crates/foundry-core/src/run.rs:93:pub const KEY_ENV: &str = "FOUNDRY_RUN_KEY";
+crates/foundry-core/src/run.rs:96:pub struct Run {
+crates/foundry-core/src/run.rs:108:    pub fn create(root: &Path, name: &str) -> Result<Self> {
+crates/foundry-core/src/run.rs:131:    pub fn id(&self) -> &str {
+crates/foundry-core/src/run.rs:136:    pub fn dir(&self) -> &Path {
+crates/foundry-core/src/run.rs:141:    pub fn status(&self) -> RunStatus {
+crates/foundry-core/src/run.rs:146:    pub fn event(&mut self, kind: &str, fields: Json) -> Result<()> {
+crates/foundry-core/src/run.rs:162:    pub fn transition(&mut self, next: RunStatus, fields: Json) -> Result<()> {
+crates/foundry-core/src/run.rs:175:    pub fn commit_bytes(&mut self, role: &str, file: &str, bytes: &[u8]) -> Result<ArtifactRecord> {
+crates/foundry-core/src/run.rs:190:    pub fn commit_existing(&mut self, role: &str, tmp_file: &Path, file: &str) -> Result<ArtifactRecord> {
+crates/foundry-core/src/run.rs:202:    pub fn seal(&mut self, key: Option<&[u8]>) -> Result<()> {
+crates/foundry-core/src/run.rs:244:pub fn read_artifacts(dir: &Path) -> Result<Vec<ArtifactRecord>> {
+crates/foundry-core/src/run.rs:265:pub fn key_from_env() -> Option<Vec<u8>> {
+crates/foundry-core/src/run.rs:287:pub enum SealState {
+crates/foundry-core/src/run.rs:302:    pub fn describe(self) -> &'static str {
+crates/foundry-core/src/run.rs:314:pub fn check_seal(dir: &Path, key: Option<&[u8]>) -> Result<(SealState, Vec<String>)> {
+crates/foundry-core/src/run.rs:350:pub fn verify(dir: &Path) -> Result<Vec<String>> {
+crates/foundry-core/src/run.rs:355:pub fn verify_with_key(dir: &Path, key: Option<&[u8]>) -> Result<Vec<String>> {
+crates/foundry-core/src/run.rs:391:pub fn list(root: &Path) -> Result<Vec<PathBuf>> {
+crates/foundry-core/src/run.rs:404:pub fn last_status(dir: &Path) -> Result<String> {
+crates/foundry-s1/src/lib.rs:52:pub const MAX_OPTIONS: usize = 26;
+crates/foundry-s1/src/lib.rs:59:pub struct DecisionOption {
+crates/foundry-s1/src/lib.rs:68:    pub fn new(id: &str, description: &str) -> Self {
+crates/foundry-s1/src/lib.rs:75:pub struct DecisionRequest {
+crates/foundry-s1/src/lib.rs:89:    pub fn new(state: &str, question: &str, options: &[(&str, &str)]) -> Self {
+crates/foundry-s1/src/lib.rs:94:    pub fn with_task(mut self, task: &str) -> Self {
+crates/foundry-s1/src/lib.rs:132:pub struct DecisionResult {
+crates/foundry-s1/src/lib.rs:152:    pub fn answer_text(&self) -> &str {
+crates/foundry-s1/src/lib.rs:157:    pub fn to_json(&self) -> Json {
+crates/foundry-s1/src/lib.rs:177:pub enum QuestionKind {
+crates/foundry-s1/src/lib.rs:188:pub struct Question {
+crates/foundry-s1/src/lib.rs:201:    pub fn noul(name: &str, instructions: &str) -> Self {
+crates/foundry-s1/src/lib.rs:205:    pub fn choice(name: &str, instructions: &str, options: &[&str]) -> Self {
+crates/foundry-s1/src/lib.rs:209:    pub fn score(name: &str, instructions: &str, levels: &[&str]) -> Self {
+crates/foundry-s1/src/lib.rs:213:    pub fn with_task(mut self, task: &str) -> Self {
+crates/foundry-s1/src/lib.rs:265:pub struct Thresholds {
+crates/foundry-s1/src/lib.rs:282:pub enum Answer {
+crates/foundry-s1/src/lib.rs:320:    pub fn probs(&self) -> Vec<f64> {
+crates/foundry-s1/src/lib.rs:328:    pub fn to_json(&self) -> Json {
+crates/foundry-s1/src/lib.rs:363:pub fn binom_cdf(k: usize, n: usize, p: f64) -> f64 {
+crates/foundry-s1/src/lib.rs:382:pub fn clopper_pearson_upper(k: usize, n: usize, delta: f64) -> f64 {
+crates/foundry-s1/src/lib.rs:400:pub struct SelectiveThreshold {
+crates/foundry-s1/src/lib.rs:413:pub const MIN_ANSWERED: usize = 30;
+crates/foundry-s1/src/lib.rs:416:pub const ALWAYS_ABSTAIN: f64 = 1.0 + 1e-9;
+crates/foundry-s1/src/lib.rs:434:pub fn fit_selective_threshold(tops: &[(f64, bool)], risk: f64, delta: f64) -> SelectiveThreshold {
+crates/foundry-s1/src/lib.rs:458:pub struct TaskGate {
+crates/foundry-s1/src/lib.rs:471:pub struct Gatekeeper {
+crates/foundry-s1/src/lib.rs:486:pub const MIN_TASK_CASES: usize = 50;
+crates/foundry-s1/src/lib.rs:490:pub struct Gate {
+crates/foundry-s1/src/lib.rs:515:pub struct Labelled<'a> {
+crates/foundry-s1/src/lib.rs:526:    pub fn new(cases: &'a [S1Case], ll: &[Vec<f64>], t: f64) -> Self {
+crates/foundry-s1/src/lib.rs:533:    pub fn fit(conf: &Labelled<'_>, risk_split: &Labelled<'_>, alpha: f64, risk: f64, delta: f64) -> Result<Self> {
+crates/foundry-s1/src/lib.rs:568:    pub fn for_task(&self, task: Option<&str>) -> &TaskGate {
+crates/foundry-s1/src/lib.rs:573:    pub fn gate(&self, task: Option<&str>, p: &[f64]) -> Gate {
+crates/foundry-s1/src/lib.rs:582:    pub fn to_config_text(&self) -> String {
+crates/foundry-s1/src/lib.rs:598:    pub fn from_config(c: &foundry_core::config::Config) -> Result<Self> {
+crates/foundry-s1/src/lib.rs:616:    pub fn to_json(&self) -> Json {
+crates/foundry-s1/src/lib.rs:639:pub fn candidate(i: usize) -> String {
+crates/foundry-s1/src/lib.rs:646:pub fn scoring_row(tok: &Tokenizer, prompt: &str, continuation: &str) -> Result<(Vec<u32>, Vec<u32>)> {
+crates/foundry-s1/src/lib.rs:686:pub fn option_loglik_tensor(model: &Model, rows: &[(Vec<u32>, Vec<u32>)], device: &Device) -> Result<Tensor<1>> {
+crates/foundry-s1/src/lib.rs:698:pub fn option_loglik(model: &Model, rows: &[(Vec<u32>, Vec<u32>)], device: &Device) -> Result<Vec<f64>> {
+crates/foundry-s1/src/lib.rs:713:pub fn decision_loss(model: &Model, tok: &Tokenizer, cases: &[S1Case], device: &Device) -> Result<Tensor<1>> {
+crates/foundry-s1/src/lib.rs:729:pub fn case_logliks(model: &Model, tok: &Tokenizer, cases: &[S1Case], device: &Device, batch: usize) -> Result<Vec<Vec<f64>>> {
+crates/foundry-s1/src/lib.rs:751:pub struct Response {
+crates/foundry-s1/src/lib.rs:766:    pub fn to_json(&self) -> Json {
+crates/foundry-s1/src/lib.rs:791:pub struct SystemOne<'a> {
+crates/foundry-s1/src/lib.rs:811:    pub fn new(model: &'a Model, tokenizer: &'a Tokenizer, device: Device) -> Self {
+crates/foundry-s1/src/lib.rs:816:    pub fn decide_all(&self, reqs: &[DecisionRequest]) -> Result<(Vec<DecisionResult>, usize, usize)> {
+crates/foundry-s1/src/lib.rs:856:    pub fn decide(&self, req: &DecisionRequest) -> Result<DecisionResult> {
+crates/foundry-s1/src/lib.rs:881:    pub fn evaluate(&self, state: &str, questions: &[Question]) -> Result<Response> {
+crates/foundry-s1/src/lib.rs:934:pub fn softmax_t(logits: &[f64], t: f64) -> Vec<f64> {
+crates/foundry-s1/src/lib.rs:946:pub struct CalibrationReport {
+crates/foundry-s1/src/lib.rs:967:    pub fn to_json(&self) -> Json {
+crates/foundry-s1/src/lib.rs:984:pub fn report(cases: &[S1Case], logliks: &[Vec<f64>], t: f64) -> CalibrationReport {
+crates/foundry-s1/src/lib.rs:1035:pub fn calibrate(cases: &[S1Case], logliks: &[Vec<f64>]) -> f64 {
+crates/foundry-s1/src/lib.rs:1062:pub struct GateReport {
+crates/foundry-s1/src/lib.rs:1070:    pub fn new(gk: &Gatekeeper, data: &Labelled<'_>) -> Self {
+crates/foundry-s1/src/lib.rs:1098:    pub fn to_json(&self) -> Json {
+crates/foundry-s1/src/lib.rs:1112:pub fn order_consistency(cases: &[S1Case], ll: &[Vec<f64>], ll_reversed: &[Vec<f64>]) -> f64 {
+crates/foundry-s1/src/lib.rs:1125:pub fn reversed(c: &S1Case) -> S1Case {
+crates/foundry-tokenizer/src/lib.rs:22:pub struct Tokenizer {
+crates/foundry-tokenizer/src/lib.rs:30:    pub fn bytes_only() -> Self {
+crates/foundry-tokenizer/src/lib.rs:35:    pub fn from_merges(merges: Vec<(u32, u32)>) -> Result<Self> {
+crates/foundry-tokenizer/src/lib.rs:55:    pub fn train(text: &str, num_merges: usize) -> Self {
+crates/foundry-tokenizer/src/lib.rs:86:    pub fn vocab_size(&self) -> usize {
+crates/foundry-tokenizer/src/lib.rs:91:    pub fn merges(&self) -> &[(u32, u32)] {
+crates/foundry-tokenizer/src/lib.rs:96:    pub fn piece(&self, id: u32) -> Option<&[u8]> {
+crates/foundry-tokenizer/src/lib.rs:101:    pub fn encode(&self, text: &str) -> Vec<u32> {
+crates/foundry-tokenizer/src/lib.rs:121:    pub fn decode(&self, ids: &[u32]) -> Result<String> {
+crates/foundry-tokenizer/src/lib.rs:126:    pub fn decode_bytes(&self, ids: &[u32]) -> Result<Vec<u8>> {
+crates/foundry-tokenizer/src/lib.rs:138:    pub fn to_text(&self) -> String {
+crates/foundry-tokenizer/src/lib.rs:147:    pub fn from_text(text: &str) -> Result<Self> {
+crates/foundry-data/src/synth.rs:54:pub const DATA_VERSION: &str = "tinyworld-v2";
+crates/foundry-data/src/synth.rs:64:pub const FACTS: &[(&str, &str)] = &[
+crates/foundry-data/src/synth.rs:81:pub const HELDOUT_FACTS: &[(&str, &str)] = &[
+crates/foundry-data/src/synth.rs:93:pub const COUNT_STARTS: u64 = 40;
+crates/foundry-data/src/synth.rs:96:pub const HELDOUT_COUNT_STARTS: &[u64] = &[3, 11, 17, 24, 30, 36];
+crates/foundry-data/src/synth.rs:99:pub const FAMILIES: &[&str] = &["add", "count", "copy", "fact", "sentence", "s1"];
+crates/foundry-data/src/synth.rs:102:pub const COINS: &[(&str, f64)] = &[("red", 0.9), ("blue", 0.7), ("green", 0.5), ("gold", 0.3), ("gray", 0.1)];
+crates/foundry-data/src/synth.rs:105:pub const FAMILY_OPTIONS: &[&str] = &["add", "count", "copy", "fact", "sentence"];
+crates/foundry-data/src/synth.rs:108:pub const SIZE_LEVELS: &[&str] = &["low", "medium", "high"];
+crates/foundry-data/src/synth.rs:111:pub const S1_KINDS: &[&str] = &["correct", "coin", "family", "size"];
+crates/foundry-data/src/synth.rs:114:pub fn size_level(sum: u64) -> usize {
+crates/foundry-data/src/synth.rs:124:pub enum Domain {
+crates/foundry-data/src/synth.rs:139:pub fn pair_heldout(a: u64, b: u64) -> bool {
+crates/foundry-data/src/synth.rs:145:pub fn triple_heldout(w: [usize; 3]) -> bool {
+crates/foundry-data/src/synth.rs:150:pub fn subject_heldout(adj: usize, noun: usize) -> bool {
+crates/foundry-data/src/synth.rs:155:pub fn option_id(i: usize) -> String {
+crates/foundry-data/src/synth.rs:163:pub struct S1Case {
+crates/foundry-data/src/synth.rs:179:pub fn decision_prompt(state: &str, question: &str, options: &[String]) -> String {
+crates/foundry-data/src/synth.rs:190:    pub fn line(&self) -> String {
+crates/foundry-data/src/synth.rs:195:    pub fn yes_index(&self) -> Option<usize> {
+crates/foundry-data/src/synth.rs:201:    pub fn permuted(&self, perm: &[usize]) -> S1Case {
+crates/foundry-data/src/synth.rs:228:pub fn s1_case(rng: &mut Rng, d: Domain) -> S1Case {
+crates/foundry-data/src/synth.rs:263:pub fn s1_cases(seed: u64, n: usize, d: Domain) -> Vec<S1Case> {
+crates/foundry-data/src/synth.rs:269:pub fn s1_to_tsv(cases: &[S1Case]) -> String {
+crates/foundry-data/src/synth.rs:279:pub fn s1_from_tsv(text: &str) -> foundry_core::Result<Vec<S1Case>> {
+crates/foundry-data/src/synth.rs:362:pub fn corpus(seed: u64, lines: usize) -> String {
+crates/foundry-data/src/synth.rs:376:pub fn tasks(seed: u64, heldout: usize, seen: usize) -> Vec<TaskCase> {
+crates/foundry-data/src/synth.rs:399:pub const S1_SPLITS: &[(&str, u64)] = &[("s1_temp", 11), ("s1_conf", 12), ("s1_risk", 13), ("s1_test", 14)];
+crates/foundry-data/src/synth.rs:402:pub const S1_SPLIT_CASES: usize = 1200;
+crates/foundry-data/src/synth.rs:405:pub struct Standard {
+crates/foundry-data/src/synth.rs:417:pub fn standard() -> Standard {
+crates/foundry-data/src/synth.rs:428:pub struct OverlapRow {
+crates/foundry-data/src/synth.rs:440:pub struct Audit {
+crates/foundry-data/src/synth.rs:450:pub fn audit(train: &str, tasks: &[TaskCase], s1: &[(String, Vec<S1Case>)]) -> Audit {
+crates/foundry-data/src/synth.rs:483:    pub fn to_markdown(&self) -> String {
+crates/foundry-data/src/lib.rs:16:pub struct TaskCase {
+crates/foundry-data/src/lib.rs:29:pub fn tasks_to_tsv(cases: &[TaskCase]) -> String {
+crates/foundry-data/src/lib.rs:38:pub fn tasks_from_tsv(text: &str) -> Result<Vec<TaskCase>> {
+crates/foundry-data/src/lib.rs:54:pub fn load_tasks(path: &Path) -> Result<Vec<TaskCase>> {
+crates/foundry-data/src/lib.rs:63:pub struct TokenStream {
+crates/foundry-data/src/lib.rs:69:pub struct Batch {
+crates/foundry-data/src/lib.rs:82:    pub fn new(tokens: Vec<u32>) -> Self {
+crates/foundry-data/src/lib.rs:87:    pub fn len(&self) -> usize {
+crates/foundry-data/src/lib.rs:92:    pub fn is_empty(&self) -> bool {
+crates/foundry-data/src/lib.rs:97:    pub fn tokens(&self) -> &[u32] {
+crates/foundry-data/src/lib.rs:112:    pub fn sample_batch(&self, rng: &mut Rng, batch: usize, seq_len: usize) -> Result<Batch> {
+crates/foundry-data/src/lib.rs:119:    pub fn sequential_batches(&self, batch: usize, seq_len: usize, max_batches: usize) -> Result<Vec<Batch>> {

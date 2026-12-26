@@ -1,0 +1,16 @@
+[package]
+name = "foundry-train"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+burn.workspace = true
+foundry-core.workspace = true
+foundry-mem.workspace = true
+foundry-tokenizer.workspace = true
+foundry-data.workspace = true
+foundry-model.workspace = true
+foundry-s1.workspace = true

@@ -1,0 +1,999 @@
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/compat.rs fslabsallocator/fslabsallocator-core/src/compat.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/compat.rs	2026-12-23 12:08:28.000000000 +0000
++++ fslabsallocator/fslabsallocator-core/src/compat.rs	2026-12-23 17:12:08.000000000 +0000
+@@ -142,9 +142,12 @@
+     let old = crate::usable_size(p);
+     let target = size.saturating_add(extra);
+     for want in [target, size] {
+-        if want == 0 || want == old {
++        if want == 0 {
+             continue;
+         }
++        if want == old {
++            break; // already there
++        }
+         if crate::resize_in_place(p, old, align, want) {
+             break;
+         }
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/config.rs fslabsallocator/fslabsallocator-core/src/config.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/config.rs	2026-12-23 13:09:47.000000000 +0000
++++ fslabsallocator/fslabsallocator-core/src/config.rs	2026-12-23 17:14:14.000000000 +0000
+@@ -75,7 +75,15 @@
+ 
+ impl Default for Config {
+     fn default() -> Self {
+-        Self { decay_ms: 1000, huge_cache_bytes: 256 << 20, huge_cache_slots: MAX_HUGE_CACHE_SLOTS, arenas: 0, purge: PurgeMode::DontNeed, thp: Thp::Default, limit_bytes: 0 }
++        Self {
++            decay_ms: 1000,
++            huge_cache_bytes: 256 << 20,
++            huge_cache_slots: MAX_HUGE_CACHE_SLOTS,
++            arenas: 0,
++            purge: PurgeMode::DontNeed,
++            thp: Thp::Default,
++            limit_bytes: 0,
++        }
+     }
+ }
+ 
+@@ -129,7 +137,10 @@
+ 
+     /// Check ranges.
+     pub fn validate(&self) -> Result<(), ConfigError> {
+-        if self.huge_cache_slots == 0 || self.huge_cache_slots > MAX_HUGE_CACHE_SLOTS || self.arenas > MAX_ARENAS {
++        if self.huge_cache_slots == 0
++            || self.huge_cache_slots > MAX_HUGE_CACHE_SLOTS
++            || self.arenas > MAX_ARENAS
++        {
+             return Err(ConfigError::BadValue);
+         }
+         Ok(())
+@@ -145,7 +156,11 @@
+             let (k, v) = item.split_once(':').ok_or(ConfigError::Syntax)?;
+             let (k, v) = (k.trim(), v.trim());
+             let num = || v.parse::<u64>().map_err(|_| ConfigError::BadValue);
+-            let mib = |n: u64| (n as usize).checked_mul(1 << 20).ok_or(ConfigError::BadValue);
++            let mib = |n: u64| {
++                (n as usize)
++                    .checked_mul(1 << 20)
++                    .ok_or(ConfigError::BadValue)
++            };
+             match k {
+                 "decay_ms" => self.decay_ms = num()?,
+                 "huge_cache_mb" => self.huge_cache_bytes = mib(num()?)?,
+@@ -204,7 +219,11 @@
+         huge_cache_bytes: HUGE_CACHE_BYTES.load(Relaxed),
+         huge_cache_slots: HUGE_CACHE_SLOTS.load(Relaxed),
+         arenas: ARENAS.load(Relaxed),
+-        purge: if PURGE.load(Relaxed) == 1 { PurgeMode::Free } else { PurgeMode::DontNeed },
++        purge: if PURGE.load(Relaxed) == 1 {
++            PurgeMode::Free
++        } else {
++            PurgeMode::DontNeed
++        },
+         thp: match THP.load(Relaxed) {
+             1 => Thp::Always,
+             2 => Thp::Never,
+@@ -227,6 +246,7 @@
+ 
+ /// Whether `FSLABS_CONF` was absent or valid (`Ok`), or ignored because it
+ /// was invalid (`Err`).
++#[allow(clippy::result_unit_err)] // the only failure is "invalid"
+ pub fn env_status() -> Result<(), ()> {
+     ensure_env();
+     if ENV_STATE.load(Relaxed) == 3 {
+@@ -251,13 +271,17 @@
+         // proceeding with defaults meanwhile is safe.
+         return;
+     }
++    #[cfg_attr(not(unix), allow(unused_mut))]
+     let mut state = 2;
+     #[cfg(unix)]
+     unsafe {
+         let p = libc::getenv(c"FSLABS_CONF".as_ptr());
+         if !p.is_null() {
+             let bytes = core::ffi::CStr::from_ptr(p).to_bytes();
+-            match core::str::from_utf8(bytes).ok().map(|s| Config::default().parse_onto(s)) {
++            match core::str::from_utf8(bytes)
++                .ok()
++                .map(|s| Config::default().parse_onto(s))
++            {
+                 Some(Ok(c)) => store(&c),
+                 _ => state = 3,
+             }
+@@ -301,7 +325,11 @@
+ 
+     #[test]
+     fn parse_and_validate() {
+-        let c = Config::default().parse_onto("decay_ms:250, huge_cache_mb:64,arenas:32,purge:free,thp:never,limit_mb:2048").unwrap();
++        let c = Config::default()
++            .parse_onto(
++                "decay_ms:250, huge_cache_mb:64,arenas:32,purge:free,thp:never,limit_mb:2048",
++            )
++            .unwrap();
+         assert_eq!(c.decay_ms, 250);
+         assert_eq!(c.huge_cache_bytes, 64 << 20);
+         assert_eq!(c.arenas, 32);
+@@ -309,10 +337,25 @@
+         assert_eq!(c.thp, Thp::Never);
+         assert_eq!(c.limit_bytes, 2048 << 20);
+         assert_eq!(Config::default().parse_onto(""), Ok(Config::default()));
+-        assert_eq!(Config::default().parse_onto("bogus:1"), Err(ConfigError::UnknownKey));
+-        assert_eq!(Config::default().parse_onto("decay_ms"), Err(ConfigError::Syntax));
+-        assert_eq!(Config::default().parse_onto("arenas:1000"), Err(ConfigError::BadValue));
+-        assert_eq!(Config::default().parse_onto("huge_cache_slots:0"), Err(ConfigError::BadValue));
+-        assert_eq!(Config::default().parse_onto("thp:sometimes"), Err(ConfigError::BadValue));
++        assert_eq!(
++            Config::default().parse_onto("bogus:1"),
++            Err(ConfigError::UnknownKey)
++        );
++        assert_eq!(
++            Config::default().parse_onto("decay_ms"),
++            Err(ConfigError::Syntax)
++        );
++        assert_eq!(
++            Config::default().parse_onto("arenas:1000"),
++            Err(ConfigError::BadValue)
++        );
++        assert_eq!(
++            Config::default().parse_onto("huge_cache_slots:0"),
++            Err(ConfigError::BadValue)
++        );
++        assert_eq!(
++            Config::default().parse_onto("thp:sometimes"),
++            Err(ConfigError::BadValue)
++        );
+     }
+ }
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/lib.rs fslabsallocator/fslabsallocator-core/src/lib.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/lib.rs	2026-12-23 14:20:33.000000000 +0000
++++ fslabsallocator/fslabsallocator-core/src/lib.rs	2026-12-23 17:12:08.000000000 +0000
+@@ -125,8 +125,28 @@
+     }
+ }
+ 
++/// Last resort before reporting failure: gives every fully free mapping back
++/// to the OS, after emptying the calling thread's cache and the transfer
++/// caches. Must be called without any allocator lock held.
++#[cold]
++fn recover() {
++    small::flush_thread_cache();
++    small::drain_all();
++    segment::release_unused();
++}
++
+ #[cold]
+ unsafe fn alloc_big(size: usize, align: usize, zero: bool) -> *mut u8 {
++    let p = try_alloc_big(size, align, zero);
++    // No point in flushing the caches for a request no one could serve.
++    if !p.is_null() || size > isize::MAX as usize - align {
++        return p;
++    }
++    recover();
++    try_alloc_big(size, align, zero)
++}
++
++unsafe fn try_alloc_big(size: usize, align: usize, zero: bool) -> *mut u8 {
+     if let Some((n, a)) = large_shape(size, align) {
+         if let Some((span, clean)) = segment::alloc_run(n, a, CLASS_LARGE) {
+             let p = (*span).start;
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/lock.rs fslabsallocator/fslabsallocator-core/src/lock.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/lock.rs	2026-12-23 13:10:04.000000000 +0000
++++ fslabsallocator/fslabsallocator-core/src/lock.rs	2026-12-23 17:13:53.000000000 +0000
+@@ -27,12 +27,18 @@
+ 
+ impl RawLock {
+     pub const fn new() -> Self {
+-        RawLock { state: AtomicU32::new(UNLOCKED) }
++        RawLock {
++            state: AtomicU32::new(UNLOCKED),
++        }
+     }
+ 
+     #[inline(always)]
+     pub fn lock(&self) {
+-        if self.state.compare_exchange_weak(UNLOCKED, LOCKED, Ordering::Acquire, Ordering::Relaxed).is_err() {
++        if self
++            .state
++            .compare_exchange_weak(UNLOCKED, LOCKED, Ordering::Acquire, Ordering::Relaxed)
++            .is_err()
++        {
+             self.lock_slow();
+         }
+     }
+@@ -43,7 +49,12 @@
+         // Adaptive spin: back off exponentially while the lock looks held.
+         for i in 0..SPINS {
+             let s = self.state.load(Ordering::Relaxed);
+-            if s == UNLOCKED && self.state.compare_exchange_weak(UNLOCKED, LOCKED, Ordering::Acquire, Ordering::Relaxed).is_ok() {
++            if s == UNLOCKED
++                && self
++                    .state
++                    .compare_exchange_weak(UNLOCKED, LOCKED, Ordering::Acquire, Ordering::Relaxed)
++                    .is_ok()
++            {
+                 return;
+             }
+             if s == CONTENDED {
+@@ -80,7 +91,13 @@
+ #[inline]
+ fn wait(state: &AtomicU32, expected: u32) {
+     unsafe {
+-        libc::syscall(libc::SYS_futex, state.as_ptr(), libc::FUTEX_WAIT | libc::FUTEX_PRIVATE_FLAG, expected, core::ptr::null::<libc::timespec>());
++        libc::syscall(
++            libc::SYS_futex,
++            state.as_ptr(),
++            libc::FUTEX_WAIT | libc::FUTEX_PRIVATE_FLAG,
++            expected,
++            core::ptr::null::<libc::timespec>(),
++        );
+     }
+ }
+ 
+@@ -88,7 +105,12 @@
+ #[inline]
+ fn wake_one(state: &AtomicU32) {
+     unsafe {
+-        libc::syscall(libc::SYS_futex, state.as_ptr(), libc::FUTEX_WAKE | libc::FUTEX_PRIVATE_FLAG, 1);
++        libc::syscall(
++            libc::SYS_futex,
++            state.as_ptr(),
++            libc::FUTEX_WAKE | libc::FUTEX_PRIVATE_FLAG,
++            1,
++        );
+     }
+ }
+ 
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/segment.rs fslabsallocator/fslabsallocator-core/src/segment.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/segment.rs	2026-12-23 14:20:33.000000000 +0000
++++ fslabsallocator/fslabsallocator-core/src/segment.rs	2026-12-23 17:14:14.000000000 +0000
+@@ -33,6 +33,13 @@
+ /// empty segments go to the shared pool.
+ const KEEP_EMPTY_PER_ARENA: usize = 1;
+ 
++/// Longest run a segment can hold: every unit but the header.
++const MAX_RUN: usize = UNITS_PER_SEG - 1;
++
++/// Segments examined per list when a run needs more than unit alignment and
++/// the list's run length alone does not guarantee a fit.
++const ALIGNED_PROBES: usize = 8;
++
+ // Unused memory (pooled segments, cached huge blocks) is returned to the OS
+ // once it has stayed unused for `config::decay_ms()`, checked whenever the
+ // pool or cache is touched. `purge()` returns it immediately.
+@@ -79,15 +86,18 @@
+     pub free_mask: u64,
+     /// Bit `i` set: unit `i` may hold non-zero bytes.
+     pub dirty_mask: u64,
++    /// Bit `i` set: unit `i` was purged with `MADV_FREE` and not used since
++    /// (still dirty, but purging it again would achieve nothing).
++    lazy_mask: u64,
+     next: *mut Segment,
+     prev: *mut Segment,
+     /// Index of the arena owning the segment.
+     arena: usize,
+     /// When the segment entered the shared pool (milliseconds, `now_ms`).
+     pooled_at: u64,
+-    /// The segment has no free unit and sits on its arena's `full` list,
+-    /// which allocation does not scan.
+-    in_full: bool,
++    /// Index of the arena list holding the segment: the length of its longest
++    /// run of free units (0 = full).
++    bin: u8,
+     /// First unit of the span or run that owns each unit.
+     pub owner: [u8; UNITS_PER_SEG],
+     pub spans: [Span; UNITS_PER_SEG],
+@@ -106,10 +116,12 @@
+ }
+ 
+ struct State {
+-    /// Segments with at least one free unit (scanned by `alloc_run`).
+-    head: *mut Segment,
+-    /// Segments without free units.
+-    full: *mut Segment,
++    /// Segments by the length of their longest run of free units, so that a
++    /// segment that fits is found without scanning. List 0 holds full
++    /// segments, list `MAX_RUN` fully free ones.
++    bins: [*mut Segment; UNITS_PER_SEG],
++    /// Bit `i` set: `bins[i]` is not empty.
++    nonempty: u64,
+     empty: usize,
+     segments: usize,
+     active_units: usize,
+@@ -130,8 +142,8 @@
+ const ARENA_INIT: Arena = Arena {
+     lock: RawLock::new(),
+     state: UnsafeCell::new(State {
+-        head: ptr::null_mut(),
+-        full: ptr::null_mut(),
++        bins: [ptr::null_mut(); UNITS_PER_SEG],
++        nonempty: 0,
+         empty: 0,
+         segments: 0,
+         active_units: 0,
+@@ -194,14 +206,16 @@
+                 LIMIT_REJECTIONS.fetch_add(1, Relaxed);
+                 return false;
+             }
+-            // Recovery: give back pooled segments and cached huge blocks.
++            // Recovery: give back every fully free mapping.
+             EMERGENCY_FLUSHES.fetch_add(1, Relaxed);
+-            huge_cache_clear();
+-            pool_clear();
++            release_unused();
+             flushed = true;
+             continue;
+         }
+-        if MAPPED.compare_exchange_weak(cur, new, Relaxed, Relaxed).is_ok() {
++        if MAPPED
++            .compare_exchange_weak(cur, new, Relaxed, Relaxed)
++            .is_ok()
++        {
+             PEAK_MAPPED.fetch_max(new, Relaxed);
+             return true;
+         }
+@@ -280,6 +294,22 @@
+ }
+ 
+ /// Monotonic milliseconds. Only used on slow paths.
++///
++/// Reads the clock directly: a lazily initialised `Instant` could be caught
++/// half-initialised by `fork` and then block the child forever.
++#[cfg(unix)]
++fn now_ms() -> u64 {
++    // SAFETY: `ts` is a valid out-pointer; CLOCK_MONOTONIC always exists.
++    let ts = unsafe {
++        let mut ts: libc::timespec = core::mem::zeroed();
++        libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts);
++        ts
++    };
++    ts.tv_sec as u64 * 1000 + ts.tv_nsec as u64 / 1_000_000
++}
++
++/// Monotonic milliseconds. Only used on slow paths.
++#[cfg(not(unix))]
+ fn now_ms() -> u64 {
+     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+     START
+@@ -288,6 +318,13 @@
+         .as_millis() as u64
+ }
+ 
++/// Whether memory unused since `since` has outlived the decay time. Saturates,
++/// so that a huge `decay_ms` means "never".
++#[inline]
++fn expired(since: u64, now: u64) -> bool {
++    now.saturating_sub(since) >= config::decay_ms()
++}
++
+ struct Pool {
+     lock: RawLock,
+     inner: UnsafeCell<PoolInner>,
+@@ -315,7 +352,7 @@
+ /// a list (through `next`) for the caller to unmap after unlocking.
+ unsafe fn pool_expire(p: &mut PoolInner, now: u64, all: bool) -> *mut Segment {
+     let mut out: *mut Segment = ptr::null_mut();
+-    while !p.tail.is_null() && (all || (*p.tail).pooled_at + config::decay_ms() <= now) {
++    while !p.tail.is_null() && (all || expired((*p.tail).pooled_at, now)) {
+         let seg = p.tail;
+         p.tail = (*seg).prev;
+         if p.tail.is_null() {
+@@ -454,6 +491,22 @@
+     (((1u128 << n) - 1) as u64) << start
+ }
+ 
++/// Length of the longest run of set bits.
++#[inline]
++fn longest_run(mut free: u64) -> usize {
++    let mut best = 0;
++    while free != 0 {
++        let low = free & free.wrapping_neg();
++        let n = (!(free >> low.trailing_zeros())).trailing_zeros();
++        if n > best {
++            best = n;
++        }
++        // The carry ripples through the lowest run and clears it.
++        free &= free.wrapping_add(low);
++    }
++    best as usize
++}
++
+ /// Lowest unit `u` (a multiple of `a`) such that units `u..u + n` are free.
+ #[inline]
+ fn find_run(free: u64, n: usize, a: usize) -> Option<usize> {
+@@ -529,19 +582,27 @@
+     seg
+ }
+ 
+-unsafe fn list_push(head: &mut *mut Segment, seg: *mut Segment) {
++/// Puts a segment on the arena list of its longest free run.
++unsafe fn bin_insert(st: &mut State, seg: *mut Segment, bin: usize) {
++    (*seg).bin = bin as u8;
++    let head = &mut st.bins[bin];
+     (*seg).prev = ptr::null_mut();
+     (*seg).next = *head;
+     if !head.is_null() {
+         (**head).prev = seg;
+     }
+     *head = seg;
++    st.nonempty |= 1 << bin;
+ }
+ 
+-unsafe fn list_remove(head: &mut *mut Segment, seg: *mut Segment) {
++unsafe fn bin_remove(st: &mut State, seg: *mut Segment) {
+     let s = &mut *seg;
++    let bin = s.bin as usize;
+     if s.prev.is_null() {
+-        *head = s.next;
++        st.bins[bin] = s.next;
++        if s.next.is_null() {
++            st.nonempty &= !(1 << bin);
++        }
+     } else {
+         (*s.prev).next = s.next;
+     }
+@@ -550,10 +611,44 @@
+     }
+ }
+ 
++/// Moves a segment to the right list after its `free_mask` changed.
++#[inline]
++unsafe fn rebin(st: &mut State, seg: *mut Segment) {
++    let bin = longest_run((*seg).free_mask);
++    if bin != (*seg).bin as usize {
++        bin_remove(st, seg);
++        bin_insert(st, seg, bin);
++    }
++}
++
++/// Finds a run of `n` free units starting at a multiple of `a`. Prefers the
++/// segment whose longest free run is shortest (best fit), which keeps long
++/// runs intact and lets lightly used segments drain.
++unsafe fn find_segment(st: &State, n: usize, a: usize) -> Option<(*mut Segment, usize)> {
++    // From this run length on, some multiple of `a` always fits.
++    let sure = (n + a - 1).min(MAX_RUN);
++    let mut candidates = st.nonempty & (!0u64 << n);
++    while candidates != 0 {
++        let bin = candidates.trailing_zeros() as usize;
++        candidates &= candidates - 1;
++        let probes = if bin >= sure { 1 } else { ALIGNED_PROBES };
++        let mut seg = st.bins[bin];
++        for _ in 0..probes {
++            if seg.is_null() {
++                break;
++            }
++            if let Some(u) = find_run((*seg).free_mask, n, a) {
++                return Some((seg, u));
++            }
++            seg = (*seg).next;
++        }
++    }
++    None
++}
++
+ /// Adds a fully free segment to an arena.
+ unsafe fn link_segment(st: &mut State, seg: *mut Segment) {
+-    (*seg).in_full = false;
+-    list_push(&mut st.head, seg);
++    bin_insert(st, seg, MAX_RUN);
+     st.segments += 1;
+     st.empty += 1;
+     ARENA_SEGMENTS.fetch_add(1, Relaxed);
+@@ -561,22 +656,12 @@
+ 
+ /// Removes a fully free segment from its arena.
+ unsafe fn unlink_segment(st: &mut State, seg: *mut Segment) {
+-    debug_assert!(!(*seg).in_full);
+-    list_remove(&mut st.head, seg);
++    debug_assert_eq!((*seg).bin as usize, MAX_RUN);
++    bin_remove(st, seg);
+     st.segments -= 1;
+     ARENA_SEGMENTS.fetch_sub(1, Relaxed);
+ }
+ 
+-/// Moves a segment that regained free units back to the scanned list.
+-#[inline]
+-unsafe fn unfull(st: &mut State, seg: *mut Segment) {
+-    if (*seg).in_full {
+-        list_remove(&mut st.full, seg);
+-        list_push(&mut st.head, seg);
+-        (*seg).in_full = false;
+-    }
+-}
+-
+ unsafe fn unmap_segment(seg: *mut Segment) {
+     os::unmap(seg as *mut u8, SEG_SIZE, SEG_SIZE);
+     MAPPED.fetch_sub(SEG_SIZE, Relaxed);
+@@ -593,6 +678,7 @@
+     s.free_mask &= !bits;
+     let clean = s.dirty_mask & bits == 0;
+     s.dirty_mask |= bits;
++    s.lazy_mask &= !bits;
+     for i in u..u + n {
+         s.owner[i] = u as u8;
+     }
+@@ -600,11 +686,7 @@
+     if st.active_units > st.peak_units {
+         st.peak_units = st.active_units;
+     }
+-    if s.free_mask == 0 {
+-        list_remove(&mut st.head, seg);
+-        list_push(&mut st.full, seg);
+-        s.in_full = true;
+-    }
++    rebin(st, seg);
+     clean
+ }
+ 
+@@ -617,16 +699,7 @@
+     let mut fresh: *mut Segment = ptr::null_mut();
+     loop {
+         let (_g, st) = Guard::new(arena);
+-        let mut seg = st.head;
+-        let mut found = None;
+-        while !seg.is_null() {
+-            if let Some(u) = find_run((*seg).free_mask, n, a) {
+-                found = Some((seg, u));
+-                break;
+-            }
+-            seg = (*seg).next;
+-        }
+-        let (seg, u) = match found {
++        let (seg, u) = match find_segment(st, n, a) {
+             Some(f) => f,
+             None if !fresh.is_null() => {
+                 link_segment(st, fresh);
+@@ -676,9 +749,9 @@
+             st.large_units -= n;
+         }
+         (*span).nunits = 0;
+-        unfull(st, seg);
+         let s = &mut *seg;
+         s.free_mask |= run_bits(u, n);
++        rebin(st, seg);
+         st.active_units -= n;
+         if s.free_mask == ALL_FREE {
+             if st.empty >= KEEP_EMPTY_PER_ARENA {
+@@ -726,8 +799,8 @@
+     let u = ((*span).start as usize & SEG_MASK) >> UNIT_SHIFT;
+     let old_n = (*span).nunits as usize;
+     let (_g, st) = Guard::new((*seg).arena);
+-    unfull(st, seg);
+     (*seg).free_mask |= run_bits(u + new_n, old_n - new_n);
++    rebin(st, seg);
+     st.active_units -= old_n - new_n;
+     st.large_units -= old_n - new_n;
+     (*span).nunits = new_n as u8;
+@@ -744,44 +817,64 @@
+     released
+ }
+ 
+-fn purge_arena(arena: usize) -> usize {
+-    let mut released = 0;
++/// Unmaps every fully free mapping (pooled segments, cached huge blocks and
++/// the free segments arenas keep). Takes the leaf locks and, one at a time,
++/// the arena locks. Returns the number of bytes released.
++pub fn release_unused() -> usize {
++    let mut released = huge_cache_clear() + pool_clear();
++    for arena in 0..arenas_used() {
++        released += release_empty(arena);
++    }
++    released
++}
++
++/// Unmaps the fully free segments of an arena.
++fn release_empty(arena: usize) -> usize {
+     let mut to_unmap: *mut Segment = ptr::null_mut();
+-    {
++    unsafe {
+         let (_g, st) = Guard::new(arena);
+-        unsafe {
+-            let mut seg = st.head;
+-            while !seg.is_null() {
+-                let next = (*seg).next;
+-                let s = &mut *seg;
+-                if s.free_mask == ALL_FREE {
+-                    unlink_segment(st, seg);
+-                    st.empty -= 1;
+-                    s.next = to_unmap;
+-                    to_unmap = seg;
+-                    released += SEG_SIZE;
+-                } else {
+-                    let mut dirty_free = s.free_mask & s.dirty_mask;
+-                    while dirty_free != 0 {
+-                        let u = dirty_free.trailing_zeros() as usize;
+-                        let n = (!(dirty_free >> u)).trailing_zeros() as usize;
+-                        let start = (seg as *mut u8).add(u << UNIT_SHIFT);
+-                        if os::purge(start, n << UNIT_SHIFT, config::purge_free()) {
+-                            s.dirty_mask &= !run_bits(u, n);
+-                        }
+-                        released += n << UNIT_SHIFT;
+-                        dirty_free &= !run_bits(u, n);
+-                    }
+-                }
+-                seg = next;
+-            }
++        while !st.bins[MAX_RUN].is_null() {
++            let seg = st.bins[MAX_RUN];
++            unlink_segment(st, seg);
++            st.empty -= 1;
++            (*seg).next = to_unmap;
++            to_unmap = seg;
+         }
++        drop(_g);
++        unmap_list(to_unmap)
+     }
+-    unsafe {
+-        while !to_unmap.is_null() {
+-            let seg = to_unmap;
+-            to_unmap = (*seg).next;
+-            unmap_segment(seg);
++}
++
++fn purge_arena(arena: usize) -> usize {
++    let mut released = release_empty(arena);
++    let lazy = config::purge_free();
++    let (_g, st) = Guard::new(arena);
++    for bin in 1..=MAX_RUN {
++        let mut seg = st.bins[bin];
++        while !seg.is_null() {
++            let s = unsafe { &mut *seg };
++            let mut todo = s.free_mask & s.dirty_mask;
++            if lazy {
++                todo &= !s.lazy_mask;
++            }
++            while todo != 0 {
++                let u = todo.trailing_zeros() as usize;
++                let n = (!(todo >> u)).trailing_zeros() as usize;
++                let bits = run_bits(u, n);
++                // SAFETY: the units are free, and the arena lock keeps them so.
++                let zeroed = unsafe {
++                    os::purge((seg as *mut u8).add(u << UNIT_SHIFT), n << UNIT_SHIFT, lazy)
++                };
++                if zeroed {
++                    s.dirty_mask &= !bits;
++                    s.lazy_mask &= !bits;
++                } else if lazy {
++                    s.lazy_mask |= bits;
++                }
++                released += n << UNIT_SHIFT;
++                todo &= !bits;
++            }
++            seg = s.next;
+         }
+     }
+     released
+@@ -874,7 +967,7 @@
+         out: &mut [*mut u8; HUGE_CACHE_SLOTS + 1],
+         n: &mut usize,
+     ) {
+-        while self.len != 0 && self.blocks[0].1 + config::decay_ms() <= now {
++        while self.len != 0 && expired(self.blocks[0].1, now) {
+             out[*n] = self.remove(0);
+             *n += 1;
+         }
+@@ -935,7 +1028,10 @@
+ /// Caches a freed block, evicting old ones to make room.
+ unsafe fn huge_cache_put(p: *mut u8) {
+     let usable = (*huge_of(p)).usable;
+-    let (cap_bytes, cap_slots) = (config::huge_cache_bytes(), config::huge_cache_slots().clamp(1, HUGE_CACHE_SLOTS));
++    let (cap_bytes, cap_slots) = (
++        config::huge_cache_bytes(),
++        config::huge_cache_slots().clamp(1, HUGE_CACHE_SLOTS),
++    );
+     if usable > cap_bytes / 2 {
+         return huge_unmap(p);
+     }
+@@ -1118,6 +1214,31 @@
+     use super::*;
+ 
+     #[test]
++    fn longest_runs() {
++        fn naive(mut x: u64) -> usize {
++            let mut n = 0;
++            while x != 0 {
++                x &= x >> 1;
++                n += 1;
++            }
++            n
++        }
++        assert_eq!(longest_run(0), 0);
++        assert_eq!(longest_run(ALL_FREE), MAX_RUN);
++        assert_eq!(longest_run(1 << 63), 1);
++        let mut x = 0x9E37_79B9_7F4A_7C15u64;
++        for _ in 0..100_000 {
++            x ^= x << 13;
++            x ^= x >> 7;
++            x ^= x << 17;
++            for m in [x, x | x << 1, x & x << 9, x | x << 1 | x >> 3 | x << 5] {
++                let m = m & ALL_FREE;
++                assert_eq!(longest_run(m), naive(m), "{m:#x}");
++            }
++        }
++    }
++
++    #[test]
+     fn runs() {
+         assert_eq!(find_run(ALL_FREE, 1, 1), Some(1));
+         assert_eq!(find_run(ALL_FREE, 63, 1), Some(1));
+@@ -1129,4 +1250,94 @@
+         assert_eq!(find_run(m, 2, 1), Some(1));
+         assert_eq!(find_run(0, 1, 1), None);
+     }
++
++    /// Checks one arena's lists against its segments' masks.
++    unsafe fn check_arena(arena: usize) {
++        let (_g, st) = Guard::new(arena);
++        let (mut segments, mut empty, mut active) = (0, 0, 0);
++        for bin in 0..=MAX_RUN {
++            let mut seg = st.bins[bin];
++            assert_eq!(st.nonempty >> bin & 1 == 1, !seg.is_null());
++            let mut prev = ptr::null_mut();
++            while !seg.is_null() {
++                let s = &*seg;
++                assert_eq!((s.bin as usize, s.prev), (bin, prev));
++                assert_eq!(longest_run(s.free_mask), bin);
++                assert_eq!(s.lazy_mask & !(s.dirty_mask & s.free_mask), 0);
++                segments += 1;
++                empty += (s.free_mask == ALL_FREE) as usize;
++                active += MAX_RUN - s.free_mask.count_ones() as usize;
++                prev = seg;
++                seg = s.next;
++            }
++        }
++        assert_eq!(
++            (segments, empty, active),
++            (st.segments, st.empty, st.active_units)
++        );
++    }
++
++    #[test]
++    fn lists_match_masks_and_runs_never_overlap() {
++        let mut x = 0x2545_F491_4F6C_DD1Du64;
++        let mut next = |n: usize| {
++            x ^= x << 13;
++            x ^= x >> 7;
++            x ^= x << 17;
++            (x >> 8) as usize % n
++        };
++        let arena = thread_arena();
++        let mut live: Vec<*mut Span> = Vec::new();
++        for step in 0..20_000 {
++            unsafe {
++                match next(20) {
++                    0..=9 if live.len() < 300 => {
++                        let a = 1 << next(6);
++                        let max = if next(4) == 0 {
++                            64 - a
++                        } else {
++                            (64 - a).min(12)
++                        };
++                        let n = 1 + next(max);
++                        let (span, _) = alloc_run(n, a, CLASS_LARGE).unwrap();
++                        assert_eq!((*span).start as usize % (a * UNIT), 0);
++                        live.push(span);
++                    }
++                    10..=11 if !live.is_empty() => {
++                        let span = live[next(live.len())];
++                        let n = (*span).nunits as usize;
++                        if n > 1 {
++                            shrink_run(span, 1 + next(n - 1));
++                        }
++                    }
++                    12..=13 if !live.is_empty() => {
++                        let span = live[next(live.len())];
++                        grow_run(span, (*span).nunits as usize + 1 + next(8));
++                    }
++                    14 if step % 10 == 0 => {
++                        purge();
++                    }
++                    _ if !live.is_empty() => free_run(live.swap_remove(next(live.len()))),
++                    _ => {}
++                }
++                if step % 50 == 0 {
++                    check_arena(arena);
++                    let mut runs: Vec<(usize, usize)> = live
++                        .iter()
++                        .map(|&s| ((*s).start as usize, ((*s).nunits as usize) << UNIT_SHIFT))
++                        .collect();
++                    runs.sort_unstable();
++                    assert!(runs.windows(2).all(|w| w[0].0 + w[0].1 <= w[1].0));
++                }
++            }
++        }
++        unsafe {
++            for span in live {
++                free_run(span);
++            }
++            check_arena(arena);
++        }
++        purge();
++        assert_eq!(seg_stats().segments, 0);
++    }
+ }
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/small.rs fslabsallocator/fslabsallocator-core/src/small.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-core/src/small.rs	2026-12-23 12:08:28.000000000 +0000
++++ fslabsallocator/fslabsallocator-core/src/small.rs	2026-12-23 17:12:08.000000000 +0000
+@@ -27,6 +27,8 @@
+ struct CentralInner {
+     /// Spans with free or never-carved objects.
+     partial: *mut Span,
++    /// The one empty span kept linked in `partial` for reuse, or null.
++    spare: *mut Span,
+     /// Objects of this class handed out of the central state.
+     out: usize,
+     spans: usize,
+@@ -47,6 +49,7 @@
+     lock: RawLock::new(),
+     inner: UnsafeCell::new(CentralInner {
+         partial: ptr::null_mut(),
++        spare: ptr::null_mut(),
+         out: 0,
+         spans: 0,
+         xfer_len: 0,
+@@ -151,6 +154,9 @@
+             inner.spans += 1;
+             partial_push(inner, span);
+         }
++        if span == inner.spare {
++            inner.spare = ptr::null_mut();
++        }
+         let s = &mut *span;
+         while n < want && !s.free.is_null() {
+             let obj = s.free;
+@@ -192,16 +198,26 @@
+     s.used -= 1;
+     if !s.in_partial {
+         partial_push(inner, span);
+-    } else if s.used == 0 && (!s.prev.is_null() || !s.next.is_null()) {
+-        // Empty and not the only partial span: give its units back once the
+-        // class lock is dropped.
+-        partial_remove(inner, span);
+-        inner.spans -= 1;
+-        s.next = *released;
+-        *released = span;
++    } else if s.used == 0 {
++        if s.prev.is_null() && s.next.is_null() {
++            // The only partial span: keep it, so that a class at the edge of
++            // a span does not create and destroy one over and over.
++            inner.spare = span;
++        } else {
++            release_span(inner, span, released);
++        }
+     }
+ }
+ 
++/// Unlinks an empty span; its units go back once the class lock is dropped.
++unsafe fn release_span(inner: &mut CentralInner, span: *mut Span, released: &mut *mut Span) {
++    debug_assert_eq!((*span).used, 0);
++    partial_remove(inner, span);
++    inner.spans -= 1;
++    (*span).next = *released;
++    *released = span;
++}
++
+ unsafe fn release_spans(mut released: *mut Span) {
+     while !released.is_null() {
+         let span = released;
+@@ -235,7 +251,8 @@
+     release_spans(released);
+ }
+ 
+-/// Moves every transfer-cached object of class `c` back to its span.
++/// Moves every transfer-cached object of class `c` back to its span and
++/// releases the class's spare span.
+ fn drain_xfer(c: usize) {
+     let central = &CENTRALS[c];
+     central.lock.lock();
+@@ -247,12 +264,16 @@
+             let obj = inner.xfer[inner.xfer_len];
+             return_to_span(inner, obj, &mut released);
+         }
++        if !inner.spare.is_null() {
++            release_span(inner, inner.spare, &mut released);
++            inner.spare = ptr::null_mut();
++        }
+         central.lock.unlock();
+         release_spans(released);
+     }
+ }
+ 
+-/// Returns transfer-cached objects to their spans so empty spans are freed.
++/// Returns transfer-cached objects to their spans and frees every empty span.
+ pub fn drain_all() {
+     for c in 0..NUM_CLASSES {
+         drain_xfer(c);
+@@ -350,7 +371,9 @@
+     }
+     let storage = crate::alloc(storage_bytes(), 8) as *mut *mut u8;
+     if storage.is_null() {
+-        tc.state.set(DEAD);
++        // Out of memory for now: try again on a later operation rather than
++        // leaving the thread without a cache for good.
++        tc.state.set(UNINIT);
+         return false;
+     }
+     tc.storage.set(storage);
+@@ -385,14 +408,25 @@
+ unsafe fn alloc_slow(tc: &TCache, c: usize) -> *mut u8 {
+     if !init(tc) {
+         let mut p = ptr::null_mut();
+-        central_take(c, &mut p, 1);
++        if central_take(c, &mut p, 1) == 0 {
++            crate::recover();
++            central_take(c, &mut p, 1);
++        }
+         return p;
+     }
+-    let bin = (*tc.bins.get()).get_unchecked_mut(c);
+-    let n = central_take(c, bin.stack, (bin.max / 2).max(1));
++    let refill = || {
++        let bin = (*tc.bins.get()).get_unchecked_mut(c);
++        central_take(c, bin.stack, (bin.max / 2).max(1))
++    };
++    let mut n = refill();
+     if n == 0 {
+-        return ptr::null_mut();
++        crate::recover();
++        n = refill();
++        if n == 0 {
++            return ptr::null_mut();
++        }
+     }
++    let bin = (*tc.bins.get()).get_unchecked_mut(c);
+     bin.count = n - 1;
+     *bin.stack.add(bin.count as usize)
+ }
+diff -ru /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-ctl/src/lib.rs fslabsallocator/fslabsallocator-ctl/src/lib.rs
+--- /home/user/llm-foundry/vendor/fslabsallocator/fslabsallocator-ctl/src/lib.rs	2026-12-23 13:11:50.000000000 +0000
++++ fslabsallocator/fslabsallocator-ctl/src/lib.rs	2026-12-23 17:13:53.000000000 +0000
+@@ -31,10 +31,12 @@
+ /// Runtime configuration (see `fslabsallocator_core::config` for the keys of
+ /// the `FSLABS_CONF` environment variable).
+ pub mod config {
+-    pub use fslabsallocator_core::config::{configure, current, env_status, Config, ConfigError, PurgeMode, Thp, MAX_ARENAS};
++    pub use fslabsallocator_core::config::{
++        configure, current, env_status, Config, ConfigError, PurgeMode, Thp, MAX_ARENAS,
++    };
+ }
+ 
+-/// Counters and peaks (relaxed atomic reads; no locks).
++/// Counters and peaks (relaxed atomic reads, plus one brief lock per used arena).
+ pub fn counters() -> Counters {
+     engine::counters()
+ }
+@@ -58,8 +60,17 @@
+ /// Fragmentation of the current heap.
+ pub fn fragmentation() -> Fragmentation {
+     let s = engine::stats();
+-    let ratio = |a: usize, b: usize| if b == 0 { 0.0 } else { 1.0 - (a.min(b) as f64 / b as f64) };
+-    Fragmentation { internal: ratio(s.allocated, s.active), retained: ratio(s.active, s.mapped) }
++    let ratio = |a: usize, b: usize| {
++        if b == 0 {
++            0.0
++        } else {
++            1.0 - (a.min(b) as f64 / b as f64)
++        }
++    };
++    Fragmentation {
++        internal: ratio(s.allocated, s.active),
++        retained: ratio(s.active, s.mapped),
++    }
+ }
+ 
+ /// Version of the allocator engine.
+@@ -107,11 +118,13 @@
+         "Bytes in huge (dedicated mapping) blocks."
+     );
+ 
+-    /// Upper bound of physically resident allocator memory: the active bytes.
++    /// Upper bound of physically resident allocator memory: the mapped bytes.
++    /// (Active bytes are not a bound: freed memory stays resident until it
++    /// decays or is purged.)
+     pub mod resident {
+         /// Reads the current value, in bytes.
+         pub fn read() -> usize {
+-            fslabsallocator_core::stats().active
++            fslabsallocator_core::stats().mapped
+         }
+     }
+ }
